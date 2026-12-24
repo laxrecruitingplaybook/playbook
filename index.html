@@ -962,6 +962,12 @@
           Only spend travel/camp money on schools where your grades, play level, and family budget actually align.
         </div>
       </div>
+
+      <div class="callout info" style="margin-top:16px;">
+        <h4>How Coach Contact Usually Flows (Once Rules Open)</h4>
+        <p style="margin-bottom:8px; font-size:13px;"><strong>1. Direct Message (Email / Text / DM)</strong> &nbsp;→&nbsp; <strong>2. Calls (Usually 1–3+)</strong> &nbsp;→&nbsp; <strong>3. Campus Visit (Unofficial / Official)</strong> &nbsp;→&nbsp; <strong>4. Verbal Offer → Written Aid / Signing</strong></p>
+        <p style="font-size:12.5px; color:var(--slate); margin:0;">Typically a coach texts or emails the athlete first to set up a call (often assistant/recruiting coordinator first, then head coach, while checking in with your club coach). Next comes a campus visit: <strong>unofficial</strong> visits are family-paid and unlimited; <strong>official</strong> visits (school-paid up to 48 hrs, 1 per school) require NCAA Eligibility Center registration, transcripts, and being placed on the school’s Institutional Request List (IRL). <strong>Verbal offers</strong> are non-binding and often happen during or right after a visit—formal written aid offers wait until senior year (early signing window: <strong>Nov 11–18, 2026</strong>). <em>Calendar catch:</em> D1 dead periods block in-person visits/contacts, though phone/text/email stay open. D3 typically adds an <strong>academic pre-read</strong> before a formal offer.</p>
+      </div>
     </div>
   </section>
 
@@ -1638,7 +1644,7 @@ Thanks,
         return { step: 4, why: division + ' calls, visits, and active evaluations are wide open right now.' };
       }
       if (season === 'winter') {
-        if (division === 'D1') return { step: 4, why: 'Golden pre-spring board-building window! Coaches are finalizing boards before spring games start—send updates and keep calls warm.' };
+        if (division === 'D1') return { step: 3, why: 'Past the big Sept/Oct D1 wave: check each school’s Commit RAG in The Workbench and confirm with your club coach whether D1 is still realistic. Already in active D1 talks? Treat this as Step 5 (calls/visits) or Step 6 (offers). No contact yet? Shift main energy to D2, D3, NAIA & MCLA.' };
         if (division === 'D2') return { step: 4, why: 'Coaches are locking in recruiting boards before spring. Keep calls, visits, and updates active.' };
         if (division === 'D3') return { step: 3, why: 'Triage winter/spring prospect days carefully for schools where your grades + budget fit. Keep coach notes warm.' };
         if (division === 'NAIA') return { step: 4, why: 'Calls, visits, 2-day tryouts, and stacked aid conversations are all active right now.' };
