@@ -1,6 +1,6 @@
 # Men's College Lacrosse Recruiting Packet
 
-**Current Release:** `v1.0.0` · **Last refreshed:** Dec 23, 2026 · **Next scheduled refresh:** Jan 1, 2027 *(monthly on the 1st)*
+**Current Release:** `v1.1.0` · **Last refreshed:** Dec 23, 2026 · **Next scheduled refresh:** Jan 1, 2027 *(monthly on the 1st)*
 
 A free, independent, community-built recruiting packet for players and families covering **NCAA D1, D2, D3, NAIA, and MCLA** (**624** programs total).
 
@@ -19,6 +19,7 @@ Keep both files in the same folder when saving locally so the download links in 
 
 ## Changelog
 
+- **`v1.1.0` (Dec 23, 2026):** Added own-voice / no-AI-written-emails template guidance, plain-English **Overall Fit Verdict** rubric in both The Playbook and The Workbench (`Start Here` §7 + `All Lax Schools!T4` hover note), bumped `Target Schools` cap from 100 → 250 rows with `★ Great Fit` ranked before `~ Check / Stretch`, replaced public email footer with GitHub Issues (monthly review), and added the As-Is Free Resource & rapid commitment-data currency disclaimer.
 - **`v1.0.0` (Dec 23, 2026):** Initial public release — 624-school directory, College Scorecard (Nov 2, 2026), 222 CDS C12 GPAs, 2026 USILA/NAIA/MCLA polls & records, Club Tier dropdown, dynamic Commit RAG status (with RAG-gated Overall Fit Verdict), validated coach-contact cycle, dynamic Step 5 per pathway, and CC BY-NC-SA 4.0 license.
 
 ## Sources & Independence
@@ -36,4 +37,6 @@ Not affiliated with or endorsed by any club, recruiting service, NCAA, NAIA, USI
 
 Original structure, formulas, text, and templates are licensed under **[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)**.
 
-Found a school update, broken link, or correction? Reach out at **`laxrecruitingplaybook@proton.me`**.
+Spot outdated data or a broken link? Report it on this project's GitHub Issues page (reviewed during monthly refreshes; individual replies not guaranteed).
+
+**As-Is Free Resource:** This guide and tracker are shared free of charge as a general starting point — take them with a grain of salt and verify rules, dates, costs, and fit directly with each school and your coach. Some data (especially commitment counts) changes rapidly, so always check the refresh date above for currency. Hopefully this helps; if it doesn't fit your situation, adapt your own copy (it is not tailored or supported individually).
