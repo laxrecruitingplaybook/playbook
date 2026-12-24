@@ -15,6 +15,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>College Lacrosse Recruiting Guide — Family Playbook</title>
+<meta name="description" content="Free, independent men's college lacrosse recruiting playbook for players and families covering NCAA D1, D2, D3, NAIA, and MCLA timelines, contact rules, highlight film standards, and templates.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="College Lacrosse Recruiting Guide — Family Playbook">
+<meta property="og:description" content="Free, step-by-step men's college lacrosse recruiting roadmap covering NCAA D1/D2/D3, NAIA & MCLA timelines, rules, film checklist, and templates. Paired with a 624-school Excel Workbench.">
 <style>
   :root {
     --ink: #111111;
@@ -167,7 +171,8 @@
     padding: 6px 8px;
     white-space: nowrap;
   }
-  .nav-inner a:hover {
+  .nav-inner a:hover,
+  .nav-inner a.active {
     background: var(--hl);
     color: var(--ink);
   }
@@ -386,6 +391,12 @@
   .flow-hint { font-family: var(--mono); font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; margin: 0 0 6px; }
   .flow-wrap { overflow-x: auto; padding: 16px 0 4px; }
   .flow-row { display: flex; align-items: stretch; gap: 6px; min-width: 820px; }
+  @media (max-width: 720px) {
+    .flow-wrap { overflow-x: visible; padding-top: 12px; }
+    .flow-row { display: grid; grid-template-columns: 1fr; gap: 10px; min-width: 0; }
+    .flow-arrow { display: none; }
+    .flow-step.is-current { margin-top: 8px; }
+  }
   .flow-step {
     flex: 1;
     background: #FFFFFF;
@@ -650,10 +661,10 @@
 <header>
   <div class="header-inner">
     <div>
-      <div class="eyebrow">Family Recruiting Playbook · Men's Lacrosse · Free for Families · Not for Resale · v1.2.1</div>
+      <div class="eyebrow">Family Recruiting Playbook · Men's Lacrosse · Free for Families · Not for Resale · v1.3.0</div>
       <h1>College Lacrosse Recruiting Guide</h1>
       <p>Dead-simple, step-by-step roadmap for players and parents. Covers NCAA D1, D2, D3, NAIA, and MCLA timelines, exact contact rules, competitive advantages, film standards, and ready-to-send templates.</p>
-      <p style="font-family:var(--mono); font-size:12px; color:var(--muted); margin-top:8px;"><strong>v1.2.1</strong> &nbsp;·&nbsp; Last refreshed: <strong>Dec 24, 2026</strong> &nbsp;·&nbsp; Next refresh: <strong>Jan 1, 2027</strong></p>
+      <p style="font-family:var(--mono); font-size:12px; color:var(--muted); margin-top:8px;"><strong>v1.3.0</strong> &nbsp;·&nbsp; Last refreshed: <strong>Dec 24, 2026</strong> &nbsp;·&nbsp; Next refresh: <strong>Jan 1, 2027</strong></p>
     </div>
     <div class="header-actions">
       <a class="btn" href="02_Lax_Recruiting_Tracker.xlsx" download>Open The Workbench (.xlsx)</a>
@@ -706,8 +717,8 @@
           <span class="control-label">1. Graduation Year</span>
           <div class="pill-group" id="gradPills">
             <button class="pill" data-grad="2027">2027</button>
-            <button class="pill active" data-grad="2028">2028</button>
-            <button class="pill" data-grad="2029">2029</button>
+            <button class="pill" data-grad="2028">2028</button>
+            <button class="pill active" data-grad="2029">2029</button>
             <button class="pill" data-grad="2030">2030</button>
             <button class="pill" data-grad="2031">2031+</button>
           </div>
@@ -1056,7 +1067,7 @@
         <div class="adv-num">9</div>
         <div>
           <h4>Honest School List + Honest Money Talk</h4>
-          <p>Build a balanced list of realistic and stretch schools. Talk openly as a family about budget <em>before</em> falling in love with a \$85,000/year campus.</p>
+          <p>Build a balanced list of realistic and stretch schools. Talk openly as a family about budget <em>before</em> falling in love with a $85,000/year campus.</p>
         </div>
       </div>
     </div>
@@ -1322,6 +1333,28 @@ Thanks,
 [Full Name]</pre>
       </div>
 
+      <div class="template-card">
+        <div class="template-head">
+          <div>
+            <h4>7. Campus Visit Request (Unofficial Visit)</h4>
+            <div class="template-when">Best when: 2–3 weeks before traveling near a target campus for an admissions tour</div>
+          </div>
+          <button class="copy-btn" data-copy="tpl7">Copy</button>
+        </div>
+        <pre class="template-body" id="tpl7">Subject: Unofficial Visit Request – [Full Name], [Grad Year] [Position]
+
+Hi Coach [Last Name],
+
+My family and I will be near [City] on [Date(s)] and are planning an admissions tour at [School Name]. If your schedule allows (and division rules permit), I’d love to stop by to say hello or see the athletic facilities.
+
+No worries at all if your staff is tied up—just wanted to ask ahead of time! Here is my latest highlight reel ([Length]): [Link].
+
+Best,
+[Full Name]
+[Grad Year] | [Position] | [Club / HS]
+[Player Phone] | [Player Email]</pre>
+      </div>
+
     </div>
   </section>
 
@@ -1364,7 +1397,7 @@ Thanks,
 </main>
 
 <footer>
-  <strong>Version &amp; Refresh:</strong> <strong>v1.2.1</strong> · Last refreshed: <strong>Dec 24, 2026</strong> · Next scheduled refresh: <strong>Jan 1, 2027</strong> (monthly on the 1st).
+  <strong>Version &amp; Refresh:</strong> <strong>v1.3.0</strong> · Last refreshed: <strong>Dec 24, 2026</strong> · Next scheduled refresh: <strong>Jan 1, 2027</strong> (monthly on the 1st).
   <br><strong>Recruiting Packet Companion:</strong> Use The Playbook alongside The Workbench (<a href="02_Lax_Recruiting_Tracker.xlsx" download><strong>02_Lax_Recruiting_Tracker.xlsx</strong></a>) to screen school fit, score academics, and track outreach and camp/showcase invites.
   <br><strong>Sources &amp; Independence:</strong> Built as an independent, free community resource using public primary sources—<strong>NCAA.org</strong> / NCAA Eligibility Center (D1/D2/D3 rules &amp; calendars), <strong>PlayNAIA.org</strong>, <strong>MCLA.us</strong> (directory &amp; 2026 standings), <strong>USILA.org</strong> (2026 final coaches’ polls), <strong>NAIA.org</strong> (2026 final poll), the <strong>U.S. Dept. of Education College Scorecard</strong> (public domain), and <strong>Common Data Set (C12) average HS GPAs</strong> compiled via <a href="https://gpacalculator.net/college-gpa-report/" target="_blank" rel="noopener">College GPA Report 2026</a> and school Common Data Sets (222 schools). External live trackers linked for reference only (not republished): <a href="https://www.laxnumbers.com/current-rankings/college" target="_blank" rel="noopener">LaxNumbers.com</a> (computer ratings), <a href="https://www.recruitplan.com/ranking/clubs/men" target="_blank" rel="noopener">RecruitPlan</a> (club placement rankings), and <a href="https://www.insidelacrosse.com/recruiting/m/2028/commitments" target="_blank" rel="noopener">Inside Lacrosse</a> (D1 commitment counts). Not affiliated with or endorsed by any club, recruiting service, LaxNumbers, RecruitPlan, Inside Lacrosse, NCAA, NAIA, USILA, or MCLA. Always verify school-specific dates, dead periods, and net-price calculators directly before finalizing plans.
   <br><strong>License:</strong> Original text, layout, and templates in this guide are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> (free to share and adapt for non-commercial use with attribution; share-alike). Public factual data and government datasets remain unencumbered. Spot outdated data or a broken link? Report it on this project’s GitHub Issues page (reviewed during monthly refreshes; individual replies not guaranteed).
@@ -1393,7 +1426,7 @@ Thanks,
   document.getElementById('schoolYearNote').textContent = (seniorYear - 1) + '–' + seniorYear;
 
   let state = {
-    grad: '2028',
+    grad: '2029',
     season: detectSeason(),
     division: 'D1',
     inspectedStep: null
@@ -1444,15 +1477,15 @@ Thanks,
       summer: { phase: 'Develop & Observe', player: ['Play club tournaments to improve against stronger competition.', 'Visit a nearby college campus casually just to see what college feels like.'], parent: ['Track rough interest: big vs. small school, urban vs. rural, distance from home.', 'No need to panic—even D1 cannot call you for over a year.'], watch: 'Don’t confuse early tournament exposure with being "behind."' }
     },
     so: {
-      fall: { phase: 'Build Your Radar', player: ['Cut your first tight 2:30–3:00 highlight reel (send to club coach FIRST).', 'Set up your player-owned IMLCA profile.', 'Build an initial list of 20–30 realistic + stretch schools across divisions.'], parent: ['Confirm NCAA / NAIA core course track with HS counselor.', 'Use the Tracker spreadsheet to organize school list.', 'Do NOT favorite schools on your player’s IMLCA.'], watch: 'For D1, phone calls are barred BOTH ways until Wed after Labor Day of junior year.' },
-      winter: { phase: 'Pre-Spring Board Prep', player: ['Update highlight tape and fill out online questionnaires for top schools.', 'Send polite intro emails (2 paragraphs max) to D2/D3/NAIA/MCLA coaches—or interest notes to D1.', 'Focus on winter workouts, speed, and keeping GPA high.'], parent: ['Run the "Buyer Beware" 3-question check on every winter/summer camp invite.', 'Review realistic finances before booking campus trips.'], watch: 'D1 coaches are building junior boards right now, but cannot call or message you back yet.' },
+      fall: { phase: 'Build Your Radar', player: ['Cut your first tight 2:30–3:00 highlight reel (send to club coach FIRST).', 'Set up your player-owned IMLCA profile.', 'Build an initial list of 20–30 realistic + stretch schools across divisions.'], parent: ['Confirm NCAA / NAIA core course track with HS counselor.', 'Use The Workbench to organize your school list.', 'Do NOT favorite schools on your player’s IMLCA.'], watch: 'For D1, phone calls are barred BOTH ways until Wed after Labor Day of junior year.' },
+      winter: { phase: 'Pre-Spring Board Prep', player: ['Update highlight tape and fill out online questionnaires for top schools.', 'Send polite intro emails (2 paragraphs max) to D2/D3/NAIA/MCLA coaches—or interest notes to D1.', 'Focus on winter workouts, speed, and keeping GPA high.'], parent: ['Vet every winter/summer camp or showcase invite with the 3-question check.', 'Review realistic finances before booking campus trips.'], watch: 'D1 coaches are building junior boards right now, but cannot call or message you back yet.' },
       spring: { phase: 'HS Spring Season — Clip Every Game', player: ['Clip highlights right after EVERY HS game (avoid scrambling in fall).', 'Track real HS spring stats.', 'Keep pushing academics and ask teachers about SAT/ACT prep timeline.'], parent: ['Schedule unofficial casual campus walks if traveling nearby.', 'Remember D2 off-campus contact/official visits open June 15 after this spring!'], watch: 'If a college coach watches your HS game, keep calm, respectful body language on the sideline.' },
-      summer: { phase: 'Prime Evaluation Window', player: ['Send pre-event schedule heads-ups 5–7 days before club tournaments.', 'Practice your 20-second in-person sideline intro script.', 'Ask your club coach for an honest mid-summer level check (D1/D2/D3/NAIA/MCLA).'], parent: ['Keep D2/D3/NAIA doors wide open—coaches CAN call/text/email you anytime!', 'Log every coach interaction in the Tracker right after events.'], watch: 'D1 contact opens soon (Wed after Labor Day of junior year at 7 a.m. ET). Prep your top list now.' }
+      summer: { phase: 'Prime Evaluation Window', player: ['Send pre-event schedule heads-ups 5–7 days before club tournaments.', 'Practice your 20-second in-person sideline intro script.', 'Ask your club coach for an honest mid-summer level check (D1/D2/D3/NAIA/MCLA).'], parent: ['Keep D2/D3/NAIA doors wide open—coaches CAN call/text/email you anytime!', 'Log every coach interaction in The Workbench right after events.'], watch: 'D1 contact opens soon (Wed after Labor Day of junior year at 7 a.m. ET). Prep your top list now.' }
     },
     jr: {
       fall: { phase: 'Active Recruiting Season', player: ['D1 contact is OPEN (Wed after Labor Day, 7 a.m. ET)—be ready to answer calls and respond fast!', 'Keep IMLCA film updated (2:30–3:00 max) with fall clips.', 'Practice coach interview questions out loud before calls.'], parent: ['Register with NCAA Eligibility Center (D1/D2) and NAIA Eligibility Center (if applicable).', 'Let the player own EVERY phone call and campus visit.', 'Support travel logistics for selective visits/events only.'], watch: 'Watch D1 dead periods: Nov 9–12, Nov 23–29, Dec 9–13 (IMLCA Convention), Dec 24–Jan 3.' },
       winter: { phase: 'Golden Board-Building Window', player: ['Send proactive IMLCA + email updates NOW—coaches are solidifying boards before spring seasons start.', 'Follow up with every coach you met in fall.', 'Pick 1–3 realistic, high-value winter/summer prospect camps.'], parent: ['Once spring college games start, recruiting takes a back seat—get notes out early!', 'Have an honest family budget talk on every school still on the active list.'], watch: 'This Dec–Jan stretch is one of the highest-ROI outreach windows of the entire process.' },
-      spring: { phase: 'HS Season + Post-Season Outreach', player: ['Clip EVERY HS game and update spring stats.', 'Time follow-up emails RIGHT after target college teams’ seasons end (May/June).', 'Prep and take SAT/ACT (strong scores boost D3 pre-reads & merit aid).'], parent: ['Keep expectations steady—college coaches are busy in-season March–April.', 'Start narrowing the Tracker to your true top 10–15 schools.'], watch: 'Check D1 May dead period (May 28–June 1 noon). Send fresh film as soon as your season wraps.' },
+      spring: { phase: 'HS Season + Post-Season Outreach', player: ['Clip EVERY HS game and update spring stats.', 'Time follow-up emails RIGHT after target college teams’ seasons end (May/June).', 'Prep and take SAT/ACT (strong scores boost D3 pre-reads & merit aid).'], parent: ['Keep expectations steady—college coaches are busy in-season March–April.', 'Start narrowing your list in The Workbench to your true top 10–15 schools.'], watch: 'Check D1 May dead period (May 28–June 1 noon). Send fresh film as soon as your season wraps.' },
       summer: { phase: 'Visits, Camps & Decision Prep', player: ['Attend high-fit prospect days where coaches already know your name.', 'Prepare questions for coaches (roster size, class size, majors, cost, freshman role).', 'For D3: ask coaches when they want your transcript for an academic pre-read.'], parent: ['Compare total net cost (after merit/need/athletic aid) side-by-side.', 'Remember written D1 athletic aid offers open Aug 1 of senior year.'], watch: 'Watch D1 July dead period (July 1–10). Don’t burn cash on random showcase events.' }
     },
     sr: {
@@ -1928,6 +1961,22 @@ Thanks,
       });
     });
   });
+
+  // Scroll-spy active sticky nav tab
+  (function initNavSpy() {
+    const navLinks = Array.from(document.querySelectorAll('nav a[href^="#"]'));
+    const sections = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+    if (!('IntersectionObserver' in window) || !sections.length) return;
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = '#' + entry.target.id;
+          navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === id));
+        }
+      });
+    }, { rootMargin: '-18% 0px -70% 0px' });
+    sections.forEach(sec => obs.observe(sec));
+  })();
 
   // Initial render
   setActivePills();
