@@ -914,9 +914,9 @@
           <div class="flow-arrow">→</div>
           <div class="flow-step triage" data-step="3">
             <span class="here-badge">You should be here</span>
-            <div class="step-num">Step 4 · Decision</div>
-            <h4>“Buyer Beware” Triage</h4>
-            <p>Got an invite to a camp or showcase? Run the <strong>3-question check</strong> below before paying a dime.</p>
+            <div class="step-num">Step 4</div>
+            <h4>Narrow List &amp; Get Evaluated (Smartly)</h4>
+            <p>Trim to your top target schools based on fit and early coach interest, pick events that put you in front of <em>those</em> coaches, and vet invites below.</p>
           </div>
           <div class="flow-arrow">→</div>
           <div class="flow-step" data-step="4">
@@ -951,16 +951,16 @@
 
       <div class="triage-detail">
         <div class="triage-card">
-          <strong>Check 1: Is it personal or a mass blast?</strong><br>
-          A real invite references your play, film, or club. A mass email with generic praise is usually revenue—not recruiting.
+          <strong>Check 1: Marketing blast or real interest?</strong><br>
+          Very few showcases truly <em>invite</em> players—most send marketing emails to fill spots. A real invite references your play, film, or club, or ties directly to a school on your narrowed list.
         </div>
         <div class="triage-card">
-          <strong>Check 2: What does your club coach say?</strong><br>
-          Forward the invite to your club director before registering. They know which events coaches actually attend to evaluate.
+          <strong>Check 2: Will <em>your</em> target coaches be there?</strong><br>
+          Work backward from your narrowed list and check with your club coach before paying—confirm which tournaments, prospect days, and showcases those coaches actually attend to evaluate.
         </div>
         <div class="triage-card">
-          <strong>Check 3: Is it a realistic fit?</strong><br>
-          Only spend travel/camp money on schools where your grades, play level, and family budget actually align.
+          <strong>Check 3: Worth the time &amp; money for the exposure?</strong><br>
+          Only spend travel/camp dollars where grades, play level, budget, and Commit RAG align—skip generic pay-to-play events that don’t move your top list forward.
         </div>
       </div>
 
@@ -1650,7 +1650,7 @@ Thanks,
     'Step 1 · Build the Foundation',
     'Step 2 · Build Your Profile',
     'Step 3 · Proactive Outreach',
-    'Step 4 · “Buyer Beware” Triage',
+    'Step 4 · Narrow List & Get Evaluated (Smartly)',
     'Step 5 · Calls, Visits & Evaluations',
     'Step 6 · Offer & Commit'
   ];
@@ -1665,7 +1665,7 @@ Thanks,
     { step: 1, id: 'c_quest', text: 'College recruiting questionnaires submitted (track in Workbench → Target Schools)' },
     { step: 2, id: 'c_notes', text: 'Short 2-paragraph intro notes sent & logged in Workbench → Outreach Log' },
     { step: 2, id: 'c_clip', text: 'Clipping highlights right after every HS / club game' },
-    { step: 3, id: 'c_triage', text: 'Every camp/showcase invite cleared through 3-question check + Workbench Commit RAG' },
+    { step: 3, id: 'c_triage', text: 'Target list narrowed by fit & coach interest; every showcase/camp vetted for target-coach exposure & ROI' },
     { step: 3, id: 'c_intro', text: '20-second sideline intro script practiced out loud' },
     { step: 4, id: 'c_elig', text: 'NCAA / NAIA Eligibility Center registration started (if applicable)' },
     { step: 4, id: 'c_prep', text: 'School conference, location & all coach names memorized before calls' },
@@ -1722,10 +1722,10 @@ Thanks,
       return { step: 2, why: 'Send short, personalized 2-paragraph outreach notes with your film and game schedules. ' + division + ' coaches can respond any time.' };
     }
     if (step === 3) {
-      if (division === 'D1') return { step: 3, why: 'Prime evaluation summer before D1 contact opens (' + d1Date + ' at 7 a.m. ET). Run the 3-question check on every camp/showcase invite before paying.' };
-      if (division === 'D3') return { step: 3, why: 'Triage winter/spring prospect days carefully—only pay for D3 schools where your grades, budget, and play level truly align (pre-reads heat up next summer/fall).' };
-      if (division === 'MCLA') return { step: 3, why: 'Visit campuses and shortlist your top universities as college applications open—no need to spend on recruiting showcases.' };
-      return { step: 3, why: 'Run the 3-question Buyer Beware check on camp and prospect-day invites before spending—stick to realistic ' + division + ' fits.' };
+      if (division === 'D1') return { step: 3, why: 'Narrow to your top D1 targets based on fit and early feedback, then pick summer tournaments, prospect days, and showcases that get you in front of those coaches before contact opens (' + d1Date + ' at 7 a.m. ET). Vet marketing blasts before paying.' };
+      if (division === 'D3') return { step: 3, why: 'Narrow your D3 list based on fit and early coach interest, then pick prospect days and tournaments where those coaches actually evaluate (vet marketing emails for time/money ROI before pre-reads heat up next summer/fall).' };
+      if (division === 'MCLA') return { step: 3, why: 'Narrow to your top universities as applications open, visit campuses, and connect with club coaches—no need to spend on paid recruiting showcases.' };
+      return { step: 3, why: 'Narrow to your top ' + division + ' targets based on fit and coach interest, evaluate incoming contacts, and choose only tournaments or showcases that put you in front of those coaches for real ROI.' };
     }
     if (step === 4) {
       if (division === 'D1') return { step: 4, why: 'Direct D1 contact is OPEN (' + d1Date + '). Take calls, schedule official/unofficial visits, and watch fall dead periods.' };
