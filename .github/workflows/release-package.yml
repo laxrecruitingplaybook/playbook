@@ -1,0 +1,54 @@
+name: Build & Publish Release Packet
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag (e.g. v1.4.0)'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Package offline ZIP bundle
+        env:
+          INPUT_TAG: ${{ inputs.tag }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          if [ -n "$INPUT_TAG" ]; then
+            TAG="$INPUT_TAG"
+          fi
+          echo "RELEASE_TAG=$TAG" >> "$GITHUB_ENV"
+
+          STAGE="College_Lacrosse_Recruiting_Packet_${TAG}"
+          mkdir -p "$STAGE"
+          cp index.html "$STAGE/01_Lax_Recruiting_Guide.html"
+          cp 02_Lax_Recruiting_Tracker.xlsx "$STAGE/02_Lax_Recruiting_Tracker.xlsx"
+          cp LICENSE "$STAGE/LICENSE"
+          cp README.md "$STAGE/README.md"
+          zip -r "${STAGE}.zip" "$STAGE"
+          echo "ZIP_FILE=${STAGE}.zip" >> "$GITHUB_ENV"
+
+      - name: Create or update GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release upload "$RELEASE_TAG" "$ZIP_FILE" "02_Lax_Recruiting_Tracker.xlsx" --clobber
+          else
+            gh release create "$RELEASE_TAG" \
+              "$ZIP_FILE" \
+              "02_Lax_Recruiting_Tracker.xlsx" \
+              --title "College Lacrosse Recruiting Packet $RELEASE_TAG" \
+              --notes "Offline bundle containing **The Playbook** (\`01_Lax_Recruiting_Guide.html\`) and **The Workbench** (\`02_Lax_Recruiting_Tracker.xlsx\`), plus LICENSE and README. Live online version: https://laxrecruitingplaybook.github.io/playbook/"
+          fi
