@@ -1,6 +1,6 @@
 # Men's College Lacrosse Recruiting Packet
 
-**Current Release:** `v1.1.0` · **Last refreshed:** Dec 23, 2026 · **Next scheduled refresh:** Jan 1, 2027 *(monthly on the 1st)*
+**Current Release:** `v1.2.0` · **Last refreshed:** Dec 24, 2026 · **Next scheduled refresh:** Jan 1, 2027 *(monthly on the 1st)*
 
 A free, independent, community-built recruiting packet for players and families covering **NCAA D1, D2, D3, NAIA, and MCLA** (**624** programs total).
 
@@ -17,8 +17,17 @@ The Playbook and The Workbench are designed as companions that do **not** feed d
 
 Keep both files in the same folder when saving locally so the download links in The Playbook work seamlessly.
 
+## Versioning Policy
+
+This packet uses `vMAJOR.MINOR.PATCH` versioning so families know whether to re-download the workbook:
+
+- **Major (`v2.0.0`):** Annual recruiting-season rollover (new NCAA/NAIA/MCLA year, annual College Scorecard / CDS GPA refresh, or major rule overhaul) or structural Excel changes (moved columns/tabs) where starting from a fresh copy is recommended.
+- **Minor (`v1.2.0`):** New Playbook sections or interactive features, scoring/Step Matrix logic changes, new rubric tables, or workbook capacity bumps.
+- **Patch (`v1.2.1`):** Scheduled 1st-of-the-month data refreshes (commit counts, polls/records, dead periods), wording/typo fixes, disclaimer updates, or broken-link fixes.
+
 ## Changelog
 
+- **`v1.2.0` (Dec 24, 2026):** Synced a reality-based monotonic 12×5 Step Matrix (`D1 ≥ D2 ≥ D3 ≥ NAIA ≥ MCLA`) across both The Playbook and The Workbench (`_RefData` + `Start Here` + `Checklist & Flow`), set D1 Junior Winter/Spring to Step 6, reframed Step 4 as **Narrow List & Get Evaluated (Smartly)**, made all 6 Playbook step cards clickable/tappable with an interactive detail panel, added **Club & HS Coach** coordination and staff-relationship guidance, and documented the Major/Minor/Patch versioning policy.
 - **`v1.1.0` (Dec 23, 2026):** Added own-voice / no-AI-written-emails template guidance, plain-English **Overall Fit Verdict** rubric in both The Playbook and The Workbench (`Start Here` §7 + `All Lax Schools!T4` hover note), bumped `Target Schools` cap from 100 → 250 rows with `★ Great Fit` ranked before `~ Check / Stretch`, replaced public email footer with GitHub Issues (monthly review), and added the As-Is Free Resource & rapid commitment-data currency disclaimer.
 - **`v1.0.0` (Dec 23, 2026):** Initial public release — 624-school directory, College Scorecard (Nov 2, 2026), 222 CDS C12 GPAs, 2026 USILA/NAIA/MCLA polls & records, Club Tier dropdown, dynamic Commit RAG status (with RAG-gated Overall Fit Verdict), validated coach-contact cycle, dynamic Step 5 per pathway, and CC BY-NC-SA 4.0 license.
 
