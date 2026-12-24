@@ -921,8 +921,8 @@
           <div class="flow-step" data-step="4">
             <span class="here-badge">You should be here</span>
             <div class="step-num">Step 5</div>
-            <h4>Calls, Visits & Pre-Reads</h4>
-            <p>Talk with coaches (division rules apply), tour campuses, and submit transcripts for D3 academic pre-reads.</p>
+            <h4 id="step5Title">Calls, Visits &amp; Evaluations</h4>
+            <p id="step5Desc">Talk with coaches (division rules apply), tour campuses, and complete academic checks or visits for your pathway.</p>
           </div>
           <div class="flow-arrow">→</div>
           <div class="flow-step final" data-step="5">
@@ -1583,7 +1583,7 @@ Thanks,
     'Step 2 · Build Your Profile',
     'Step 3 · Proactive Outreach',
     'Step 4 · “Buyer Beware” Triage',
-    'Step 5 · Calls, Visits & Pre-Reads',
+    'Step 5 · Calls, Visits & Evaluations',
     'Step 6 · Offer & Commit'
   ];
 
@@ -1692,7 +1692,19 @@ Thanks,
     });
   }
 
+  const STEP5_BY_DIV = {
+    D1: { title: 'Calls, Visits & Academic Checks', desc: 'Direct calls, official/unofficial visits, and Ivy/Patriot academic checks (watch dead periods).', banner: 'Step 5 · Calls, Visits & Academic Checks' },
+    D2: { title: 'Calls, Visits & Official Trips', desc: 'Calls open anytime; off-campus contact and official visits open Jun 15 after sophomore year.', banner: 'Step 5 · Calls, Visits & Official Trips' },
+    D3: { title: 'Calls, Visits & Pre-Reads', desc: 'Talk with coaches, tour campuses, and submit transcripts for D3 academic pre-reads.', banner: 'Step 5 · Calls, Visits & Pre-Reads' },
+    NAIA: { title: 'Calls, Visits & Tryouts', desc: 'Talk with coaches anytime, tour campuses, and attend up to 2-day on-campus tryouts.', banner: 'Step 5 · Calls, Visits & Tryouts' },
+    MCLA: { title: 'Apply & Connect', desc: 'Apply through regular university admissions and connect directly with the club coach.', banner: 'Step 5 · Apply & Connect' }
+  };
+
   function renderFlow() {
+    const s5 = STEP5_BY_DIV[state.division] || STEP5_BY_DIV.D1;
+    document.getElementById('step5Title').textContent = s5.title;
+    document.getElementById('step5Desc').textContent = s5.desc;
+    STEP_NAMES[4] = s5.banner;
     const info = getGradeLabel(state.grad);
     const seasonNames = { fall: 'Fall (Sep–Nov)', winter: 'Winter (Dec–Feb)', spring: 'Spring (Mar–May)', summer: 'Summer (Jun–Aug)' };
     const pos = getFlowPosition(info.key, state.season, state.division, state.grad);
