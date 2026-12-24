@@ -1,6 +1,6 @@
 # Men's College Lacrosse Recruiting Packet
 
-**Current Release:** `v1.2.0` · **Last refreshed:** Dec 24, 2026 · **Next scheduled refresh:** Jan 1, 2027 *(monthly on the 1st)*
+**Current Release:** `v1.2.1` · **Last refreshed:** Dec 24, 2026 · **Next scheduled refresh:** Jan 1, 2027 *(monthly on the 1st)*
 
 A free, independent, community-built recruiting packet for players and families covering **NCAA D1, D2, D3, NAIA, and MCLA** (**624** programs total).
 
@@ -27,6 +27,7 @@ This packet uses `vMAJOR.MINOR.PATCH` versioning so families know whether to re-
 
 ## Changelog
 
+- **`v1.2.1` (Dec 24, 2026):** Added visible **Free for Families · Not for Resale** notices to The Playbook and The Workbench, plain-English allowed vs. prohibited commercial-use terms in `LICENSE` and `README.md`, and source/metadata anti-theft attribution notices (keeping CC BY-NC-SA 4.0).
 - **`v1.2.0` (Dec 24, 2026):** Synced a reality-based monotonic 12×5 Step Matrix (`D1 ≥ D2 ≥ D3 ≥ NAIA ≥ MCLA`) across both The Playbook and The Workbench (`_RefData` + `Start Here` + `Checklist & Flow`), set D1 Junior Winter/Spring to Step 6, reframed Step 4 as **Narrow List & Get Evaluated (Smartly)**, made all 6 Playbook step cards clickable/tappable with an interactive detail panel, added **Club & HS Coach** coordination and staff-relationship guidance, and documented the Major/Minor/Patch versioning policy.
 - **`v1.1.0` (Dec 23, 2026):** Added own-voice / no-AI-written-emails template guidance, plain-English **Overall Fit Verdict** rubric in both The Playbook and The Workbench (`Start Here` §7 + `All Lax Schools!T4` hover note), bumped `Target Schools` cap from 100 → 250 rows with `★ Great Fit` ranked before `~ Check / Stretch`, replaced public email footer with GitHub Issues (monthly review), and added the As-Is Free Resource & rapid commitment-data currency disclaimer.
 - **`v1.0.0` (Dec 23, 2026):** Initial public release — 624-school directory, College Scorecard (Nov 2, 2026), 222 CDS C12 GPAs, 2026 USILA/NAIA/MCLA polls & records, Club Tier dropdown, dynamic Commit RAG status (with RAG-gated Overall Fit Verdict), validated coach-contact cycle, dynamic Step 5 per pathway, and CC BY-NC-SA 4.0 license.
@@ -45,6 +46,9 @@ Not affiliated with or endorsed by any club, recruiting service, NCAA, NAIA, USI
 ## License & Contact
 
 Original structure, formulas, text, and templates are licensed under **[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)**.
+
+- **Allowed:** Players, families, and coaches using or sharing this packet **100% free** with credit.
+- **Not allowed:** Selling it, bundling it into paid club dues or recruiting-service packages, white-labeling/rebranding it for a business, or putting it behind a paywall or lead-capture gate.
 
 Spot outdated data or a broken link? Report it on this project's GitHub Issues page (reviewed during monthly refreshes; individual replies not guaranteed).
 
