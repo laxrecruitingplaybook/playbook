@@ -1682,50 +1682,64 @@ Thanks,
     if (gradeKey === 'post') {
       return { step: 5, why: 'If already placed, stay eligible. If transferring or taking a gap year, confirm compliance rules before contacting ' + division + ' coaches.' };
     }
-    if (gradeKey === 'so') {
-      if (season === 'fall') {
-        return { step: 1, why: 'Cut your first 2:30–3:00 film (club coach review first), build your player-owned IMLCA profile, and start a realistic school list.' };
+
+    // Reality-based monotonic matrix (0-indexed: 0=Step 1 ... 5=Step 6; D1 >= D2 >= D3 >= NAIA >= MCLA)
+    const MATRIX = {
+      so: {
+        fall:   { D1: 1, D2: 0, D3: 0, NAIA: 0, MCLA: 0 },
+        winter: { D1: 1, D2: 1, D3: 0, NAIA: 0, MCLA: 0 },
+        spring: { D1: 2, D2: 1, D3: 1, NAIA: 1, MCLA: 0 },
+        summer: { D1: 3, D2: 2, D3: 1, NAIA: 1, MCLA: 1 }
+      },
+      jr: {
+        fall:   { D1: 4, D2: 3, D3: 2, NAIA: 2, MCLA: 1 },
+        winter: { D1: 5, D2: 4, D3: 3, NAIA: 2, MCLA: 1 },
+        spring: { D1: 5, D2: 4, D3: 3, NAIA: 3, MCLA: 2 },
+        summer: { D1: 5, D2: 4, D3: 4, NAIA: 3, MCLA: 2 }
+      },
+      sr: {
+        fall:   { D1: 5, D2: 5, D3: 4, NAIA: 4, MCLA: 3 },
+        winter: { D1: 5, D2: 5, D3: 5, NAIA: 4, MCLA: 4 },
+        spring: { D1: 5, D2: 5, D3: 5, NAIA: 5, MCLA: 5 },
+        summer: { D1: 5, D2: 5, D3: 5, NAIA: 5, MCLA: 5 }
       }
-      if (season === 'winter') {
-        if (division === 'D1') return { step: 1, why: 'Polish film, fill out questionnaires, and track targets. D1 phone calls are barred both ways until ' + d1Date + '.' };
-        return { step: 2, why: division + ' coaches can talk any time—send concise 2-paragraph intro notes with your updated film before spring.' };
-      }
-      if (season === 'spring') {
-        if (division === 'D1') return { step: 2, why: 'Clip every HS game and send one-way interest notes/questionnaires only (no calls back until ' + d1Date + ').' };
-        return { step: 2, why: 'Clip every HS game and send spring updates. ' + (division === 'D2' ? 'D2 off-campus contact & official visits open June 15!' : division + ' coaches can respond any time.') };
-      }
-      if (division === 'D2') return { step: 4, why: 'June 15 after sophomore year opened D2 off-campus contact and official visits—take selective visits and stay in touch.' };
-      if (division === 'D1') return { step: 3, why: 'Triage summer camps/showcases carefully before spending. Direct D1 contact opens ' + d1Date + ' at 7 a.m. ET.' };
-      return { step: 3, why: 'Run the 3-question check on summer events/prospect days. ' + division + ' coaches can talk openly anytime.' };
+    };
+
+    const step = (MATRIX[gradeKey] && MATRIX[gradeKey][season] && MATRIX[gradeKey][season][division] !== undefined)
+      ? MATRIX[gradeKey][season][division] : 0;
+
+    if (step === 0) {
+      return { step: 0, why: 'Focus on grades, strength/speed, and a realistic school-fit list first. ' + division + ' recruiting moves later than D1—no need to rush film or paid events yet.' };
     }
-    if (gradeKey === 'jr') {
-      if (season === 'fall') {
-        if (division === 'D1') return { step: 4, why: 'Direct D1 contact is OPEN (' + d1Date + '). Answer calls, schedule visits, and watch fall dead periods.' };
-        if (division === 'D3') return { step: 3, why: 'Focus on realistic academic + athletic prospect days and campus visits. D3 academic pre-reads usually heat up next spring/summer.' };
-        if (division === 'MCLA') return { step: 2, why: 'Keep MCLA schools on your list and send casual intro emails—no contact calendar or rush.' };
-        return { step: 4, why: division + ' calls, visits, and active evaluations are wide open right now.' };
-      }
-      if (season === 'winter') {
-        if (division === 'D1') return { step: 5, why: 'Most of the D1 class commits in Sept–Nov after contact opens, so active D1 recruits are wrapping up offers and decisions (Step 6). Check each school’s Commit RAG in The Workbench for any late open spots. No D1 contact yet? Skip paid D1 discovery camps and shift main energy to D2, D3, NAIA & MCLA.' };
-        if (division === 'D2') return { step: 4, why: 'Coaches are locking in recruiting boards before spring. Keep calls, visits, and updates active.' };
-        if (division === 'D3') return { step: 3, why: 'Triage winter/spring prospect days carefully for schools where your grades + budget fit. Keep coach notes warm.' };
-        if (division === 'NAIA') return { step: 4, why: 'Calls, visits, 2-day tryouts, and stacked aid conversations are all active right now.' };
-        return { step: 2, why: 'No strict deadline for MCLA—keep emailing club coaches and plan casual campus visits.' };
-      }
-      if (season === 'spring') {
-        if (division === 'MCLA') return { step: 2, why: 'Send spring updates to club coaches and narrow which large universities you want to apply to.' };
-        if (division === 'D1') return { step: 5, why: 'Almost all D1 spots are filled or in final offer stages by spring of junior year. Check Commit RAG for rare late openings; otherwise focus energy on D2, D3, NAIA & MCLA.' };
-        if (division === 'D3') return { step: 4, why: 'Clip every HS game and ask D3 coaches when they want your transcript for a summer/fall academic pre-read.' };
-        return { step: 4, why: 'Clip every HS game and time outreach right after college teams’ seasons end (May/June).' };
-      }
-      if (division === 'D1') return { step: 5, why: 'Offers and commitment decisions accelerate for rising seniors. Written D1 athletic aid offers open Aug 1.' };
-      if (division === 'MCLA') return { step: 3, why: 'Visit campuses and shortlist schools before college applications open this fall.' };
-      return { step: 4, why: division === 'D3' ? 'Prime D3 academic pre-read and visit window—submit transcripts and compare true net cost.' : 'Narrow to your best-fit visits, tryouts, and scholarship talks.' };
+    if (step === 1) {
+      if (division === 'D1') return { step: 1, why: 'Cut a tight 2:30–3:00 highlight reel (club coach review first), build your player-owned IMLCA profile, and fill out questionnaires. D1 phone calls are barred both ways until ' + d1Date + '.' };
+      if (division === 'MCLA') return { step: 1, why: 'Build your target list of universities you want to attend, cut a clean 2:30–3:00 highlight reel, and prepare to email club coaches.' };
+      return { step: 1, why: 'Build a realistic ' + division + ' fit list in The Workbench, cut a tight 2:30–3:00 highlight reel (club coach review first), and complete online questionnaires.' };
     }
-    if (division === 'MCLA' && (season === 'fall' || season === 'winter')) {
-      return { step: 4, why: 'Apply to the university through normal admissions and connect directly with the club coach.' };
+    if (step === 2) {
+      if (division === 'D1') return { step: 2, why: 'Clip every HS game and send short, one-way intro notes and schedules (D1 coaches cannot call or reply until ' + d1Date + ').' };
+      if (division === 'MCLA') return { step: 2, why: 'Send concise 2-paragraph intro emails with film to MCLA club coaches and narrow which universities you plan to apply to.' };
+      return { step: 2, why: 'Send short, personalized 2-paragraph outreach notes with your film and game schedules. ' + division + ' coaches can respond any time.' };
     }
-    return { step: 5, why: season === 'summer' ? 'Transition to college lacrosse: follow summer conditioning and finish eligibility checks.' : 'Finalize visits, aid letters, and commitments (or pursue late open D2/D3/NAIA/MCLA roster spots).' };
+    if (step === 3) {
+      if (division === 'D1') return { step: 3, why: 'Prime evaluation summer before D1 contact opens (' + d1Date + ' at 7 a.m. ET). Run the 3-question check on every camp/showcase invite before paying.' };
+      if (division === 'D3') return { step: 3, why: 'Triage winter/spring prospect days carefully—only pay for D3 schools where your grades, budget, and play level truly align (pre-reads heat up next summer/fall).' };
+      if (division === 'MCLA') return { step: 3, why: 'Visit campuses and shortlist your top universities as college applications open—no need to spend on recruiting showcases.' };
+      return { step: 3, why: 'Run the 3-question Buyer Beware check on camp and prospect-day invites before spending—stick to realistic ' + division + ' fits.' };
+    }
+    if (step === 4) {
+      if (division === 'D1') return { step: 4, why: 'Direct D1 contact is OPEN (' + d1Date + '). Take calls, schedule official/unofficial visits, and watch fall dead periods.' };
+      if (division === 'D2') return { step: 4, why: 'Active D2 evaluation window—take coach calls, schedule campus visits (official visits opened June 15 post-sophomore), and compare stacked merit + athletic aid.' };
+      if (division === 'D3') return { step: 4, why: 'Prime D3 academic pre-read and campus visit window—submit transcripts/scores, tour campuses, and verify real net cost before ED/EA.' };
+      if (division === 'NAIA') return { step: 4, why: 'Active NAIA calls, campus visits, up to 2-day on-campus tryouts, and stacked athletic + academic aid conversations.' };
+      return { step: 4, why: 'Apply to the university through normal admissions and connect directly with the MCLA club coach about roster spots.' };
+    }
+    // step === 5 (Step 6: Offer & Commit)
+    if (division === 'D1') {
+      if (gradeKey === 'jr') return { step: 5, why: 'Most of the D1 class commits in Sept–Nov after contact opens, so active D1 recruits are wrapping up offers and decisions. Check each school’s Commit RAG in The Workbench for any late open spots; if you have no D1 contact yet, shift main energy to D2, D3, NAIA & MCLA.' };
+      return { step: 5, why: season === 'summer' ? 'Transition to college lacrosse: follow summer conditioning and complete NCAA Eligibility Center certification.' : 'Finalize written aid offers, admissions, and NCAA Eligibility Center tasks (or pursue late open D2/D3/NAIA/MCLA roster spots).' };
+    }
+    return { step: 5, why: season === 'summer' ? 'Transition to college lacrosse: follow your program’s summer conditioning packet and complete final eligibility/admissions steps.' : 'Compare full net cost, roster fit, and major options—then finalize your commitment, ED/EA application, or late open ' + division + ' roster spot.' };
   }
 
   function renderChecklist(maxStep) {
