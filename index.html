@@ -1706,7 +1706,7 @@ Thanks,
         return { step: 4, why: division + ' calls, visits, and active evaluations are wide open right now.' };
       }
       if (season === 'winter') {
-        if (division === 'D1') return { step: 3, why: 'Past the big Sept/Oct D1 wave: check each school’s Commit RAG in The Workbench and confirm with your club coach whether D1 is still realistic. Already in active D1 talks? Treat this as Step 5 (calls/visits) or Step 6 (offers). No contact yet? Shift main energy to D2, D3, NAIA & MCLA.' };
+        if (division === 'D1') return { step: 5, why: 'Most of the D1 class commits in Sept–Nov after contact opens, so active D1 recruits are wrapping up offers and decisions (Step 6). Check each school’s Commit RAG in The Workbench for any late open spots. No D1 contact yet? Skip paid D1 discovery camps and shift main energy to D2, D3, NAIA & MCLA.' };
         if (division === 'D2') return { step: 4, why: 'Coaches are locking in recruiting boards before spring. Keep calls, visits, and updates active.' };
         if (division === 'D3') return { step: 3, why: 'Triage winter/spring prospect days carefully for schools where your grades + budget fit. Keep coach notes warm.' };
         if (division === 'NAIA') return { step: 4, why: 'Calls, visits, 2-day tryouts, and stacked aid conversations are all active right now.' };
@@ -1714,6 +1714,7 @@ Thanks,
       }
       if (season === 'spring') {
         if (division === 'MCLA') return { step: 2, why: 'Send spring updates to club coaches and narrow which large universities you want to apply to.' };
+        if (division === 'D1') return { step: 5, why: 'Almost all D1 spots are filled or in final offer stages by spring of junior year. Check Commit RAG for rare late openings; otherwise focus energy on D2, D3, NAIA & MCLA.' };
         if (division === 'D3') return { step: 4, why: 'Clip every HS game and ask D3 coaches when they want your transcript for a summer/fall academic pre-read.' };
         return { step: 4, why: 'Clip every HS game and time outreach right after college teams’ seasons end (May/June).' };
       }
