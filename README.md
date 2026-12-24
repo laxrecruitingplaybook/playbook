@@ -1,10 +1,12 @@
 # Men's College Lacrosse Recruiting Packet
 
+**Current Release:** `v1.0.0` · **Last refreshed:** Dec 23, 2026 · **Next scheduled refresh:** Jan 1, 2027 *(monthly on the 1st)*
+
 A free, independent, community-built recruiting packet for players and families covering **NCAA D1, D2, D3, NAIA, and MCLA** (**624** programs total).
 
 ## What's Inside
 
-- **`index.html` — The Playbook:** Open in any browser for the interactive "You Are Here" action finder, 6-step recruiting flow chart, "Have You Done These Things?" checklist, division rules & calendars (including the Aug 1, 2026 NCAA D1 men's contact rule change), highlight reel checklist, copy-paste email/call templates, and interview question bank.
+- **`index.html` — The Playbook:** Open in any browser for the interactive "You Are Here" action finder, 6-step recruiting flow chart, validated coach-contact cycle, "Have You Done These Things?" checklist, division rules & calendars (including the Aug 1, 2026 NCAA D1 men's contact rule change), highlight reel checklist, copy-paste email/call templates, and interview question bank.
 - **`02_Lax_Recruiting_Tracker.xlsx` — The Workbench:** Enter your Home State, Budget, Distance, Min Acceptance Rate, SAT/GPA, Graduation Year, and Club Tier on the `Start Here` tab. All 624 programs auto-score on Cost, Distance, Academic Tier (`Safety` / `Fit` / `Stretch`), **Commit Status (RAG)**, and Overall Fit (`★ Great Fit` / `~ Check / Stretch` / `✗ Not a Fit`), automatically populating your `Target Schools` tab.
 
 ## No Syncing Required
@@ -14,6 +16,10 @@ The Playbook and The Workbench are designed as companions that do **not** feed d
 - **The Workbench** is your single permanent family record.
 
 Keep both files in the same folder when saving locally so the download links in The Playbook work seamlessly.
+
+## Changelog
+
+- **`v1.0.0` (Dec 23, 2026):** Initial public release — 624-school directory, College Scorecard (Nov 2, 2026), 222 CDS C12 GPAs, 2026 USILA/NAIA/MCLA polls & records, Club Tier dropdown, dynamic Commit RAG status (with RAG-gated Overall Fit Verdict), validated coach-contact cycle, dynamic Step 5 per pathway, and CC BY-NC-SA 4.0 license.
 
 ## Sources & Independence
 
