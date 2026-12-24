@@ -861,7 +861,7 @@
         *Calculated automatically for the current school year (<span id="schoolYearNote">2026–2027</span>). Pairs directly with <strong>02_Lax_Recruiting_Tracker.xlsx</strong> to screen school fit, score academics, and log outreach.
       </p>
       <div class="fit-strip">
-        <strong>Do this in The Workbench (<a href="02_Lax_Recruiting_Tracker.xlsx" download><code>02_Lax_Recruiting_Tracker.xlsx</code></a>):</strong> On the <code>Start Here</code> tab, enter your <strong>Grad Year</strong>, <strong>Home State</strong>, <strong>Max Annual Budget</strong>, <strong>Max Distance (mi)</strong>, <strong>Min Acceptance Rate</strong>, <strong>Player SAT / GPA</strong>, and <strong>Club Tier</strong>. On <code>All Lax Schools</code>, all <strong>624 men’s programs</strong> auto-score on Cost, Distance, Academic Tier (<strong>Safety / Fit / Stretch</strong>), Overall Fit (<strong>★ Great Fit</strong> / <strong>~ Check / Stretch</strong> / <strong>✗ Not a Fit</strong>), and <strong>Commit Status (RAG)</strong>—and your <code>Target Schools</code> tab auto-populates with zero copy-pasting.
+        <strong>Do this in The Workbench (<a href="02_Lax_Recruiting_Tracker.xlsx" download><code>02_Lax_Recruiting_Tracker.xlsx</code></a>):</strong> On the <code>Start Here</code> tab, enter your <strong>Grad Year</strong>, <strong>Home State</strong>, <strong>Max Annual Budget</strong>, <strong>Max Distance (mi)</strong>, <strong>Min Acceptance Rate</strong>, <strong>Player SAT / GPA</strong>, and <strong>Club Tier</strong>. On <code>All Lax Schools</code>, all <strong>624 men’s programs</strong> auto-score on Cost, Distance, Academic Tier (<strong>Safety / Fit / Stretch</strong>), Overall Fit (<strong>★ Great Fit</strong> / <strong>~ Check / Stretch</strong> / <strong>✗ Not a Fit</strong>), and <strong>Commit Status (RAG)</strong>—and your <code>Target Schools</code> tab auto-populates with zero copy-pasting. <a href="#fit-verdict" style="color:#065f46; font-weight:700; white-space:nowrap;">See scoring rubric ↓</a>
       </div>
     </div>
   </section>
@@ -1055,6 +1055,61 @@
           <h4>Club Pipeline &amp; Class Commit RAG (Workbench Cols AB–AE)</h4>
           <p>D1 programs recruit heavily from top national clubs—check your club’s historical placement mix on <a href="https://www.recruitplan.com/ranking/clubs/men" target="_blank" rel="noopener">RecruitPlan’s Boys’ Club Rankings</a> (25,826 tracked 2020–2028 commits) and set your <strong>Club Tier</strong> on The Workbench’s <code>Start Here</code> tab. Why D1 fills so early: RecruitPlan’s tracked commits show <strong>92% D1</strong> in the <a href="https://www.recruitplan.com/commits/2028/men" target="_blank" rel="noopener">2028 class</a> (655 commits) vs. <strong>31% D1 / 22% D2 / 46% D3</strong> in the <a href="https://www.recruitplan.com/commits/2027/men" target="_blank" rel="noopener">2027 class</a> (3,221 commits). Pair that with live counts on Inside Lacrosse (<a href="https://www.insidelacrosse.com/recruiting/m/2027/commitments" target="_blank" rel="noopener">2027</a> · <a href="https://www.insidelacrosse.com/recruiting/m/2028/commitments" target="_blank" rel="noopener">2028</a>):</p>
           <p style="margin-top:6px; font-size:12.5px;"><strong>● RED</strong> — Full / Closed (don’t waste cycles) &nbsp;·&nbsp; <strong>▲ AMBER</strong> — Filling Fast (verify spots) &nbsp;·&nbsp; <strong>✓ GREEN</strong> — Open / Early</p>
+        </div>
+      </div>
+
+      <div id="fit-verdict" style="margin-top:18px; scroll-margin-top:72px; border:1px solid var(--border); border-radius:10px; overflow:hidden; background:#fff;">
+        <div style="background:var(--navy); color:#fff; padding:10px 14px; font-size:13.5px; font-weight:700;">
+          How The Workbench Scores “Overall Fit Verdict” <span style="font-weight:400; color:#cbd5e1;">(All Lax Schools col T · mirrors Start Here §7)</span>
+        </div>
+        <div class="table-wrap">
+          <table style="font-size:12.8px;">
+            <thead>
+              <tr>
+                <th style="background:var(--navy-light);">Factor (Col)</th>
+                <th style="background:var(--green-bg); color:#065f46;">★ Great Fit</th>
+                <th style="background:var(--gold-bg); color:#92400e;">~ Check / Stretch</th>
+                <th style="background:var(--red-bg); color:#991b1b;">✗ Not a Fit</th>
+                <th style="background:var(--navy-light);">What It Uses / Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="div-name">Budget Fit (col P)</td>
+                <td>Within (≤ Max Budget)</td>
+                <td>Stretch (+15%) (≤ 1.15×)</td>
+                <td>Over Budget (&gt; 1.15×)</td>
+                <td>Base Scorecard COA; adds Out-of-State − In-State tuition for out-of-state public schools. Blank = ignored.</td>
+              </tr>
+              <tr>
+                <td class="div-name">Distance Fit (col R)</td>
+                <td>Close (≤ Max mi)</td>
+                <td>Mid-Range (≤ 1.3×)</td>
+                <td>Far (&gt; 1.3×)</td>
+                <td>Straight-line miles from your Home State center to campus. Blank = ignored.</td>
+              </tr>
+              <tr>
+                <td class="div-name">Academic Tier (col S)</td>
+                <td>Safety or Fit</td>
+                <td>Stretch (Accept &lt; Min, SAT &gt; +40, or GPA &gt; +0.15)</td>
+                <td>— <em>(downgrades only)</em></td>
+                <td>Safety if Accept ≥ 65%, SAT ≥ Avg+40, or GPA ≥ Avg+0.20 (CDS/manual GPA in col G). Blank = ignored.</td>
+              </tr>
+              <tr>
+                <td class="div-name">Commit RAG (col AD)</td>
+                <td>GREEN (Open / Early, or non-D1)</td>
+                <td>AMBER or — Enter Count (unverified D1)</td>
+                <td>RED (Full / Closed, or late ’27)</td>
+                <td>D1 only (non-D1 is always GREEN). ’27: ≥10 RED, 6–9 AMBER. ’28: ≥12 RED, 6–11 AMBER. ’29+: GREEN.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="padding:10px 14px; background:var(--blue-bg); border-top:1px solid var(--blue-border); font-size:12.5px; color:var(--navy);">
+          <strong>Verdict rule:</strong> Any <strong>✗</strong> = <strong>✗ Not a Fit</strong> (skipped) &nbsp;·&nbsp; Else any <strong>~</strong> = <strong>~ Check / Stretch</strong> (optional toggle in <code>Target Schools!C3</code>) &nbsp;·&nbsp; Else = <strong>★ Great Fit</strong> (auto-fills <code>Target Schools</code>). All 4 profile inputs blank = <code>Set Profile</code>.
+        </div>
+        <div style="padding:8px 14px; font-size:12px; color:var(--muted); background:#fff;">
+          <em>Not scored automatically (your judgment call):</em> playing-level fit (2026 Poll/Record in cols X:Y, LaxNumbers in col Z), Club Tier, actual net aid/scholarships after FAFSA, coach interest, campus vibe &amp; major.
         </div>
       </div>
     </div>
