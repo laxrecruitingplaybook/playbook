@@ -1,0 +1,1797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>College Lacrosse Recruiting Guide — Family Playbook</title>
+<style>
+  :root {
+    --navy: #0f2942;
+    --navy-light: #1c3f60;
+    --slate: #334155;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --accent: #0ea5e9;
+    --accent-dark: #0284c7;
+    --gold: #d97706;
+    --gold-bg: #fffbeb;
+    --gold-border: #fde68a;
+    --green: #059669;
+    --green-bg: #ecfdf5;
+    --green-border: #a7f3d0;
+    --blue-bg: #eff6ff;
+    --blue-border: #bfdbfe;
+    --red: #b91c1c;
+    --red-bg: #fef2f2;
+    --red-border: #fecaca;
+    --radius: 12px;
+    --shadow: 0 1px 3px rgba(15, 41, 66, 0.08), 0 4px 12px rgba(15, 41, 66, 0.04);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--slate);
+    line-height: 1.55;
+    font-size: 15px;
+  }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+    color: #fff;
+    padding: 36px 24px 28px;
+  }
+  .header-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+  }
+  .eyebrow {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #7dd3fc;
+    margin-bottom: 6px;
+  }
+  header h1 {
+    margin: 0;
+    font-size: 30px;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  header p {
+    margin: 8px 0 0;
+    color: #cbd5e1;
+    max-width: 640px;
+    font-size: 15px;
+  }
+  .header-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 15px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.28);
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.15s ease;
+  }
+  .btn:hover { background: rgba(255,255,255,0.22); }
+
+  /* Sticky nav */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 10px 24px;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  .nav-inner a {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--navy);
+    text-decoration: none;
+    padding: 6px 11px;
+    border-radius: 7px;
+    transition: background 0.15s ease;
+  }
+  .nav-inner a:hover { background: #e0f2fe; color: var(--accent-dark); }
+
+  /* Main Container */
+  main {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 28px 24px 64px;
+  }
+  section {
+    margin-bottom: 40px;
+    scroll-margin-top: 66px;
+  }
+  .section-head {
+    margin-bottom: 16px;
+  }
+  .section-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-dark);
+    margin-bottom: 4px;
+  }
+  .section-head h2 {
+    margin: 0;
+    font-size: 24px;
+    color: var(--navy);
+    letter-spacing: -0.01em;
+  }
+  .section-head p {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 14.5px;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 22px;
+  }
+
+  /* You Are Here Controls */
+  .yah-controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+    margin-bottom: 20px;
+  }
+  .control-label {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin-bottom: 8px;
+    display: block;
+  }
+  .pill-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill {
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--navy);
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .pill:hover { border-color: var(--accent); background: #f0f9ff; }
+  .pill.active {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: #fff;
+  }
+
+  .yah-result {
+    border-radius: var(--radius);
+    border: 2px solid var(--navy);
+    background: #fff;
+    overflow: hidden;
+  }
+  .yah-banner {
+    background: var(--navy);
+    color: #fff;
+    padding: 16px 22px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .yah-banner h3 {
+    margin: 0;
+    font-size: 20px;
+  }
+  .yah-phase {
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #0ea5e9;
+    color: #fff;
+  }
+  .yah-body {
+    padding: 22px;
+  }
+  .yah-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+    margin-bottom: 18px;
+  }
+  .yah-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 15px 17px;
+  }
+  .yah-box h4 {
+    margin: 0 0 8px;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--navy);
+  }
+  .yah-box ul {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 14px;
+  }
+  .yah-box li { margin-bottom: 5px; }
+
+  .status-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .status-chip {
+    padding: 10px 12px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    font-size: 12.5px;
+  }
+  .status-chip strong {
+    display: block;
+    font-size: 12px;
+    margin-bottom: 2px;
+  }
+  .chip-open { background: var(--green-bg); border-color: var(--green-border); color: #065f46; }
+  .chip-email { background: var(--gold-bg); border-color: var(--gold-border); color: #92400e; }
+  .chip-prep { background: var(--blue-bg); border-color: var(--blue-border); color: #1e40af; }
+
+  .watchout {
+    margin-top: 14px;
+    background: var(--gold-bg);
+    border: 1px solid var(--gold-border);
+    border-left: 4px solid var(--gold);
+    border-radius: 8px;
+    padding: 11px 15px;
+    font-size: 13.5px;
+    color: #78350f;
+  }
+  .reality-check {
+    margin-top: 12px;
+    background: var(--red-bg);
+    border: 1px solid var(--red-border);
+    border-left: 4px solid var(--red);
+    border-radius: 8px;
+    padding: 11px 15px;
+    font-size: 13.5px;
+    color: #7f1d1d;
+  }
+  .flow-banner.is-alert {
+    background: var(--red-bg);
+    border-color: var(--red-border);
+    border-left-color: var(--red);
+    color: #7f1d1d;
+  }
+  .fit-strip {
+    margin-top: 16px;
+    background: var(--green-bg);
+    border: 1px solid var(--green-border);
+    border-left: 4px solid var(--green);
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 13.5px;
+    color: #064e3b;
+  }
+  .fit-strip strong { color: #065f46; }
+  .callout.danger { background: var(--red-bg); border-color: var(--red-border); color: #7f1d1d; }
+  .callout.danger h4 { color: var(--red); }
+
+  /* Flow Chart */
+  .flow-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .flow-context {
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .flow-context strong { color: var(--navy); }
+  .flow-wrap {
+    overflow-x: auto;
+    padding: 18px 2px 6px;
+  }
+  .flow-row {
+    display: flex;
+    align-items: stretch;
+    gap: 10px;
+    min-width: 820px;
+  }
+  .flow-step {
+    flex: 1;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--navy);
+    border-radius: 10px;
+    padding: 14px 13px;
+    position: relative;
+    transition: all 0.2s ease;
+  }
+  .flow-step.triage {
+    border-top-color: var(--gold);
+    background: var(--gold-bg);
+    border-color: var(--gold-border);
+  }
+  .flow-step.final {
+    border-top-color: var(--green);
+    background: var(--green-bg);
+    border-color: var(--green-border);
+  }
+  .flow-step.is-done {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+    border-top-color: var(--green);
+  }
+  .flow-step.is-done .step-num::after {
+    content: " \2713";
+    color: var(--green);
+    font-weight: 800;
+  }
+  .flow-step.is-future { opacity: 0.58; }
+  .flow-step.is-current {
+    opacity: 1;
+    border: 2px solid var(--accent-dark);
+    border-top: 5px solid var(--accent);
+    background: #f0f9ff;
+    box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.16), 0 8px 20px rgba(15, 41, 66, 0.12);
+    transform: translateY(-2px);
+    z-index: 2;
+  }
+  .here-badge {
+    display: none;
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--accent-dark);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+    box-shadow: 0 2px 6px rgba(2, 132, 199, 0.35);
+  }
+  .flow-step.is-current .here-badge { display: inline-block; }
+  .flow-banner {
+    margin-top: 14px;
+    background: #f0f9ff;
+    border: 1px solid #bae6fd;
+    border-left: 4px solid var(--accent-dark);
+    border-radius: 9px;
+    padding: 12px 15px;
+    font-size: 13.5px;
+    color: var(--navy);
+  }
+  .checklist-box {
+    margin-top: 16px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+  }
+  .checklist-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .checklist-head h4 {
+    margin: 0;
+    font-size: 15px;
+    color: var(--navy);
+  }
+  .checklist-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .progress-track {
+    width: 100%;
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--green);
+    width: 0%;
+    transition: width 0.25s ease;
+  }
+  .check-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 8px 16px;
+  }
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    font-size: 13.5px;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+  .check-item:hover { background: #f0f9ff; border-color: #bae6fd; }
+  .check-item input[type="checkbox"] {
+    margin-top: 3px;
+    width: 16px;
+    height: 16px;
+    accent-color: var(--green);
+    cursor: pointer;
+    flex: 0 0 16px;
+  }
+  .check-item.checked {
+    background: var(--green-bg);
+    border-color: var(--green-border);
+    color: #065f46;
+  }
+  .check-item.checked span { text-decoration: line-through; opacity: 0.82; }
+  .reset-link {
+    border: none;
+    background: none;
+    color: var(--accent-dark);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: underline;
+    padding: 0;
+  }
+  .step-num {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--accent-dark);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .flow-step.triage .step-num { color: var(--gold); }
+  .flow-step.final .step-num { color: var(--green); }
+  .flow-step h4 {
+    margin: 0 0 6px;
+    font-size: 14.5px;
+    color: var(--navy);
+  }
+  .flow-step p {
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--slate);
+    line-height: 1.45;
+  }
+  .flow-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    color: #94a3b8;
+    font-weight: 700;
+    flex: 0 0 14px;
+  }
+  .triage-detail {
+    margin-top: 14px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+  }
+  .triage-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 12px 14px;
+    font-size: 13px;
+  }
+  .triage-card strong { color: var(--navy); }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+  th {
+    background: var(--navy);
+    color: #fff;
+    text-align: left;
+    padding: 11px 12px;
+    font-size: 12.5px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  td {
+    padding: 11px 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  tr:nth-child(even) td { background: #f8fafc; }
+  td.div-name {
+    font-weight: 700;
+    color: var(--navy);
+    white-space: nowrap;
+  }
+
+  .callout-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+    margin-top: 16px;
+  }
+  .callout {
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 13.5px;
+    border: 1px solid var(--border);
+  }
+  .callout.info { background: var(--blue-bg); border-color: var(--blue-border); }
+  .callout.warn { background: var(--gold-bg); border-color: var(--gold-border); }
+  .callout h4 { margin: 0 0 6px; font-size: 14px; color: var(--navy); }
+  .callout p { margin: 0; }
+
+  /* Competitive Advantage Grid */
+  .adv-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 14px;
+  }
+  .adv-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .adv-num {
+    flex: 0 0 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: var(--navy);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .adv-card h4 { margin: 0 0 4px; font-size: 14.5px; color: var(--navy); }
+  .adv-card p { margin: 0; font-size: 13.5px; color: var(--slate); }
+
+  /* Roles & Rules */
+  .roles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px;
+    margin-top: 16px;
+  }
+  .role-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+  }
+  .role-card h4 { margin: 0 0 8px; font-size: 15px; color: var(--navy); }
+  .role-card ul { margin: 0; padding-left: 18px; font-size: 13.5px; }
+  .role-card li { margin-bottom: 5px; }
+
+  /* Tabs */
+  .tab-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .tab-btn {
+    padding: 7px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .tab-btn.active {
+    background: var(--accent-dark);
+    border-color: var(--accent-dark);
+    color: #fff;
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  .dos-donts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px;
+    margin-top: 16px;
+  }
+  .do-box {
+    background: var(--green-bg);
+    border: 1px solid var(--green-border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 13.5px;
+  }
+  .dont-box {
+    background: var(--red-bg);
+    border: 1px solid var(--red-border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 13.5px;
+  }
+  .do-box h4 { margin: 0 0 6px; color: #065f46; font-size: 14px; }
+  .dont-box h4 { margin: 0 0 6px; color: var(--red); font-size: 14px; }
+  .do-box ul, .dont-box ul { margin: 0; padding-left: 18px; }
+  .do-box li, .dont-box li { margin-bottom: 4px; }
+
+  /* Templates */
+  .template-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .template-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .template-head {
+    background: #f1f5f9;
+    padding: 11px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .template-head h4 { margin: 0; font-size: 14.5px; color: var(--navy); }
+  .template-when { font-size: 12px; color: var(--muted); font-weight: 500; }
+  .copy-btn {
+    padding: 6px 12px;
+    border-radius: 7px;
+    border: 1px solid var(--navy);
+    background: #fff;
+    color: var(--navy);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .copy-btn:hover { background: var(--navy); color: #fff; }
+  .copy-btn.copied { background: var(--green); border-color: var(--green); color: #fff; }
+  .template-body {
+    padding: 15px 16px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 13px;
+    white-space: pre-wrap;
+    background: #fff;
+    color: #1e293b;
+    line-height: 1.55;
+    margin: 0;
+  }
+
+  /* Questions */
+  .q-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 16px;
+  }
+  .q-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+  }
+  .q-card h4 { margin: 0 0 10px; font-size: 15px; color: var(--navy); }
+  .q-card ul { margin: 0; padding-left: 18px; font-size: 13.5px; }
+  .q-card li { margin-bottom: 6px; }
+
+  footer {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 20px 24px 44px;
+    border-top: 1px solid var(--border);
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  /* Print */
+  @media print {
+    nav, .header-actions, .copy-btn, .pill-group { display: none !important; }
+    header { background: var(--navy) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { background: #fff; font-size: 12.5px; }
+    main { padding: 14px 0; }
+    .card, .yah-result, .adv-card, .template-card, .q-card { box-shadow: none; break-inside: avoid; }
+    .tab-panel { display: block !important; margin-bottom: 10px; }
+    .flow-row { min-width: auto; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div>
+      <div class="eyebrow">Family Recruiting Playbook · Men's Lacrosse</div>
+      <h1>College Lacrosse Recruiting Guide</h1>
+      <p>Dead-simple, step-by-step roadmap for players and parents. Covers NCAA D1, D2, D3, NAIA, and MCLA timelines, exact contact rules, competitive advantages, film standards, and ready-to-send templates.</p>
+    </div>
+    <div class="header-actions">
+      <a class="btn" href="02_Lax_Recruiting_Tracker.xlsx" download>Open The Workbench (.xlsx)</a>
+      <button class="btn" onclick="window.print()">Print / Save PDF</button>
+      <a class="btn" href="#templates">Jump to Templates</a>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#you-are-here">You Are Here</a>
+    <a href="#flow">Flow Chart</a>
+    <a href="#divisions">D1 / D2 / D3 / NAIA / MCLA</a>
+    <a href="#edge">Competitive Advantage</a>
+    <a href="#roles">Who Does What</a>
+    <a href="#film">Highlight Reel</a>
+    <a href="#templates">Message Templates</a>
+    <a href="#questions">Interview Questions</a>
+  </div>
+</nav>
+
+<main>
+
+  <div class="callout info" style="margin-bottom:24px; display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px;">
+    <div>
+      <h4>1. Start in The Playbook (this guide)</h4>
+      <p>Read once each season to get oriented. Pick your grad year, season, and pathway below to see <em>where you are</em>, check division rules &amp; club-pipeline reality checks, tighten up film, and grab copy-paste email/call templates.</p>
+    </div>
+    <div>
+      <h4>2. Do the work in The Workbench (Excel)</h4>
+      <p>Open <a href="02_Lax_Recruiting_Tracker.xlsx" download><strong><code>02_Lax_Recruiting_Tracker.xlsx</code></strong></a> (keep both files in the same folder) and enter your Home State, Budget, Distance, SAT/GPA, Grad Year, and Club Tier on <code>Start Here</code>. All 624 programs auto-score on Fit, Academics, 2026 rankings, and <strong>Commit RAG status</strong>—and populate your <code>Target Schools</code> tab automatically.</p>
+    </div>
+    <div style="grid-column: 1 / -1; border-top: 1px solid #bfdbfe; padding-top: 10px; font-size: 13px;">
+      <strong>No syncing required:</strong> These two files do <strong>not</strong> feed data back and forth. <strong>The Playbook</strong> is stateless reference (checkboxes below save only in this browser). <strong>The Workbench</strong> is your single permanent family record—log schools, outreach, visits, camp invites, and commit counts there.
+    </div>
+  </div>
+
+  <!-- SECTION 1: YOU ARE HERE -->
+  <section id="you-are-here">
+    <div class="section-head">
+      <span class="section-tag">Start Here</span>
+      <h2>“You Are Here” Action Finder</h2>
+      <p>Select your player’s graduation year and the current season to see exactly what to focus on right now—and who coaches are allowed to talk to.</p>
+    </div>
+
+    <div class="card">
+      <div class="yah-controls">
+        <div>
+          <span class="control-label">1. Graduation Year</span>
+          <div class="pill-group" id="gradPills">
+            <button class="pill" data-grad="2027">2027</button>
+            <button class="pill active" data-grad="2028">2028</button>
+            <button class="pill" data-grad="2029">2029</button>
+            <button class="pill" data-grad="2030">2030</button>
+            <button class="pill" data-grad="2031">2031+</button>
+          </div>
+        </div>
+        <div>
+          <span class="control-label">2. Time of Year</span>
+          <div class="pill-group" id="seasonPills">
+            <button class="pill" data-season="fall">Fall (Sep–Nov)</button>
+            <button class="pill" data-season="winter">Winter (Dec–Feb)</button>
+            <button class="pill" data-season="spring">Spring (Mar–May)</button>
+            <button class="pill" data-season="summer">Summer (Jun–Aug)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="yah-result" id="yahOutput">
+        <!-- Populated dynamically by JS -->
+      </div>
+      <p style="font-size:12px; color:var(--muted); margin:10px 2px 0;">
+        *Calculated automatically for the current school year (<span id="schoolYearNote">2026–2027</span>). Pairs directly with <strong>02_Lax_Recruiting_Tracker.xlsx</strong> to screen school fit, score academics, and log outreach.
+      </p>
+      <div class="fit-strip">
+        <strong>Do this in The Workbench (<a href="02_Lax_Recruiting_Tracker.xlsx" download><code>02_Lax_Recruiting_Tracker.xlsx</code></a>):</strong> On the <code>Start Here</code> tab, enter your <strong>Grad Year</strong>, <strong>Home State</strong>, <strong>Max Annual Budget</strong>, <strong>Max Distance (mi)</strong>, <strong>Min Acceptance Rate</strong>, <strong>Player SAT / GPA</strong>, and <strong>Club Tier</strong>. On <code>All Lax Schools</code>, all <strong>624 men’s programs</strong> auto-score on Cost, Distance, Academic Tier (<strong>Safety / Fit / Stretch</strong>), Overall Fit (<strong>★ Great Fit</strong> / <strong>~ Check / Stretch</strong> / <strong>✗ Not a Fit</strong>), and <strong>Commit Status (RAG)</strong>—and your <code>Target Schools</code> tab auto-populates with zero copy-pasting.
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: FLOW CHART -->
+  <section id="flow">
+    <div class="section-head">
+      <span class="section-tag">Big Picture</span>
+      <h2>The Recruiting Process in 6 Steps</h2>
+      <p>Think of recruiting like a funnel—not a lottery. Most families get stuck jumping straight to showcase spending before steps 1–3 are solid.</p>
+    </div>
+
+    <div class="card">
+      <div class="flow-controls">
+        <div>
+          <span class="control-label" style="margin-bottom:6px;">Highlight Target Pathway</span>
+          <div class="pill-group" id="divPills">
+            <button class="pill active" data-div="D1">NCAA D1</button>
+            <button class="pill" data-div="D2">NCAA D2</button>
+            <button class="pill" data-div="D3">NCAA D3</button>
+            <button class="pill" data-div="NAIA">NAIA</button>
+            <button class="pill" data-div="MCLA">MCLA</button>
+          </div>
+        </div>
+        <div class="flow-context" id="flowContextNote"></div>
+      </div>
+
+      <div class="flow-wrap">
+        <div class="flow-row">
+          <div class="flow-step" data-step="0">
+            <span class="here-badge">You should be here</span>
+            <div class="step-num">Step 1</div>
+            <h4>Build the Foundation</h4>
+            <p>Keep grades strong, develop skills, and create a realistic list of target + stretch schools (academic, geographic, financial fit).</p>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step" data-step="1">
+            <span class="here-badge">You should be here</span>
+            <div class="step-num">Step 2</div>
+            <h4>Build Your Profile</h4>
+            <p>Create player-owned <strong>IMLCA</strong> profile, fill out college questionnaires, and cut a tight <strong>2:30–3:00</strong> highlight reel.</p>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step" data-step="2">
+            <span class="here-badge">You should be here</span>
+            <div class="step-num">Step 3</div>
+            <h4>Proactive Outreach</h4>
+            <p>Send short, personalized <strong>2-paragraph</strong> notes via IMLCA/email with film. Follow up before events and after seasons end.</p>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step triage" data-step="3">
+            <span class="here-badge">You should be here</span>
+            <div class="step-num">Step 4 · Decision</div>
+            <h4>“Buyer Beware” Triage</h4>
+            <p>Got an invite to a camp or showcase? Run the <strong>3-question check</strong> below before paying a dime.</p>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step" data-step="4">
+            <span class="here-badge">You should be here</span>
+            <div class="step-num">Step 5</div>
+            <h4>Calls, Visits & Pre-Reads</h4>
+            <p>Talk with coaches (division rules apply), tour campuses, and submit transcripts for D3 academic pre-reads.</p>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step final" data-step="5">
+            <span class="here-badge">You should be here</span>
+            <div class="step-num">Step 6</div>
+            <h4>Offer & Commit</h4>
+            <p>Compare full cost of attendance, roster fit, and major options—not just the jersey logo. Sign or apply ED/EA.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-banner" id="flowBanner"></div>
+
+      <div class="checklist-box">
+        <div class="checklist-head">
+          <h4>Have You Done These Things? <span id="checklistStageLabel" style="font-weight:500; color:var(--muted); font-size:13px;"></span></h4>
+          <div class="checklist-meta">
+            <span id="checklistCount">0 / 0 done</span>
+            <button class="reset-link" type="button" id="resetChecklistBtn">Reset</button>
+          </div>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="checklistBar"></div></div>
+        <div class="check-list" id="checklistItems"></div>
+      </div>
+
+      <div class="triage-detail">
+        <div class="triage-card">
+          <strong>Check 1: Is it personal or a mass blast?</strong><br>
+          A real invite references your play, film, or club. A mass email with generic praise is usually revenue—not recruiting.
+        </div>
+        <div class="triage-card">
+          <strong>Check 2: What does your club coach say?</strong><br>
+          Forward the invite to your club director before registering. They know which events coaches actually attend to evaluate.
+        </div>
+        <div class="triage-card">
+          <strong>Check 3: Is it a realistic fit?</strong><br>
+          Only spend travel/camp money on schools where your grades, play level, and family budget actually align.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: 5 DIVISIONS -->
+  <section id="divisions">
+    <div class="section-head">
+      <span class="section-tag">Timelines & Rules</span>
+      <h2>D1 vs. D2 vs. D3 vs. NAIA vs. MCLA</h2>
+      <p>Each pathway runs on its own calendar, scholarship model, and admissions process. Do not apply D1 rules—or panic—across every school on your list.</p>
+    </div>
+
+    <div class="card">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Pathway</th>
+              <th>Scale (Men’s)</th>
+              <th>Scholarships / Aid</th>
+              <th>Direct Coach Contact Opens</th>
+              <th>When Offers Usually Happen</th>
+              <th>Key Eligibility / Admissions Step</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="div-name">NCAA D1</td>
+              <td>78 teams<br><span style="color:var(--muted); font-size:12px;">~3% of HS boys</span></td>
+              <td>12.6 athletic scholarships (fully funded); ~4:1 player-to-scholarship ratio. Ivy League offers no athletic aid. See House Settlement note below.</td>
+              <td><strong>Wed after Labor Day of Junior Year at 7:00 a.m. ET</strong> (calls, texts, emails, visits, offers).<br><span style="color:var(--muted); font-size:12px;">2028: Sep 9, 2026 · 2029: Sep 8, 2027</span></td>
+              <td>Junior fall through senior year. Written aid offers open Aug 1 of senior year (early/regular signing periods).</td>
+              <td>Register with <strong>NCAA Eligibility Center</strong> (16 core courses). No NLI anymore (eliminated Oct 2024).</td>
+            </tr>
+            <tr>
+              <td class="div-name">NCAA D2</td>
+              <td>83 teams<br><span style="color:var(--muted); font-size:12px;">Heavy South / SE</span></td>
+              <td>10.8 athletic scholarships (partial aid typically stacked with academic merit).</td>
+              <td>Calls, texts & emails allowed <strong>any time</strong>. Off-campus contact & official visits open <strong>June 15 after Sophomore Year</strong>.</td>
+              <td>Junior year through senior spring.</td>
+              <td>Register with <strong>NCAA Eligibility Center</strong>. Confirm academic merit + athletic aid stack.</td>
+            </tr>
+            <tr>
+              <td class="div-name">NCAA D3</td>
+              <td>255 teams<br><span style="color:var(--muted); font-size:12px;">Heavy Mid-Atl / NE</span></td>
+              <td><strong>No athletic scholarships.</strong> Financial aid is academic merit or need-based only.</td>
+              <td>Calls, texts & emails allowed <strong>any time</strong>. No NCAA recruiting calendar or dead periods.</td>
+              <td>Often after an <strong>academic pre-read</strong> in summer/fall of senior year. Classes stay open into senior spring.</td>
+              <td>Ask coach for a pre-read with admissions. Great fit for 2-sport athletes, study abroad, or demanding majors.</td>
+            </tr>
+            <tr>
+              <td class="div-name">NAIA</td>
+              <td>35 teams<br><span style="color:var(--muted); font-size:12px;">Growing national footprint</span></td>
+              <td>Athletic + academic scholarships available. Smaller private schools often stack generous aid.</td>
+              <td><strong>No NCAA-style calendar.</strong> Coaches may contact & offer any time; can host up to <strong>2-day on-campus tryouts</strong>.</td>
+              <td>Junior year through senior spring.</td>
+              <td>Register with the <strong>NAIA Eligibility Center</strong> (separate from NCAA).</td>
+            </tr>
+            <tr>
+              <td class="div-name">MCLA (Club)</td>
+              <td>173 teams<br><span style="color:var(--muted); font-size:12px;">69 D1 · 83 D2 · 21 D3</span></td>
+              <td><strong>No athletic scholarships.</strong> Player-funded club program, often at big universities without NCAA lax.</td>
+              <td><strong>No contact calendar.</strong> Email the club coach any time—before or after applying.</td>
+              <td>Junior/senior year through admitted-student spring.</td>
+              <td>Apply to the university through normal admissions. High-level, competitive lacrosse with a traditional college experience.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout-grid">
+        <div class="callout danger">
+          <h4>⚠ D1 Reality Check (Junior Year)</h4>
+          <p>Past <strong>mid-September of Junior year</strong> with no D1 coach contact yet? D1 is rarely a realistic primary target—most classes fill quickly after Labor Day. Keep it a dream/walk-on shot if you want, and shift main energy to <strong>D2, D3, NAIA &amp; MCLA</strong>!</p>
+        </div>
+        <div class="callout info">
+          <h4>Aug 2026 NCAA D1 Rule Change (Men’s Lacrosse)</h4>
+          <p>Effective <strong>August 1, 2026</strong>, initial direct D1 men’s contact moved from Sept 1 to the <strong>Wednesday after Labor Day of junior year at 7 a.m. ET</strong>. Before that morning, <strong>phone calls are barred in both directions</strong> (you can send emails, IMLCA notes, and questionnaires—just don’t expect a reply or call). <em>Women’s D1 note: still Sept 1 of junior year at 12 p.m. ET.</em></p>
+        </div>
+        <div class="callout warn">
+          <h4>House Settlement & 2026–27 D1 Dead Periods</h4>
+          <p><strong>49 D1 men’s programs</strong> opted into the House Settlement (48-player roster limit / expanded scholarship flexibility); Ivy & Patriot Leagues opted out. Key D1 dead periods include <strong>Nov 9–12</strong>, <strong>Nov 23–29</strong>, <strong>Dec 9–13</strong> (IMLCA Convention), <strong>Dec 24–Jan 3, 2027</strong>, <strong>May 28–Jun 1 (noon)</strong>, and <strong>Jul 1–10, 2027</strong>.</p>
+        </div>
+        <div class="callout info">
+          <h4>Club Pipeline &amp; Class Commit RAG (Workbench Cols AB–AE)</h4>
+          <p>D1 programs recruit heavily from top national clubs—check your club’s historical placement mix on <a href="https://www.recruitplan.com/ranking/clubs/men" target="_blank" rel="noopener">RecruitPlan’s Boys’ Club Rankings</a> (25,826 tracked 2020–2028 commits) and set your <strong>Club Tier</strong> on The Workbench’s <code>Start Here</code> tab. Why D1 fills so early: RecruitPlan’s tracked commits show <strong>92% D1</strong> in the <a href="https://www.recruitplan.com/commits/2028/men" target="_blank" rel="noopener">2028 class</a> (655 commits) vs. <strong>31% D1 / 22% D2 / 46% D3</strong> in the <a href="https://www.recruitplan.com/commits/2027/men" target="_blank" rel="noopener">2027 class</a> (3,221 commits). Pair that with live counts on Inside Lacrosse (<a href="https://www.insidelacrosse.com/recruiting/m/2027/commitments" target="_blank" rel="noopener">2027</a> · <a href="https://www.insidelacrosse.com/recruiting/m/2028/commitments" target="_blank" rel="noopener">2028</a>):</p>
+          <p style="margin-top:6px; font-size:12.5px;"><strong>● RED</strong> — Full / Closed (don’t waste cycles) &nbsp;·&nbsp; <strong>▲ AMBER</strong> — Filling Fast (verify spots) &nbsp;·&nbsp; <strong>✓ GREEN</strong> — Open / Early</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: COMPETITIVE ADVANTAGE -->
+  <section id="edge">
+    <div class="section-head">
+      <span class="section-tag">Stand Out</span>
+      <h2>What Gives a Player a Competitive Advantage</h2>
+      <p>About 14.7% of HS boys play NCAA lacrosse and ~3% play D1. Here are the controllable habits that move a player to the top of a coach’s recruiting board.</p>
+    </div>
+
+    <div class="adv-grid">
+      <div class="adv-card">
+        <div class="adv-num">1</div>
+        <div>
+          <h4>Grades Unlock More Schools (and Money)</h4>
+          <p>Strong GPA and test scores keep you eligible for D3 pre-reads, Ivy/Patriot academic bands, and merit aid—which dramatically lowers the family bill.</p>
+        </div>
+      </div>
+      <div class="adv-card">
+        <div class="adv-num">2</div>
+        <div>
+          <h4>Short, High-Impact Film (2:30–3:00 Max)</h4>
+          <p>Coaches decide fast. Put your best clips first, label top opponents (e.g., ACC/Big Ten commits), and have your club coach review tape <em>before</em> posting.</p>
+        </div>
+      </div>
+      <div class="adv-card">
+        <div class="adv-num">3</div>
+        <div>
+          <h4>Time Your Outreach When Coaches Look</h4>
+          <p>Two golden windows: <strong>Dec–Jan</strong> (building boards before spring games start) and <strong>right after a college team’s season ends</strong> (May/June).</p>
+        </div>
+      </div>
+      <div class="adv-card">
+        <div class="adv-num">4</div>
+        <div>
+          <h4>2-Paragraph Personalized Notes</h4>
+          <p>Short, direct, and written by the player. Triple-check coach names, school name, and mascot. One wrong copy-paste gets you deleted immediately.</p>
+        </div>
+      </div>
+      <div class="adv-card">
+        <div class="adv-num">5</div>
+        <div>
+          <h4>The Player Owns the Process</h4>
+          <p>Coaches recruit the kid, not the parent. Players send the emails, own the IMLCA account, speak on calls, and lead campus visits. Parents support from the back seat.</p>
+        </div>
+      </div>
+      <div class="adv-card">
+        <div class="adv-num">6</div>
+        <div>
+          <h4>Sideline Presence & Body Language</h4>
+          <p>Coaches watch how you act on the bench, after a turnover, and with parents. Clean up trash, hold doors, shake hands, and introduce yourself in person.</p>
+        </div>
+      </div>
+      <div class="adv-card">
+        <div class="adv-num">7</div>
+        <div>
+          <h4>Show Up Prepared on Every Call</h4>
+          <p>Always know the school’s <strong>conference, location, and all coaches’ names</strong>. End every conversation by asking the coach one genuine question about <em>themselves</em>.</p>
+        </div>
+      </div>
+      <div class="adv-card">
+        <div class="adv-num">8</div>
+        <div>
+          <h4>Clip After Every Game (Not Once a Year)</h4>
+          <p>Pull highlights immediately after each HS or club game while it’s fresh. Scrambling in October for old film creates weak, repetitive reels.</p>
+        </div>
+      </div>
+      <div class="adv-card">
+        <div class="adv-num">9</div>
+        <div>
+          <h4>Honest School List + Honest Money Talk</h4>
+          <p>Build a balanced list of realistic and stretch schools. Talk openly as a family about budget <em>before</em> falling in love with a \$85,000/year campus.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: WHO DOES WHAT -->
+  <section id="roles">
+    <div class="section-head">
+      <span class="section-tag">Clear Lanes</span>
+      <h2>Who Does What (Player · Parents · Club Coach)</h2>
+      <p>Recruiting runs smoother—and looks far better to college coaches—when everyone stays in their lane.</p>
+    </div>
+
+    <div class="roles-grid">
+      <div class="role-card">
+        <h4>The Player</h4>
+        <ul>
+          <li>Owns the <strong>IMLCA</strong> account and recruiting email.</li>
+          <li>Sends all emails, updates, and thank-you notes.</li>
+          <li>Speaks on phone calls, Zooms, and campus visits.</li>
+          <li>Clips game film and sends to club coach first.</li>
+          <li>Keeps grades high and brings energy on the field.</li>
+        </ul>
+      </div>
+      <div class="role-card">
+        <h4>The Parents</h4>
+        <ul>
+          <li>Handle travel logistics, calendar, and budget guardrails.</li>
+          <li>Help track deadlines and finances in the spreadsheet.</li>
+          <li><strong>Do NOT</strong> favorite schools on the player’s IMLCA.</li>
+          <li><strong>Do NOT</strong> take over coach calls or email coaches directly.</li>
+          <li>Keep car rides positive—protect the kid’s love of the game.</li>
+        </ul>
+      </div>
+      <div class="role-card">
+        <h4>The Club Coach / Director</h4>
+        <ul>
+          <li>Acts as your <strong>advocate, mentor, and reality check</strong>.</li>
+          <li>Evaluates academics, coachability, style-of-play & culture fit.</li>
+          <li>Reviews highlight film <em>before</em> you publish it.</li>
+          <li>Checks whether camp/showcase invites are legit.</li>
+          <li>Connects with college coaches who trust their opinion.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: HIGHLIGHT REEL -->
+  <section id="film">
+    <div class="section-head">
+      <span class="section-tag">Film Standards</span>
+      <h2>Highlight Reel Quick-Checklist</h2>
+      <p>Keep it tight at <strong>2:30–3:00 minutes max</strong>. Busy college coaches decide quickly, so a shorter reel with your best plays upfront gets watched all the way through.</p>
+    </div>
+
+    <div class="card">
+      <div class="tab-bar" id="posTabs">
+        <button class="tab-btn active" data-tab="atk">Attack / Midfield</button>
+        <button class="tab-btn" data-tab="def">Defense / LSM</button>
+        <button class="tab-btn" data-tab="goalie">Goalie</button>
+        <button class="tab-btn" data-tab="fo">Face-Off</button>
+      </div>
+
+      <div class="tab-panel active" id="tab-atk">
+        <ul style="margin:0; padding-left:18px; font-size:14px;">
+          <li><strong>Two-handed play:</strong> Show comfort dodging, passing, and finishing with both hands.</li>
+          <li><strong>Overhand shooting & high-IQ shots:</strong> Skip low-percentage sidearm hero clips.</li>
+          <li><strong>Smart feeding & dodging:</strong> Show stick protection, vision, and creating for teammates.</li>
+          <li><strong>Toughness & ground balls:</strong> Winning contested GBs and riding hard gets coaches excited.</li>
+        </ul>
+      </div>
+      <div class="tab-panel" id="tab-def">
+        <ul style="margin:0; padding-left:18px; font-size:14px;">
+          <li><strong>Footwork over crazy checks:</strong> Stay square, move your feet, force weak-hand alleys.</li>
+          <li><strong>High-IQ slides & communication:</strong> Show when you arrive on time and recover.</li>
+          <li><strong>Ground balls & clearing:</strong> Clean exits under pressure, smart outlets, poise in transition.</li>
+        </ul>
+      </div>
+      <div class="tab-panel" id="tab-goalie">
+        <ul style="margin:0; padding-left:18px; font-size:14px;">
+          <li><strong>Close, clear camera angle:</strong> Coaches must see ball flight, hands, and body control.</li>
+          <li><strong>Balanced, composed saves:</strong> Prioritize clean footwork, calm form, and rebound control over dramatic dives.</li>
+          <li><strong>Outlets & clearing:</strong> Crisp, accurate throws starting transition immediately after the save.</li>
+        </ul>
+      </div>
+      <div class="tab-panel" id="tab-fo">
+        <ul style="margin:0; padding-left:18px; font-size:14px;">
+          <li><strong>Close angle at the X:</strong> Let coaches read hand speed, counter moves, and clamp technique.</li>
+          <li><strong>Stay off your knees/ground:</strong> Highlight clean exits on your feet and controlled possession.</li>
+          <li><strong>Win forward & play lacrosse:</strong> Include clips showing smart decision-making right after the clamp.</li>
+        </ul>
+      </div>
+
+      <div class="dos-donts">
+        <div class="do-box">
+          <h4>Always Do</h4>
+          <ul>
+            <li>Put a clean <strong>intro card</strong> first with <strong>player’s</strong> contact info (never parents’).</li>
+            <li>Open with your <strong>3–4 best clips</strong> in the first 30–60 seconds.</li>
+            <li>Highlight/circle yourself clearly before each play begins.</li>
+            <li>Label high-level opponents (e.g., “vs. ACC/B1G commit” or top HS program).</li>
+            <li>Use <strong>spring HS stats only</strong> (not club stats). Multi-sport clips OK as quick fillers.</li>
+          </ul>
+        </div>
+        <div class="dont-box">
+          <h4>Never Do</h4>
+          <ul>
+            <li>Go longer than <strong>3:00 minutes</strong>.</li>
+            <li>Use slow-motion replays or long title transitions.</li>
+            <li>Stack 5 straight clips from one blowout game vs. a weak opponent.</li>
+            <li>Leave long celebrations or jawing in the tape.</li>
+            <li>Add explicit music (no audio or clean instrumental beats are safest).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 7: TEMPLATES -->
+  <section id="templates">
+    <div class="section-head">
+      <span class="section-tag">Copy & Send</span>
+      <h2>Message & Conversation Templates</h2>
+      <p>Keep every email short, specific, and proofread twice. Click <strong>Copy</strong> to grab any template—fill in the brackets and send from the <em>player’s</em> account or IMLCA.</p>
+    </div>
+
+    <div class="template-grid">
+
+      <div class="template-card">
+        <div class="template-head">
+          <div>
+            <h4>1. Initial Coach Outreach (IMLCA / Email)</h4>
+            <div class="template-when">Best when: Opening contact with a target school · 2 paragraphs MAX</div>
+          </div>
+          <button class="copy-btn" data-copy="tpl1">Copy</button>
+        </div>
+        <pre class="template-body" id="tpl1">Subject: [Full Name], [Grad Year], [Club / High School], [Position], [Hgt/Wgt], [GPA]
+
+Hi Coach [Last Name],
+
+My name is [Full Name], and I am a [Grad Year] [Position] at [High School] in [City, State] playing club lacrosse for [Club Name]. I have been following [School Name]—especially [1 specific detail: style of play, conference run, coaching staff, or specific academic major]—and would love to be on your radar as a potential fit for the [Mascot].
+
+I currently hold a [GPA] GPA ([Test Score if applicable]) and attached my latest highlight reel ([Length, e.g., 2:40]) below. You can also see me play next at [Upcoming Event/Game, Date, Field/Schedule Link]. Thank you for your time, and best of luck this season!
+
+Highlight Film: [Link]
+IMLCA Profile: [Link]
+Club Coach: [Coach Name] ([Coach Email / Phone])
+
+Best,
+[Full Name]
+[Player Phone] | [Player Email]</pre>
+      </div>
+
+      <div class="template-card">
+        <div class="template-head">
+          <div>
+            <h4>2. Monthly Update / Follow-Up</h4>
+            <div class="template-when">Best when: Keeping interest warm (especially Dec–Jan or right after a team’s season ends)</div>
+          </div>
+          <button class="copy-btn" data-copy="tpl2">Copy</button>
+        </div>
+        <pre class="template-body" id="tpl2">Subject: [Full Name], [Grad Year] [Position] – [Month] Update
+
+Hi Coach [Last Name],
+
+I hope your [season / off-season / recruiting] is going well! I wanted to share a quick update—since my last note, [1 concrete win: new game clips added, HS spring stat update, GPA/test score milestone, or honor].
+
+Here is my updated highlight link ([Length]): [Link]. I’m scheduled to play next at [Event Name] on [Date(s)], and I’d love to keep building a connection with [School Name] as I narrow my list.
+
+Best,
+[Full Name]
+[Grad Year] | [Position] | [Club / HS]
+[Player Phone] | [Player Email]</pre>
+      </div>
+
+      <div class="template-card">
+        <div class="template-head">
+          <div>
+            <h4>3. Pre-Event Heads-Up</h4>
+            <div class="template-when">Best when: 5–7 days before a tournament or showcase</div>
+          </div>
+          <button class="copy-btn" data-copy="tpl3">Copy</button>
+        </div>
+        <pre class="template-body" id="tpl3">Subject: [Full Name] ([Grad Year], [Position], #[Jersey #]) – [Event Name] Schedule
+
+Hi Coach [Last Name],
+
+My team ([Club Name / Team Name]) will be competing at [Event Name] in [City, State] this [weekend / week], and I wanted to share my schedule in case your staff is evaluating there.
+
+Jersey #: [Number] | Position: [Position]
+• [Day, Time] – Field [#] vs. [Opponent]
+• [Day, Time] – Field [#] vs. [Opponent]
+• [Day, Time] – Field [#] vs. [Opponent]
+
+I’ve included my latest film here: [Link]. Thank you for your time—hope to see you on the sideline!
+
+Best,
+[Full Name]
+[Player Phone]</pre>
+      </div>
+
+      <div class="template-card">
+        <div class="template-head">
+          <div>
+            <h4>4. Post-Call / Post-Visit Thank-You</h4>
+            <div class="template-when">Best when: Send within 24 hours of any phone call, Zoom, or campus visit</div>
+          </div>
+          <button class="copy-btn" data-copy="tpl4">Copy</button>
+        </div>
+        <pre class="template-body" id="tpl4">Subject: Thank you, Coach [Last Name] – [Full Name] ([Grad Year])
+
+Hi Coach [Last Name],
+
+Thank you for taking the time to [speak with me today / host me on campus]. I really enjoyed hearing about [1 specific thing discussed—culture, development plan, position fit, or something personal the coach shared], and it made me even more excited about [School Name].
+
+As next steps, I will [state what you promised: send updated transcript, share spring schedule, review film, etc.]. Please let me know if there is anything else you need from me.
+
+Best,
+[Full Name]
+[Player Phone]</pre>
+      </div>
+
+      <div class="template-card">
+        <div class="template-head">
+          <div>
+            <h4>5. In-Person Sideline Intro Script (Practice Out Loud!)</h4>
+            <div class="template-when">Best when: Walking past a college coach at a tournament or prospect day</div>
+          </div>
+          <button class="copy-btn" data-copy="tpl5">Copy</button>
+        </div>
+        <pre class="template-body" id="tpl5">“Hi Coach [Last Name], do you have a minute? I would like to introduce myself. My name is [Full Name], I am from [City, State], and I play for [Club Name]. We play next at [Time] on Field [Number]—I’d love for you to stop by if you have a chance. Thank you for your time!”</pre>
+      </div>
+
+      <div class="template-card">
+        <div class="template-head">
+          <div>
+            <h4>6. Club Coach Film Review & Reality Check</h4>
+            <div class="template-when">Best when: Before publishing film or spending money on a showcase/camp invite</div>
+          </div>
+          <button class="copy-btn" data-copy="tpl6">Copy</button>
+        </div>
+        <pre class="template-body" id="tpl6">Subject: Quick Film / Recruiting Check – [Full Name] ([Grad Year])
+
+Hi Coach [Last Name],
+
+Before I publish my new highlight reel / register for [Event or Camp Name], I’d love your honest take:
+1. Film draft ([Length]): [Link] — any clips I should cut or reorder?
+2. School list / invite check: Does [School / Event Name] look like a realistic fit right now?
+
+Appreciate your honesty and help!
+
+Thanks,
+[Full Name]</pre>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECTION 8: QUESTIONS -->
+  <section id="questions">
+    <div class="section-head">
+      <span class="section-tag">Be Ready</span>
+      <h2>Interview & Campus Visit Question Bank</h2>
+      <p>Calls and visits go both ways. Coaches want confident, self-aware players who actually did their homework—not robotic scripts.</p>
+    </div>
+
+    <div class="q-grid">
+      <div class="q-card">
+        <h4>What Coaches Will Likely Ask You</h4>
+        <ul>
+          <li><strong>Background & fit:</strong> Tell me about your family, school, and why [School Name]?</li>
+          <li><strong>Love of sport & competitiveness:</strong> What keeps you motivated outside practice? What’s the hardest game you lost?</li>
+          <li><strong>Self-awareness:</strong> What are your biggest strengths—and the #1 skill you need to improve for college?</li>
+          <li><strong>Adversity & mental game:</strong> How do you bounce back from a mistake or getting benched?</li>
+          <li><strong>Locker room & leadership:</strong> How would teammates describe you? What role do you play when things get tense?</li>
+          <li><strong>Academics & goals:</strong> Favorite subject, intended major, GPA/transcript outlook?</li>
+        </ul>
+      </div>
+      <div class="q-card">
+        <h4>Smart Questions You Should Ask Coaches</h4>
+        <ul>
+          <li>What is your current <strong>roster size</strong> and target <strong>recruiting class size</strong> for my year?</li>
+          <li>Where do you see my <strong>position depth and fit</strong>—and what could a freshman role look like?</li>
+          <li>How do you handle <strong>player development</strong> and film breakdown?</li>
+          <li>How would you describe the <strong>team culture</strong> and locker room chemistry?</li>
+          <li>Are there any <strong>restricted majors</strong> that conflict with lacrosse practice/travel?</li>
+          <li>How does <strong>academic support</strong> and on-/off-campus housing work?</li>
+          <li>What does true <strong>cost of attendance</strong> / scholarship (or Alston) look like?</li>
+          <li><strong>Pro move:</strong> Ask the coach <em>one genuine question about themselves</em> (why they love coaching here, their favorite tradition, etc.).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <strong>Recruiting Packet Companion:</strong> Use The Playbook alongside The Workbench (<a href="02_Lax_Recruiting_Tracker.xlsx" download><strong>02_Lax_Recruiting_Tracker.xlsx</strong></a>) to screen school fit, score academics, and track outreach and camp/showcase invites.
+  <br><strong>Sources &amp; Independence:</strong> Built as an independent, free community resource using public primary sources—<strong>NCAA.org</strong> / NCAA Eligibility Center (D1/D2/D3 rules &amp; calendars), <strong>PlayNAIA.org</strong>, <strong>MCLA.us</strong> (directory &amp; 2026 standings), <strong>USILA.org</strong> (2026 final coaches’ polls), <strong>NAIA.org</strong> (2026 final poll), the <strong>U.S. Dept. of Education College Scorecard</strong> (public domain), and <strong>Common Data Set (C12) average HS GPAs</strong> compiled via <a href="https://gpacalculator.net/college-gpa-report/" target="_blank" rel="noopener">College GPA Report 2026</a> and school Common Data Sets (222 schools). External live trackers linked for reference only (not republished): <a href="https://www.laxnumbers.com/current-rankings/college" target="_blank" rel="noopener">LaxNumbers.com</a> (computer ratings), <a href="https://www.recruitplan.com/ranking/clubs/men" target="_blank" rel="noopener">RecruitPlan</a> (club placement rankings), and <a href="https://www.insidelacrosse.com/recruiting/m/2028/commitments" target="_blank" rel="noopener">Inside Lacrosse</a> (D1 commitment counts). Not affiliated with or endorsed by any club, recruiting service, LaxNumbers, RecruitPlan, Inside Lacrosse, NCAA, NAIA, USILA, or MCLA. Always verify school-specific dates, dead periods, and net-price calculators directly before finalizing plans.
+  <br><strong>License:</strong> Original text, layout, and templates in this guide are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> (free to share and adapt for non-commercial use with attribution; share-alike). Public factual data and government datasets remain unencumbered. Corrections or school updates: <a href="mailto:laxrecruitingplaybook@proton.me">laxrecruitingplaybook@proton.me</a>.
+</footer>
+
+<script>
+  // Auto-detect current season safely
+  function detectSeason() {
+    const m = new Date().getMonth(); // 0=Jan ... 11=Dec
+    if (m >= 8 && m <= 10) return 'fall';
+    if (m === 11 || m <= 1) return 'winter';
+    if (m >= 2 && m <= 4) return 'spring';
+    return 'summer';
+  }
+
+  // Compute current school year end (e.g., Dec 2026 -> 2027)
+  function currentGradSeniorYear() {
+    const now = new Date();
+    const y = now.getFullYear();
+    const m = now.getMonth();
+    return m >= 7 ? y + 1 : y; // Aug+ means next spring's seniors
+  }
+
+  const seniorYear = currentGradSeniorYear();
+  document.getElementById('schoolYearNote').textContent = (seniorYear - 1) + '–' + seniorYear;
+
+  let state = {
+    grad: '2028',
+    season: detectSeason(),
+    division: 'D1'
+  };
+
+  const CHECK_STORAGE_KEY = 'lax_recruiting_checks_v1';
+  function loadChecks() {
+    try { return JSON.parse(localStorage.getItem(CHECK_STORAGE_KEY) || '{}'); }
+    catch (e) { return {}; }
+  }
+  function saveChecks(obj) {
+    try { localStorage.setItem(CHECK_STORAGE_KEY, JSON.stringify(obj)); }
+    catch (e) {}
+  }
+
+  function getGradeLabel(gradStr) {
+    const g = parseInt(gradStr, 10);
+    const diff = g - seniorYear;
+    if (diff <= -1) return { grade: 'Post-HS / Graduated', key: 'post' };
+    if (diff === 0) return { grade: 'Senior (12th Grade)', key: 'sr' };
+    if (diff === 1) return { grade: 'Junior (11th Grade)', key: 'jr' };
+    if (diff === 2) return { grade: 'Sophomore (10th Grade)', key: 'so' };
+    if (diff === 3) return { grade: 'Freshman (9th Grade)', key: 'fr' };
+    return { grade: 'Middle School (8th or Younger)', key: 'ms' };
+  }
+
+  function getD1ContactDate(gradStr) {
+    const g = parseInt(gradStr, 10);
+    // Wednesday after Labor Day of junior year (Sep of gradYear - 2)
+    if (g === 2027) return 'Sep 1, 2025 (already open)';
+    if (g === 2028) return 'Sep 9, 2026 (Wed after Labor Day)';
+    if (g === 2029) return 'Sep 8, 2027 (Wed after Labor Day)';
+    if (g === 2030) return 'Sep 6, 2028 (Wed after Labor Day)';
+    return 'Wed after Labor Day of Junior Year (7 a.m. ET)';
+  }
+
+  const PLAYBOOK = {
+    ms: {
+      fall: { phase: 'Just Have Fun & Build Skills', player: ['Play multiple sports and keep stick in your hand.', 'Work on weak hand and basic footwork.', 'Keep grades strong and build good study habits.'], parent: ['Keep recruiting pressure at zero.', 'Focus on love of the game and great coaching.', 'Skip paid "recruiting showcases" completely.'], watch: 'Nobody is recruiting middle schoolers. Save your money and let your kid play.' },
+      winter: { phase: 'Play, Grow & Stay Athletic', player: ['Play winter sports (basketball, wrestling, hockey, soccer).', 'Hit wall ball 10–15 minutes a few times a week.', 'Watch a few college games to learn team defense and movement.'], parent: ['Avoid mass-email showcase offers.', 'Model calm, positive sideline behavior.'], watch: 'Early burnout kills more careers than lack of talent. Keep it fun.' },
+      spring: { phase: 'Youth Season Development', player: ['Compete hard, be coachable, and be a great teammate.', 'Focus on fundamentals: ground balls, catching, dodging both ways.'], parent: ['Encourage effort over scoreboard.', 'Talk about what kind of teammate they want to be.'], watch: 'No IMLCA or emails needed yet.' },
+      summer: { phase: 'Camps & Multi-Sport Fun', player: ['Attend local fun camps—not high-pressure recruiting events.', 'Enjoy summer and recover.'], parent: ['Keep summer balanced with family time.', 'No need for a recruiting tracker yet.'], watch: 'Ignore any camp claiming "coaches are building 2031 boards."' }
+    },
+    fr: {
+      fall: { phase: 'Foundation Year — Start Smart', player: ['Take high school grades seriously from Day 1 (freshman GPA counts!).', 'Focus on skill development and off-ball IQ.', 'Learn how recruiting timelines differ by division.'], parent: ['Learn the basics of D1/D2/D3/NAIA/MCLA.', 'Talk privately about rough family college budget parameters.', 'Skip expensive prospect days unless purely for development/fun.'], watch: 'Freshman year is about building a strong academic & athletic base—not committing.' },
+      winter: { phase: 'Strength, Speed & First Film Practice', player: ['Lift/train safely and stay multi-sport if possible.', 'Start thinking about 10–15 colleges you admire (academics + location).', 'Keep your GPA strong before spring season starts.'], parent: ['Do not create an IMLCA page you control—if you start one later, player owns it.', 'Remember D1 coaches cannot reply or take calls until junior year.'], watch: 'Beware early "invite" blasts to freshmen. Always check with your club coach first.' },
+      spring: { phase: 'HS Season & Early Clipping', player: ['Compete for varsity/JV minutes and play with great body language.', 'Start saving raw game clips after games to practice building tape.'], parent: ['Confirm game film is being recorded from an elevated angle.', 'Stay positive on the ride home.'], watch: 'Only HS spring stats go on highlight reels later—not club stats.' },
+      summer: { phase: 'Develop & Observe', player: ['Play club tournaments to improve against stronger competition.', 'Visit a nearby college campus casually just to see what college feels like.'], parent: ['Track rough interest: big vs. small school, urban vs. rural, distance from home.', 'No need to panic—even D1 cannot call you for over a year.'], watch: 'Don’t confuse early tournament exposure with being "behind."' }
+    },
+    so: {
+      fall: { phase: 'Build Your Radar', player: ['Cut your first tight 2:30–3:00 highlight reel (send to club coach FIRST).', 'Set up your player-owned IMLCA profile.', 'Build an initial list of 20–30 realistic + stretch schools across divisions.'], parent: ['Confirm NCAA / NAIA core course track with HS counselor.', 'Use the Tracker spreadsheet to organize school list.', 'Do NOT favorite schools on your player’s IMLCA.'], watch: 'For D1, phone calls are barred BOTH ways until Wed after Labor Day of junior year.' },
+      winter: { phase: 'Pre-Spring Board Prep', player: ['Update highlight tape and fill out online questionnaires for top schools.', 'Send polite intro emails (2 paragraphs max) to D2/D3/NAIA/MCLA coaches—or interest notes to D1.', 'Focus on winter workouts, speed, and keeping GPA high.'], parent: ['Run the "Buyer Beware" 3-question check on every winter/summer camp invite.', 'Review realistic finances before booking campus trips.'], watch: 'D1 coaches are building junior boards right now, but cannot call or message you back yet.' },
+      spring: { phase: 'HS Spring Season — Clip Every Game', player: ['Clip highlights right after EVERY HS game (avoid scrambling in fall).', 'Track real HS spring stats.', 'Keep pushing academics and ask teachers about SAT/ACT prep timeline.'], parent: ['Schedule unofficial casual campus walks if traveling nearby.', 'Remember D2 off-campus contact/official visits open June 15 after this spring!'], watch: 'If a college coach watches your HS game, keep calm, respectful body language on the sideline.' },
+      summer: { phase: 'Prime Evaluation Window', player: ['Send pre-event schedule heads-ups 5–7 days before club tournaments.', 'Practice your 20-second in-person sideline intro script.', 'Ask your club coach for an honest mid-summer level check (D1/D2/D3/NAIA/MCLA).'], parent: ['Keep D2/D3/NAIA doors wide open—coaches CAN call/text/email you anytime!', 'Log every coach interaction in the Tracker right after events.'], watch: 'D1 contact opens soon (Wed after Labor Day of junior year at 7 a.m. ET). Prep your top list now.' }
+    },
+    jr: {
+      fall: { phase: 'Active Recruiting Season', player: ['D1 contact is OPEN (Wed after Labor Day, 7 a.m. ET)—be ready to answer calls and respond fast!', 'Keep IMLCA film updated (2:30–3:00 max) with fall clips.', 'Practice coach interview questions out loud before calls.'], parent: ['Register with NCAA Eligibility Center (D1/D2) and NAIA Eligibility Center (if applicable).', 'Let the player own EVERY phone call and campus visit.', 'Support travel logistics for selective visits/events only.'], watch: 'Watch D1 dead periods: Nov 9–12, Nov 23–29, Dec 9–13 (IMLCA Convention), Dec 24–Jan 3.' },
+      winter: { phase: 'Golden Board-Building Window', player: ['Send proactive IMLCA + email updates NOW—coaches are solidifying boards before spring seasons start.', 'Follow up with every coach you met in fall.', 'Pick 1–3 realistic, high-value winter/summer prospect camps.'], parent: ['Once spring college games start, recruiting takes a back seat—get notes out early!', 'Have an honest family budget talk on every school still on the active list.'], watch: 'This Dec–Jan stretch is one of the highest-ROI outreach windows of the entire process.' },
+      spring: { phase: 'HS Season + Post-Season Outreach', player: ['Clip EVERY HS game and update spring stats.', 'Time follow-up emails RIGHT after target college teams’ seasons end (May/June).', 'Prep and take SAT/ACT (strong scores boost D3 pre-reads & merit aid).'], parent: ['Keep expectations steady—college coaches are busy in-season March–April.', 'Start narrowing the Tracker to your true top 10–15 schools.'], watch: 'Check D1 May dead period (May 28–June 1 noon). Send fresh film as soon as your season wraps.' },
+      summer: { phase: 'Visits, Camps & Decision Prep', player: ['Attend high-fit prospect days where coaches already know your name.', 'Prepare questions for coaches (roster size, class size, majors, cost, freshman role).', 'For D3: ask coaches when they want your transcript for an academic pre-read.'], parent: ['Compare total net cost (after merit/need/athletic aid) side-by-side.', 'Remember written D1 athletic aid offers open Aug 1 of senior year.'], watch: 'Watch D1 July dead period (July 1–10). Don’t burn cash on random showcase events.' }
+    },
+    sr: {
+      fall: { phase: 'Pre-Reads, Visits & Offers', player: ['Submit transcripts/scores for D3 academic pre-reads and admissions reviews.', 'Take official/unofficial visits and ask honest culture & major questions.', 'Send thank-you notes within 24 hours of every call/visit.'], parent: ['Review ED/EA application deadlines carefully—recruited slots move fast.', 'Confirm final net cost before saying yes to any school.'], watch: 'NLI was eliminated in Oct 2024—written athletic aid offers are signed in early/regular periods.' },
+      winter: { phase: 'Finalizing Decisions & Late Open Spots', player: ['Already committed? Stay healthy, keep grades up, and stay in touch with your coach.', 'Still looking? Target D2, D3, NAIA, and MCLA rosters—many still have openings!', 'Send fresh highlight link + transcript + financial need reality directly to coaches.'], parent: ['Don’t panic if uncommitted in winter—hundreds of roster spots fill senior spring.', 'Double-check NCAA/NAIA Eligibility Center final tasks.'], watch: 'For MCLA, apply to the university through normal admissions and email the club coach immediately.' },
+      spring: { phase: 'Finish Strong & Prepare for College', player: ['Finish final HS season healthy and keep senior grades eligible.', 'Still exploring? Email D3/NAIA/MCLA coaches about admitted-student roster spots.', 'Ask your college coach for your summer strength/conditioning packet.'], parent: ['Submit final HS transcripts to NCAA/NAIA Eligibility Centers.', 'Confirm final financial aid award letters before deposit deadlines.'], watch: 'Senior-itis and dropping grades can jeopardize admissions or eligibility—finish strong.' },
+      summer: { phase: 'Transition to College Lacrosse', player: ['Follow your college program’s summer lifting, running, and stickwork packet.', 'Show up Day 1 in great shape and ready to learn.'], parent: ['Complete housing, medical clearance, and eligibility center final checks.', 'Enjoy the milestone—you made it!'], watch: 'College speed and physicality jump fast. Conditioning early gives freshmen a huge edge.' }
+    },
+    post: {
+      fall: { phase: 'Collegiate / Transfer / Gap Year', player: ['If transferring, check NCAA/NAIA transfer portal & eligibility rules immediately.', 'Keep updated college film and transcripts ready.'], parent: ['Verify remaining eligibility clocks and scholarship terms.'], watch: 'Always confirm transfer rules directly with compliance before contacting other coaches.' },
+      winter: { phase: 'Collegiate / Transfer / Gap Year', player: ['Follow your program’s plan or keep winter outreach concise and updated.'], parent: ['Track academic standing and financial aid renewals.'], watch: 'Keep all paperwork organized.' },
+      spring: { phase: 'Collegiate / Transfer / Gap Year', player: ['Compete hard in spring season and keep film/stats current.'], parent: ['Enjoy watching college lacrosse!'], watch: 'Verify academic progress toward degree.' },
+      summer: { phase: 'Collegiate / Transfer / Gap Year', player: ['Train for fall ball and confirm all fall eligibility clearances.'], parent: ['Confirm housing and fall schedules.'], watch: 'Stay ahead of compliance deadlines.' }
+    }
+  };
+
+  function getStatusChips(gradeKey, gradStr) {
+    const d1Date = getD1ContactDate(gradStr);
+    let d1 = { cls: 'chip-email', label: 'D1 Men’s', text: 'Email/IMLCA only (no calls either way). Opens ' + d1Date };
+    let d2 = { cls: 'chip-open', label: 'D2 Men’s', text: 'Calls/texts/emails open anytime. Visits open Jun 15 post-Soph.' };
+    let d3 = { cls: 'chip-open', label: 'D3 Men’s', text: 'Open anytime. No dead periods. Pre-read = Jr summer/Sr fall.' };
+    let naia = { cls: 'chip-open', label: 'NAIA', text: 'Open anytime. Offers & 2-day tryouts allowed.' };
+    let mcla = { cls: 'chip-open', label: 'MCLA (Club)', text: 'Open anytime. Apply normally & email coach.' };
+
+    if (gradeKey === 'jr' || gradeKey === 'sr' || gradeKey === 'post') {
+      d1 = { cls: 'chip-open', label: 'D1 Men’s', text: 'Contact OPEN (since ' + d1Date + '). Watch dead periods.' };
+    } else if (gradeKey === 'ms') {
+      d1 = { cls: 'chip-prep', label: 'D1 Men’s', text: 'Focus on fun. Opens ' + d1Date + '.' };
+      d2 = { cls: 'chip-prep', label: 'D2 Men’s', text: 'Too early to rush—build skills & grades.' };
+      d3 = { cls: 'chip-prep', label: 'D3 Men’s', text: 'Too early to rush—build skills & grades.' };
+      naia = { cls: 'chip-prep', label: 'NAIA', text: 'Too early to rush—build skills & grades.' };
+      mcla = { cls: 'chip-prep', label: 'MCLA (Club)', text: 'Focus on development first.' };
+    }
+    return [d1, d2, d3, naia, mcla];
+  }
+
+  function renderYAH() {
+    const info = getGradeLabel(state.grad);
+    const data = PLAYBOOK[info.key][state.season];
+    const seasonNames = { fall: 'Fall (Sep–Nov)', winter: 'Winter (Dec–Feb)', spring: 'Spring (Mar–May)', summer: 'Summer (Jun–Aug)' };
+    const chips = getStatusChips(info.key, state.grad);
+    const showD1Alert = (info.key === 'jr' || info.key === 'sr');
+    const d1AlertHtml = showD1Alert
+      ? `<div class="reality-check"><strong>⚠ D1 Reality Check:</strong> Past mid-September of Junior year with no D1 coach contact yet? D1 is rarely a realistic primary target — most classes fill quickly after Labor Day. Keep it a dream/walk-on shot if you want, and shift main energy to <strong>D2, D3, NAIA &amp; MCLA</strong>!</div>`
+      : '';
+
+    document.getElementById('yahOutput').innerHTML = `
+      <div class="yah-banner">
+        <h3>Class of ${state.grad === '2031' ? '2031+' : state.grad} · ${info.grade} · ${seasonNames[state.season]}</h3>
+        <span class="yah-phase">${data.phase}</span>
+      </div>
+      <div class="yah-body">
+        <div class="yah-grid">
+          <div class="yah-box">
+            <h4>Player Priorities Right Now</h4>
+            <ul>${data.player.map(i => `<li>${i}</li>`).join('')}</ul>
+          </div>
+          <div class="yah-box">
+            <h4>Parent Priorities Right Now</h4>
+            <ul>${data.parent.map(i => `<li>${i}</li>`).join('')}</ul>
+          </div>
+        </div>
+        <span class="control-label" style="margin-bottom:4px;">Division Contact Status Right Now</span>
+        <div class="status-strip">
+          ${chips.map(c => `<div class="status-chip ${c.cls}"><strong>${c.label}</strong>${c.text}</div>`).join('')}
+        </div>
+        <div class="watchout"><strong>Watch out for:</strong> ${data.watch}</div>
+        ${d1AlertHtml}
+      </div>
+    `;
+  }
+
+  const STEP_NAMES = [
+    'Step 1 · Build the Foundation',
+    'Step 2 · Build Your Profile',
+    'Step 3 · Proactive Outreach',
+    'Step 4 · “Buyer Beware” Triage',
+    'Step 5 · Calls, Visits & Pre-Reads',
+    'Step 6 · Offer & Commit'
+  ];
+
+  // Checklist items grouped by minimum step (shows current + prior step essentials)
+  const STEP_CHECKLIST = [
+    { step: 0, id: 'c_grades', text: 'Grades & core courses on track (enter GPA/SAT in Workbench → Start Here)' },
+    { step: 0, id: 'c_budget', text: 'Honest family college budget talk done early (set limit in Workbench → Start Here)' },
+    { step: 0, id: 'c_list', text: 'Initial list of realistic + stretch schools reviewed in Workbench → Target Schools' },
+    { step: 1, id: 'c_imlca', text: 'Player-owned IMLCA profile created (parents NOT favoriting schools)' },
+    { step: 1, id: 'c_film', text: '2:30–3:00 highlight reel cut & reviewed by club coach BEFORE posting' },
+    { step: 1, id: 'c_quest', text: 'College recruiting questionnaires submitted (track in Workbench → Target Schools)' },
+    { step: 2, id: 'c_notes', text: 'Short 2-paragraph intro notes sent & logged in Workbench → Outreach Log' },
+    { step: 2, id: 'c_clip', text: 'Clipping highlights right after every HS / club game' },
+    { step: 3, id: 'c_triage', text: 'Every camp/showcase invite cleared through 3-question check + Workbench Commit RAG' },
+    { step: 3, id: 'c_intro', text: '20-second sideline intro script practiced out loud' },
+    { step: 4, id: 'c_elig', text: 'NCAA / NAIA Eligibility Center registration started (if applicable)' },
+    { step: 4, id: 'c_prep', text: 'School conference, location & all coach names memorized before calls' },
+    { step: 4, id: 'c_thank', text: '24-hour thank-you note sent after every call/visit (log in Workbench → Outreach Log)' },
+    { step: 5, id: 'c_cost', text: 'Side-by-side net cost, roster fit & major options verified in Workbench before committing' },
+    { step: 5, id: 'c_final', text: 'Final HS transcripts & eligibility clearance submitted' }
+  ];
+
+  function getFlowPosition(gradeKey, season, division, gradStr) {
+    const d1Date = getD1ContactDate(gradStr);
+    if (gradeKey === 'ms' || gradeKey === 'fr') {
+      return { step: 0, why: 'Build grades, multi-sport athleticism, and fundamentals first. No need to rush ' + division + ' recruiting events yet.' };
+    }
+    if (gradeKey === 'post') {
+      return { step: 5, why: 'If already placed, stay eligible. If transferring or taking a gap year, confirm compliance rules before contacting ' + division + ' coaches.' };
+    }
+    if (gradeKey === 'so') {
+      if (season === 'fall') {
+        return { step: 1, why: 'Cut your first 2:30–3:00 film (club coach review first), build your player-owned IMLCA profile, and start a realistic school list.' };
+      }
+      if (season === 'winter') {
+        if (division === 'D1') return { step: 1, why: 'Polish film, fill out questionnaires, and track targets. D1 phone calls are barred both ways until ' + d1Date + '.' };
+        return { step: 2, why: division + ' coaches can talk any time—send concise 2-paragraph intro notes with your updated film before spring.' };
+      }
+      if (season === 'spring') {
+        if (division === 'D1') return { step: 2, why: 'Clip every HS game and send one-way interest notes/questionnaires only (no calls back until ' + d1Date + ').' };
+        return { step: 2, why: 'Clip every HS game and send spring updates. ' + (division === 'D2' ? 'D2 off-campus contact & official visits open June 15!' : division + ' coaches can respond any time.') };
+      }
+      if (division === 'D2') return { step: 4, why: 'June 15 after sophomore year opened D2 off-campus contact and official visits—take selective visits and stay in touch.' };
+      if (division === 'D1') return { step: 3, why: 'Triage summer camps/showcases carefully before spending. Direct D1 contact opens ' + d1Date + ' at 7 a.m. ET.' };
+      return { step: 3, why: 'Run the 3-question check on summer events/prospect days. ' + division + ' coaches can talk openly anytime.' };
+    }
+    if (gradeKey === 'jr') {
+      if (season === 'fall') {
+        if (division === 'D1') return { step: 4, why: 'Direct D1 contact is OPEN (' + d1Date + '). Answer calls, schedule visits, and watch fall dead periods.' };
+        if (division === 'D3') return { step: 3, why: 'Focus on realistic academic + athletic prospect days and campus visits. D3 academic pre-reads usually heat up next spring/summer.' };
+        if (division === 'MCLA') return { step: 2, why: 'Keep MCLA schools on your list and send casual intro emails—no contact calendar or rush.' };
+        return { step: 4, why: division + ' calls, visits, and active evaluations are wide open right now.' };
+      }
+      if (season === 'winter') {
+        if (division === 'D1') return { step: 4, why: 'Golden pre-spring board-building window! Coaches are finalizing boards before spring games start—send updates and keep calls warm.' };
+        if (division === 'D2') return { step: 4, why: 'Coaches are locking in recruiting boards before spring. Keep calls, visits, and updates active.' };
+        if (division === 'D3') return { step: 3, why: 'Triage winter/spring prospect days carefully for schools where your grades + budget fit. Keep coach notes warm.' };
+        if (division === 'NAIA') return { step: 4, why: 'Calls, visits, 2-day tryouts, and stacked aid conversations are all active right now.' };
+        return { step: 2, why: 'No strict deadline for MCLA—keep emailing club coaches and plan casual campus visits.' };
+      }
+      if (season === 'spring') {
+        if (division === 'MCLA') return { step: 2, why: 'Send spring updates to club coaches and narrow which large universities you want to apply to.' };
+        if (division === 'D3') return { step: 4, why: 'Clip every HS game and ask D3 coaches when they want your transcript for a summer/fall academic pre-read.' };
+        return { step: 4, why: 'Clip every HS game and time outreach right after college teams’ seasons end (May/June).' };
+      }
+      if (division === 'D1') return { step: 5, why: 'Offers and commitment decisions accelerate for rising seniors. Written D1 athletic aid offers open Aug 1.' };
+      if (division === 'MCLA') return { step: 3, why: 'Visit campuses and shortlist schools before college applications open this fall.' };
+      return { step: 4, why: division === 'D3' ? 'Prime D3 academic pre-read and visit window—submit transcripts and compare true net cost.' : 'Narrow to your best-fit visits, tryouts, and scholarship talks.' };
+    }
+    if (division === 'MCLA' && (season === 'fall' || season === 'winter')) {
+      return { step: 4, why: 'Apply to the university through normal admissions and connect directly with the club coach.' };
+    }
+    return { step: 5, why: season === 'summer' ? 'Transition to college lacrosse: follow summer conditioning and finish eligibility checks.' : 'Finalize visits, aid letters, and commitments (or pursue late open D2/D3/NAIA/MCLA roster spots).' };
+  }
+
+  function renderChecklist(maxStep) {
+    const checks = loadChecks();
+    const relevant = STEP_CHECKLIST.filter(item => {
+      if (item.step > maxStep) return false;
+      if (state.division === 'MCLA' && item.id === 'c_elig') return false;
+      return true;
+    });
+    const doneCount = relevant.filter(i => !!checks[i.id]).length;
+    const pct = relevant.length ? Math.round((doneCount / relevant.length) * 100) : 0;
+
+    document.getElementById('checklistStageLabel').textContent = `— Up through Step ${maxStep + 1} (${state.division})`;
+    document.getElementById('checklistCount').textContent = `${doneCount} / ${relevant.length} done (${pct}%)`;
+    document.getElementById('checklistBar').style.width = `${pct}%`;
+
+    const container = document.getElementById('checklistItems');
+    container.innerHTML = relevant.map(item => {
+      const checked = !!checks[item.id];
+      return `<label class="check-item${checked ? ' checked' : ''}">
+        <input type="checkbox" data-cid="${item.id}"${checked ? ' checked' : ''}>
+        <span>${item.text}</span>
+      </label>`;
+    }).join('');
+
+    container.querySelectorAll('input[type="checkbox"]').forEach(box => {
+      box.addEventListener('change', () => {
+        const cur = loadChecks();
+        cur[box.dataset.cid] = box.checked;
+        saveChecks(cur);
+        renderChecklist(maxStep);
+      });
+    });
+  }
+
+  function renderFlow() {
+    const info = getGradeLabel(state.grad);
+    const seasonNames = { fall: 'Fall (Sep–Nov)', winter: 'Winter (Dec–Feb)', spring: 'Spring (Mar–May)', summer: 'Summer (Jun–Aug)' };
+    const pos = getFlowPosition(info.key, state.season, state.division, state.grad);
+
+    document.querySelectorAll('.flow-step').forEach(el => {
+      const idx = parseInt(el.dataset.step, 10);
+      el.classList.remove('is-current', 'is-done', 'is-future');
+      if (idx < pos.step) el.classList.add('is-done');
+      else if (idx === pos.step) el.classList.add('is-current');
+      else el.classList.add('is-future');
+    });
+
+    const divLabel = state.division === 'MCLA' ? 'MCLA (Club)' : (state.division === 'NAIA' ? 'NAIA' : 'NCAA ' + state.division);
+    const todayStr = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    const isD1Late = (state.division === 'D1' && (info.key === 'jr' || info.key === 'sr'));
+    const bannerEl = document.getElementById('flowBanner');
+    bannerEl.classList.toggle('is-alert', isD1Late);
+    document.getElementById('flowContextNote').innerHTML = `Synced: <strong>Class of ${state.grad === '2031' ? '2031+' : state.grad}</strong> · <strong>${seasonNames[state.season]}</strong> · Today: ${todayStr}`;
+    bannerEl.innerHTML = isD1Late
+      ? `<strong>⚠ D1 REALITY CHECK — ${STEP_NAMES[pos.step]}</strong><br>Past mid-Sept of Junior year with no D1 coach contact yet? D1 is rarely a realistic primary target — most classes fill quickly after Labor Day. Keep it a dream/walk-on shot if you want, and shift main energy to <strong>D2, D3, NAIA &amp; MCLA</strong>!<br><span style="font-size:12.5px;"><em>If you are already in active D1 talks:</em> ${pos.why}</span>`
+      : `<strong>${divLabel} — You should be here: ${STEP_NAMES[pos.step]}</strong><br>${pos.why}`;
+    renderChecklist(pos.step);
+  }
+
+  document.getElementById('resetChecklistBtn').addEventListener('click', () => {
+    saveChecks({});
+    const info = getGradeLabel(state.grad);
+    renderChecklist(getFlowPosition(info.key, state.season, state.division, state.grad).step);
+  });
+
+  // Bind selector pills
+  function setActivePills() {
+    document.querySelectorAll('#gradPills .pill').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.grad === state.grad);
+    });
+    document.querySelectorAll('#seasonPills .pill').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.season === state.season);
+    });
+    document.querySelectorAll('#divPills .pill').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.div === state.division);
+    });
+  }
+
+  document.getElementById('gradPills').addEventListener('click', e => {
+    const btn = e.target.closest('.pill');
+    if (!btn) return;
+    state.grad = btn.dataset.grad;
+    setActivePills();
+    renderYAH();
+    renderFlow();
+  });
+
+  document.getElementById('seasonPills').addEventListener('click', e => {
+    const btn = e.target.closest('.pill');
+    if (!btn) return;
+    state.season = btn.dataset.season;
+    setActivePills();
+    renderYAH();
+    renderFlow();
+  });
+
+  document.getElementById('divPills').addEventListener('click', e => {
+    const btn = e.target.closest('.pill');
+    if (!btn) return;
+    state.division = btn.dataset.div;
+    setActivePills();
+    renderFlow();
+  });
+
+  // Highlight reel tabs
+  document.getElementById('posTabs').addEventListener('click', e => {
+    const btn = e.target.closest('.tab-btn');
+    if (!btn) return;
+    const target = btn.dataset.tab;
+    document.querySelectorAll('#posTabs .tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + target));
+  });
+
+  // Copy buttons
+  document.querySelectorAll('.copy-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const text = document.getElementById(btn.dataset.copy).innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = 'Copied!';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.textContent = orig;
+          btn.classList.remove('copied');
+        }, 1800);
+      });
+    });
+  });
+
+  // Initial render
+  setActivePills();
+  renderYAH();
+  renderFlow();
+</script>
+
+</body>
+</html>
