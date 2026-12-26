@@ -1,13 +1,13 @@
 # Men's College Lacrosse Recruiting Packet
 
-**Current Release:** `v1.4.3` *(Playbook `v1.4.3` · Workbench unchanged at `v1.3.0`)* · **Last refreshed:** Dec 26, 2026 · **Next scheduled refresh:** Jan 1, 2027 *(monthly on the 1st)*
+**Current Release:** `v1.5.0` *(Playbook & Workbench `v1.5.0`)* · **Last refreshed:** Dec 26, 2026 · **Next scheduled refresh:** Jan 1, 2027 *(monthly on the 1st)*
 
-A free, independent, community-built recruiting packet for players and families covering **NCAA D1, D2, D3, NAIA, and MCLA** (**624** programs total).
+A free, independent, community-built recruiting packet for players and families covering **NCAA D1, D2, D3, NAIA, and MCLA** (**605** active programs total).
 
 ## What's Inside
 
 - **`index.html` — The Playbook:** Open in any browser (or add to your phone's Home Screen for offline field use) for the interactive "You Are Here" action finder, shareable URL presets (`?grad=2029&season=winter&div=D3`), 6-step recruiting flow chart, validated coach-contact cycle, "Have You Done These Things?" checklist, division rules & calendars (including the Aug 1, 2026 NCAA D1 men's contact rule change), highlight reel checklist, 7 copy-paste email/call templates, and interview question bank.
-- **`02_Lax_Recruiting_Tracker.xlsx` — The Workbench:** Enter your Home State, Budget, Distance, Min Acceptance Rate, SAT/GPA, Graduation Year, and Club/HS Coaches on the `Start Here` tab. All 624 programs auto-score on Cost, Distance, Academic Tier (`Safety` / `Fit` / `Stretch`), **Commit Status (RAG)**, and Overall Fit (`★ Great Fit` / `~ Check / Stretch` / `✗ Not a Fit`), automatically populating your `Target Schools` tab.
+- **`02_Lax_Recruiting_Tracker.xlsx` — The Workbench:** Enter your Home State, Budget, Distance, Min Acceptance Rate, SAT/GPA, Graduation Year, and Club/HS Coaches on the `Start Here` tab. All 605 active programs auto-score on Cost, Distance, Academic Tier (`Safety` / `Fit` / `Stretch`), **Commit Status (RAG)**, **Roster Geography** (`National` / `Regional` / `Local` + live `Your State on Roster?`), and Overall Fit (`★ Great Fit` / `~ Check / Stretch` / `✗ Not a Fit`), automatically populating your `Target Schools` tab.
 
 ## No Syncing Required
 
@@ -27,6 +27,7 @@ This packet uses `vMAJOR.MINOR.PATCH` versioning so families know whether to re-
 
 ## Changelog
 
+- **`v1.5.0` (Dec 26, 2026):** Added the **Roster Geography Map** across **598 of 605 active programs (98.8%)** in The Workbench (`All Lax Schools` cols `AF–AH` + hidden `AI`: `Recruiting Footprint`, `Top Roster States`, and live `Your State on Roster?`; plus `Target Schools` auto-lookup cols `N–O` placed after family-entry columns so nothing shifts); removed **19 closed, discontinued, or non-men's-lacrosse entries** from the directory (`624` → `605` active programs: 78 D1, 82 D2, 241 D3, 31 NAIA, 173 MCLA); fixed University of Michigan's website URL (`umich.edu`); and updated The Playbook Section 3 counts, Fit Verdict note, and Roster Geography callout (including single-season snapshot caveats). Roster geography is strictly informational and never triggers `✗ Not a Fit`.
 - **`v1.4.3` (Dec 26, 2026):** Added a **Quick DIY Check: Does That School Recruit Out of State?** callout under the Fit Verdict rubric in Section 3 (explaining how to scan a program's online roster for home states while accounting for in-state tuition and self-selection; Workbench unchanged at `v1.3.0`).
 - **`v1.4.2` (Dec 26, 2026):** Added **Should You Pay for IMLCA (SportsRecruits) Pro?** guidance in Section 5 covering Free ($0) vs. Pro features, checking club inclusion first, skipping middle school/freshman year, and when paying out of pocket makes sense (Workbench unchanged at `v1.3.0`).
 - **`v1.4.1` (Dec 26, 2026):** NCAA coach-perspective polish on The Playbook (Workbench unchanged at `v1.3.0`): updated the D1 scholarship table cell to lead with the House Settlement 48-player roster limit / school-dependent funding; softened the D1 Reality Check to distinguish fast-filling top-tier D1 from mid-major D1 programs recruiting into junior winter/spring; renamed Template #2 from "Monthly Update" to **Milestone / Seasonal Update** (~3–4×/yr) and added guidance to email the **Recruiting Coordinator / Assistant Coach**; added **full unedited game film** guidance and cleaner opponent/event labeling; clarified **IMLCA (SportsRecruits)** and rising-senior summer (July–Aug) D3 pre-read timing.
@@ -39,7 +40,7 @@ This packet uses `vMAJOR.MINOR.PATCH` versioning so families know whether to re-
 
 ## Sources & Independence
 
-Built from public primary sources: NCAA.org / NCAA Eligibility Center, PlayNAIA.org, MCLA.us (directory & 2026 standings), USILA.org (2026 final coaches' polls), NAIA.org (2026 final poll), the U.S. Dept. of Education College Scorecard (Nov 2, 2026), and Common Data Set (C12) average HS GPAs compiled via [College GPA Report 2026](https://gpacalculator.net/college-gpa-report/) (222 schools populated; remaining schools left blank for manual entry).
+Built from public primary sources: NCAA.org / NCAA Eligibility Center, PlayNAIA.org, MCLA.us (directory & 2026 standings), USILA.org (2026 final coaches' polls), NAIA.org (2026 final poll), 2025–26/2026–27 official team rosters (598/605 active programs), the U.S. Dept. of Education College Scorecard (Nov 2, 2026), and Common Data Set (C12) average HS GPAs compiled via [College GPA Report 2026](https://gpacalculator.net/college-gpa-report/) (222 schools populated; remaining schools left blank for manual entry).
 
 External live trackers are linked for reference only (not republished):
 - [LaxNumbers.com](https://www.laxnumbers.com/current-rankings/college) — computer ratings (manual-paste column `Z`)
