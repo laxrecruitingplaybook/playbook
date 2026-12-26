@@ -1,6 +1,6 @@
 # Men's College Lacrosse Recruiting Packet
 
-**Current Release:** `v1.4.0` *(Playbook `v1.4.0` · Workbench unchanged at `v1.3.0`)* · **Last refreshed:** Dec 24, 2026 · **Next scheduled refresh:** Jan 1, 2027 *(monthly on the 1st)*
+**Current Release:** `v1.4.1` *(Playbook `v1.4.1` · Workbench unchanged at `v1.3.0`)* · **Last refreshed:** Dec 26, 2026 · **Next scheduled refresh:** Jan 1, 2027 *(monthly on the 1st)*
 
 A free, independent, community-built recruiting packet for players and families covering **NCAA D1, D2, D3, NAIA, and MCLA** (**624** programs total).
 
@@ -27,6 +27,7 @@ This packet uses `vMAJOR.MINOR.PATCH` versioning so families know whether to re-
 
 ## Changelog
 
+- **`v1.4.1` (Dec 26, 2026):** NCAA coach-perspective polish on The Playbook (Workbench unchanged at `v1.3.0`): updated the D1 scholarship table cell to lead with the House Settlement 48-player roster limit / school-dependent funding; softened the D1 Reality Check to distinguish fast-filling top-tier D1 from mid-major D1 programs recruiting into junior winter/spring; renamed Template #2 from "Monthly Update" to **Milestone / Seasonal Update** (~3–4×/yr) and added guidance to email the **Recruiting Coordinator / Assistant Coach**; added **full unedited game film** guidance and cleaner opponent/event labeling; clarified **IMLCA (SportsRecruits)** and rising-senior summer (July–Aug) D3 pre-read timing.
 - **`v1.4.0` (Dec 24, 2026):** Added GitHub Pages & sharing upgrades to The Playbook (The Workbench is unchanged at `v1.3.0` — no need to re-download Excel): shareable URL presets (`?grad=`, `?season=`, `?div=`) with a one-click **Copy Link to This View** button; offline "Add to Home Screen" PWA support (`manifest.json` + network-first `sw.js`); Coach's Recruiting Binder social share card (`og-card.png`), PWA icons (`icon-192.png`, `icon-512.png`), SVG favicon, and `404.html`; structured GitHub Issue templates; automated monthly broken-link checker and `v*` tag offline-ZIP Release GitHub Actions workflows; plus cookieless GoatCounter analytics.
 - **`v1.3.0` (Dec 24, 2026):** Redesigned The Playbook in a crisp **Coach's Recruiting Binder** layout (pure white, black rules, yellow highlighter accents, zero SaaS cards) with mobile-stacked 6-step flow, scroll-spy sticky nav, and Open Graph link-preview tags; added **High School Coach** fields (`Start Here` §6), **Coach Connection?** dropdown (`Target Schools` col J), and a row-shift safety warning on `Target Schools`; unified all **7 templates** (adding Campus Visit Request to Playbook and Sideline Intro + Club/HS Coach Check-In + own-voice warning to Workbench); fixed NCAA D3 Eligibility Center wording, checklist step alignment, schedule/thank-you timing consistency (`5–7 days` / `24 hrs`), default grad year (`2029`), and leftover old phrasing.
 - **`v1.2.1` (Dec 24, 2026):** Added visible **Free for Families · Not for Resale** notices to The Playbook and The Workbench, plain-English allowed vs. prohibited commercial-use terms in `LICENSE` and `README.md`, and source/metadata anti-theft attribution notices (keeping CC BY-NC-SA 4.0).
