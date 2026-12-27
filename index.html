@@ -848,10 +848,10 @@
 <header>
   <div class="header-inner">
     <div>
-      <div class="eyebrow">Family Recruiting Playbook · Men's Lacrosse · Free for Families · Not for Resale · v1.9.1</div>
+      <div class="eyebrow">Family Recruiting Playbook · Men's Lacrosse · Free for Families · Not for Resale · v1.9.2</div>
       <h1>College Lacrosse Recruiting Guide</h1>
       <p>Dead-simple, step-by-step roadmap for players and parents. Covers NCAA D1, D2, D3, NAIA, and MCLA timelines, exact contact rules, competitive advantages, film standards, and ready-to-send templates.</p>
-      <p style="font-family:var(--mono); font-size:12px; color:var(--muted); margin-top:8px;"><strong>v1.9.1</strong> (Playbook <strong>v1.9.1</strong> · Workbench <strong>v1.7.0</strong>) &nbsp;·&nbsp; Last refreshed: <strong>Dec 26, 2026</strong> &nbsp;·&nbsp; Next refresh: <strong>Jan 1, 2027</strong></p>
+      <p style="font-family:var(--mono); font-size:12px; color:var(--muted); margin-top:8px;"><strong>v1.9.2</strong> (Playbook <strong>v1.9.2</strong> · Workbench <strong>v1.8.0</strong>) &nbsp;·&nbsp; Last refreshed: <strong>Dec 26, 2026</strong> &nbsp;·&nbsp; Next refresh: <strong>Jan 1, 2027</strong></p>
     </div>
     <div class="header-actions">
       <a class="btn" href="02_Lax_Recruiting_Tracker.xlsx" download>Open The Workbench (.xlsx)</a>
@@ -884,7 +884,7 @@
     </div>
     <div>
       <h4>2. Do the work in The Workbench (Excel or Google Sheets)</h4>
-      <p>Open <a href="02_Lax_Recruiting_Tracker.xlsx" download><strong><code>02_Lax_Recruiting_Tracker.xlsx</code></strong></a> (keep both files in the same folder) and enter your Home State, Budget, Distance, SAT/GPA, Grad Year, and Club Tier on <code>Start Here</code>. All 601 active programs auto-score on Fit, Academics, 2026 rankings, <strong>Commit RAG status</strong>, and <strong>Roster Geography</strong>—and populate your <code>Target Schools</code> tab automatically.</p>
+      <p>Open <a href="02_Lax_Recruiting_Tracker.xlsx" download><strong><code>02_Lax_Recruiting_Tracker.xlsx</code></strong></a> (keep both files in the same folder) and enter your Home State, Budget, Distance, SAT/GPA, <strong>Player Position</strong>, <strong>Intended Major</strong>, Grad Year, and Club Tier on <code>Start Here</code>. All 601 active programs auto-score on Fit, Academics, <strong>Major Fit</strong>, <strong>Your Position Depth</strong>, 2026 rankings, <strong>Commit RAG status</strong>, and <strong>Roster Geography</strong>—and populate your <code>Target Schools</code> tab automatically.</p>
       <p style="font-size:12.5px; color:var(--muted); margin-top:6px;"><strong>No Excel?</strong> Download the <code>.xlsx</code> file, open <a href="https://sheets.new" target="_blank" rel="noopener"><strong>sheets.new</strong></a>, and click <strong>File → Import → Upload</strong>—all formulas, dropdowns, and links convert automatically.</p>
     </div>
     <div style="grid-column: 1 / -1; border-top: 1px solid var(--border); padding-top: 10px; font-size: 13px;">
@@ -930,7 +930,7 @@
         *Calculated automatically for the current school year (<span id="schoolYearNote">2026–2027</span>). Pairs directly with <strong>02_Lax_Recruiting_Tracker.xlsx</strong> to screen school fit, score academics, and log outreach.
       </p>
       <div class="fit-strip">
-        <strong>Do this in The Workbench (<a href="02_Lax_Recruiting_Tracker.xlsx" download><code>02_Lax_Recruiting_Tracker.xlsx</code></a>):</strong> On the <code>Start Here</code> tab, enter your <strong>Grad Year</strong>, <strong>Home State</strong>, <strong>Max Annual Budget</strong>, <strong>Max Distance (mi)</strong>, <strong>Min Acceptance Rate</strong>, <strong>Player SAT / GPA</strong>, and <strong>Club Tier</strong>. On <code>All Lax Schools</code>, all <strong>601 active men’s programs</strong> auto-score on Cost, Distance, Academic Tier (<strong>Safety / Fit / Stretch</strong>), Overall Fit (<strong>★ Great Fit</strong> / <strong>~ Check / Stretch</strong> / <strong>✗ Not a Fit</strong>), <strong>Commit Status (RAG)</strong>, and <strong>Roster Geography</strong> (<code>AF–AH</code>)—and your <code>Target Schools</code> tab auto-populates with zero copy-pasting. <a href="#fit-verdict" style="color:var(--ink); font-weight:700; white-space:nowrap;">See scoring rubric ↓</a>
+        <strong>Do this in The Workbench (<a href="02_Lax_Recruiting_Tracker.xlsx" download><code>02_Lax_Recruiting_Tracker.xlsx</code></a>):</strong> On the <code>Start Here</code> tab, enter your <strong>Grad Year</strong>, <strong>Home State</strong>, <strong>Max Annual Budget</strong>, <strong>Max Distance (mi)</strong>, <strong>Min Acceptance Rate</strong>, <strong>Player SAT / GPA</strong>, <strong>Player Position</strong>, <strong>Intended Major</strong>, and <strong>Club Tier</strong>. On <code>All Lax Schools</code>, all <strong>601 active men’s programs</strong> auto-score on Cost, Distance, Academic Tier (<strong>Safety / Fit / Stretch</strong>), <strong>Major Fit</strong> (<code>BG</code>), <strong>Your Position Depth</strong> (<code>BH</code>), Overall Fit (<strong>★ Great Fit</strong> / <strong>~ Check / Stretch</strong> / <strong>✗ Not a Fit</strong>), <strong>Commit Status (RAG)</strong>, and <strong>Roster Geography</strong> (<code>AF–AH</code>)—and your <code>Target Schools</code> tab auto-populates with zero copy-pasting. <a href="#fit-verdict" style="color:var(--ink); font-weight:700; white-space:nowrap;">See scoring rubric ↓</a>
       </div>
     </div>
   </section>
@@ -1178,14 +1178,21 @@
                 <td>RED (Full / Closed, or late ’27)</td>
                 <td>D1 only (non-D1 is always GREEN). ’27: ≥10 RED, 6–9 AMBER. ’28: ≥12 RED, 6–11 AMBER. ’29+: GREEN.</td>
               </tr>
+              <tr>
+                <td class="div-name">Major Fit (col BG)</td>
+                <td>★ Top Major or ✓ Offered</td>
+                <td>✗ Not Offered</td>
+                <td>— <em>(downgrades only)</em></td>
+                <td>Full College Scorecard degree catalog (PCIP &gt; 0 across 23 standardized fields); ★ Top Major if top 3–4 at school. Downgrades rather than kills to protect consortium/dual-degree paths. Blank = ignored.</td>
+              </tr>
             </tbody>
           </table>
         </div>
         <div style="padding:10px 14px; background:var(--blue-bg); border-top:1px solid var(--blue-border); font-size:12.5px; color:var(--navy);">
-          <strong>Verdict rule:</strong> Any <strong>✗</strong> = <strong>✗ Not a Fit</strong> (skipped) &nbsp;·&nbsp; Else any <strong>~</strong> = <strong>~ Check / Stretch</strong> (optional toggle in <code>Target Schools!C3</code>) &nbsp;·&nbsp; Else = <strong>★ Great Fit</strong> (auto-fills <code>Target Schools</code>). All 4 profile inputs blank = <code>Set Profile</code>.
+          <strong>Verdict rule:</strong> Any <strong>✗</strong> = <strong>✗ Not a Fit</strong> (skipped) &nbsp;·&nbsp; Else any <strong>~</strong> = <strong>~ Check / Stretch</strong> (optional toggle in <code>Target Schools!C3</code>) &nbsp;·&nbsp; Else = <strong>★ Great Fit</strong> (auto-fills <code>Target Schools</code>). All 5 profile inputs blank = <code>Set Profile</code>.
         </div>
         <div style="padding:8px 14px; font-size:12px; color:var(--muted); background:#fff;">
-          <em>Not scored automatically (your judgment call):</em> playing-level fit (2026 Poll/Record in cols X:Y, LaxNumbers in col Z), Club Tier, roster geography (<code>All Lax Schools</code> cols AF–AH, informational only), actual net aid/scholarships after FAFSA, coach interest, campus vibe &amp; major.
+          <em>Not scored automatically (your judgment call):</em> playing-level fit (2026 Poll/Record in cols X:Y, LaxNumbers in col Z), Club Tier, roster geography (<code>All Lax Schools</code> cols AF–AH, informational only), <strong>Your Position Depth</strong> (col BH, informational only — previews your position count &amp; graduating % without disqualifying), actual net aid/scholarships after FAFSA, coach interest &amp; campus vibe.
         </div>
       </div>
 
@@ -1317,7 +1324,7 @@
         <div class="upgrade-box">
           <label for="oldWbFile">1. Your Current Filled-Out Workbench (.xlsx)</label>
           <input type="file" id="oldWbFile" accept=".xlsx">
-          <div class="upgrade-note">Pick your existing family copy from any prior version (v1.0–v1.7+). If you use Google Sheets, first click <strong>File → Download → Microsoft Excel (.xlsx)</strong>.</div>
+          <div class="upgrade-note">Pick your existing family copy from any prior version (v1.0–v1.8+). If you use Google Sheets, first click <strong>File → Download → Microsoft Excel (.xlsx)</strong>.</div>
         </div>
         <div class="upgrade-box">
           <label for="newWbFile">2. New Blank Workbench (.xlsx) <span id="newWbOptTag" style="font-weight:400; color:var(--muted);">(auto-loaded online; required offline)</span></label>
@@ -1748,7 +1755,7 @@ Best,
 </main>
 
 <footer>
-  <strong>Version &amp; Refresh:</strong> <strong>v1.9.1</strong> (Playbook <strong>v1.9.1</strong> · Workbench <strong>v1.7.0</strong>) · Last refreshed: <strong>Dec 26, 2026</strong> · Next scheduled refresh: <strong>Jan 1, 2027</strong> (monthly on the 1st).
+  <strong>Version &amp; Refresh:</strong> <strong>v1.9.2</strong> (Playbook <strong>v1.9.2</strong> · Workbench <strong>v1.8.0</strong>) · Last refreshed: <strong>Dec 26, 2026</strong> · Next scheduled refresh: <strong>Jan 1, 2027</strong> (monthly on the 1st).
   <br><strong>Recruiting Packet Companion:</strong> Use The Playbook alongside The Workbench (<a href="02_Lax_Recruiting_Tracker.xlsx" download><strong>02_Lax_Recruiting_Tracker.xlsx</strong></a>) to screen school fit, score academics, and track outreach and camp/showcase invites.
   <br><strong>Sources &amp; Independence:</strong> Built as an independent, free community resource using public primary sources—<strong>NCAA.org</strong> / NCAA Eligibility Center (D1/D2/D3 rules &amp; calendars), <strong>PlayNAIA.org</strong>, <strong>MCLA.us</strong> (directory &amp; 2026 standings), <strong>USILA.org</strong> (2026 final coaches’ polls), <strong>NAIA.org</strong> (2026 final poll), <strong>2026 team W–L standings</strong> (595/601 active programs), <strong>2024–2026 official team rosters &amp; coaching announcements</strong> (594/601 current rosters, 375 varsity 2024–25 historical pools, 116 verified 2024–26 head coaching changes), the <strong>U.S. Dept. of Education College Scorecard</strong> (public domain), and <strong>Common Data Set (C12) average HS GPAs</strong> compiled via <a href="https://gpacalculator.net/college-gpa-report/" target="_blank" rel="noopener">College GPA Report 2026</a> and institutional CDS filings (236 schools). External live trackers linked for reference only (not republished): <a href="https://www.laxnumbers.com/current-rankings/college" target="_blank" rel="noopener">LaxNumbers.com</a> (computer ratings), <a href="https://www.recruitplan.com/ranking/clubs/men" target="_blank" rel="noopener">RecruitPlan</a> (club placement rankings), and <a href="https://www.insidelacrosse.com/recruiting/m/2028/commitments" target="_blank" rel="noopener">Inside Lacrosse</a> (D1 commitment counts). Not affiliated with or endorsed by any club, recruiting service, LaxNumbers, RecruitPlan, Inside Lacrosse, NCAA, NAIA, USILA, or MCLA. Always verify school-specific dates, dead periods, and net-price calculators directly before finalizing plans.
   <br><strong>License:</strong> Original text, layout, and templates in this guide are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> (free to share and adapt for non-commercial use with attribution; share-alike). Public factual data and government datasets remain unencumbered. Spot outdated data or a broken link? Report it on this project’s GitHub Issues page (reviewed during monthly refreshes; individual replies not guaranteed).
@@ -2462,7 +2469,7 @@ Best,
     const lines = [
       'BEGIN:VCALENDAR',
       'VERSION:2.0',
-      'PRODID:-//College Lacrosse Recruiting Playbook//v1.9.1//EN',
+      'PRODID:-//College Lacrosse Recruiting Playbook//v1.9.2//EN',
       'CALSCALE:GREGORIAN',
       'METHOD:PUBLISH',
       `X-WR-CALNAME:Men's Lax Recruiting (Class of ${g})`
@@ -3293,7 +3300,7 @@ Best,
           return;
         }
 
-        const startCells = ['B6','C6','D6','B11','C11','D11','E11','F11','G11','B16','B37','C37','D37','B39','B41','C41','D41'];
+        const startCells = ['B6','C6','D6','B11','C11','D11','E11','F11','G11','C13','E13','B16','B37','C37','D37','B39','B41','C41','D41'];
         const oldStart = readSheetCells(oldFiles, oldSheets['Start Here'], oldSS);
         const startUpdates = new Map();
         startCells.forEach(ref => {
