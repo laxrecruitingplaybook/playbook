@@ -1,7 +1,8 @@
-const CACHE_NAME = 'lax-playbook-v1.9.7';
+const CACHE_NAME = 'lax-playbook-v2.0.0';
 const CORE_ASSETS = [
   './',
   './index.html',
+  './womens.html',
   './manifest.json',
   './favicon.svg',
   './icon-192.png',

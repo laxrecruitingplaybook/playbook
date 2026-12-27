@@ -34,6 +34,8 @@ jobs:
           mkdir -p "$STAGE"
           cp index.html "$STAGE/01_Lax_Recruiting_Guide.html"
           cp 02_Lax_Recruiting_Tracker.xlsx "$STAGE/02_Lax_Recruiting_Tracker.xlsx"
+          cp womens.html "$STAGE/01_Womens_Lax_Recruiting_Guide.html"
+          cp 02_Womens_Lax_Recruiting_Tracker.xlsx "$STAGE/02_Womens_Lax_Recruiting_Tracker.xlsx"
           cp LICENSE "$STAGE/LICENSE"
           cp README.md "$STAGE/README.md"
           zip -r "${STAGE}.zip" "$STAGE"
@@ -49,8 +51,8 @@ jobs:
 
           header = f"### What's New in {tag}\n\n{m.group(0)}\n\n" if m else ""
           footer = (
-              "Offline bundle containing **The Playbook** (`01_Lax_Recruiting_Guide.html`) "
-              "and **The Workbench** (`02_Lax_Recruiting_Tracker.xlsx`), plus `LICENSE` and `README.md`.\n\n"
+              "Offline bundle containing **Men's & Women's Playbooks** (`01_Lax_Recruiting_Guide.html`, `01_Womens_Lax_Recruiting_Guide.html`) "
+              "and **Men's & Women's Workbooks** (`02_Lax_Recruiting_Tracker.xlsx`, `02_Womens_Lax_Recruiting_Tracker.xlsx`), plus `LICENSE` and `README.md`.\n\n"
               "Live online version: https://laxrecruitingplaybook.github.io/playbook/"
           )
           pathlib.Path("release_notes.md").write_text(header + footer, encoding="utf-8")
@@ -64,11 +66,12 @@ jobs:
             gh release edit "$RELEASE_TAG" \
               --title "College Lacrosse Recruiting Packet $RELEASE_TAG" \
               --notes-file release_notes.md
-            gh release upload "$RELEASE_TAG" "$ZIP_FILE" "02_Lax_Recruiting_Tracker.xlsx" --clobber
+            gh release upload "$RELEASE_TAG" "$ZIP_FILE" "02_Lax_Recruiting_Tracker.xlsx" "02_Womens_Lax_Recruiting_Tracker.xlsx" --clobber
           else
             gh release create "$RELEASE_TAG" \
               "$ZIP_FILE" \
               "02_Lax_Recruiting_Tracker.xlsx" \
+              "02_Womens_Lax_Recruiting_Tracker.xlsx" \
               --title "College Lacrosse Recruiting Packet $RELEASE_TAG" \
               --notes-file release_notes.md
           fi
