@@ -1,0 +1,54 @@
+name: Publish GitHub Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Extract release notes from README.md
+        env:
+          TAG_NAME: ${{ github.ref_name }}
+        run: |
+          python3 - << 'EOF'
+          import os, pathlib, re
+
+          tag = os.environ["TAG_NAME"].strip()
+          readme = pathlib.Path("README.md").read_text(encoding="utf-8") if pathlib.Path("README.md").exists() else ""
+
+          # Match the bullet line in README.md starting with "- **`vX.Y.Z`"
+          pat = re.compile(rf"^- \*\*`{re.escape(tag)}`[^\n]*$", re.M)
+          m = pat.search(readme)
+          if m:
+              body = f"### Release {tag}\n\n{m.group(0)}\n\n---\n*Published automatically from `README.md` via GitHub Actions.*"
+              pathlib.Path("release_notes.md").write_text(body, encoding="utf-8")
+              print(f"Extracted notes for {tag} from README.md ({len(body)} chars)")
+          else:
+              print(f"No matching README.md entry for {tag}; will use GitHub auto-generated notes.")
+          EOF
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG_NAME: ${{ github.ref_name }}
+        run: |
+          shopt -s nullglob
+          ASSETS=(*.xlsx)
+          if [ -f release_notes.md ]; then
+            gh release create "$TAG_NAME" "${ASSETS[@]}" \
+              --title "$TAG_NAME" \
+              --notes-file release_notes.md
+          else
+            gh release create "$TAG_NAME" "${ASSETS[@]}" \
+              --title "$TAG_NAME" \
+              --generate-notes
+          fi
