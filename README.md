@@ -1,6 +1,6 @@
 # Men's College Lacrosse Recruiting Packet
 
-**Current Release:** `v1.9.5` *(Playbook `v1.9.5` · Workbench `v1.8.2`)* · **Last refreshed:** Dec 26, 2026 · **Next scheduled refresh:** Jan 1, 2027 *(monthly on the 1st)*
+**Current Release:** `v1.9.6` *(Playbook `v1.9.6` · Workbench `v1.8.2`)* · **Last refreshed:** Dec 26, 2026 · **Next scheduled refresh:** Jan 1, 2027 *(monthly on the 1st)*
 
 A free, independent, community-built recruiting packet for players and families covering **NCAA D1, D2, D3, NAIA, and MCLA** (**601** active programs total).
 
@@ -27,6 +27,7 @@ This packet uses `vMAJOR.MINOR.PATCH` versioning so families know whether to re-
 
 ## Changelog
 
+- **`v1.9.6` (Dec 26, 2026):** Upgraded the offline **Pocket Screener** (`#school-lookup`) in **The Playbook (`v1.9.6`)** with an **Intended Major (broad field)** dropdown across all 23 standardized College Scorecard fields (backed by the full 600/601 `PCIP > 0` catalog with inline `★ Top Major` / `✓ Offered` badges and automatic top-major sorting) plus one-tap **Test Policy** filter pills (`Test-Optional / Blind (566)`, `Test-Blind (126)`, `Required (23)`). *(The Workbench is unchanged at `v1.8.2`.)*
 - **`v1.9.5` (Dec 26, 2026):** Added a concise **Philosophy — School First, Lacrosse Second** callout to the `#fit-verdict` (*How The Workbench Scores Overall Fit Verdict*) section in **The Playbook (`v1.9.5`)** explaining why budget, distance, academics, and major screen the school list first. *(The Workbench is unchanged at `v1.8.2`.)*
 - **`v1.9.4` (Dec 26, 2026):** Added plain-English **Broad Field ≠ Exact Major** academic verification guidance across **The Workbench (`v1.8.2`)** (`Start Here` §7 rubric + hover notes on `All Lax Schools!BG4` and `Target Schools!P4`) and **The Playbook (`v1.9.4`)** (`#fit-verdict` callout + expanded Section 8 coach interview question), reminding families to check undergraduate catalogs for specific tracks (e.g., Finance vs. general Business, specific Engineering branches, 3-2 dual-degree paths, direct-admit gates, and spring lab/clinical conflicts) before paying for visits or prospect days.
 - **`v1.9.3` (Dec 26, 2026):** Aligned **Academic Tier (`All Lax Schools!S` → `Target Schools!H`)** in **The Workbench (`v1.8.1`)** with each school's **Test Policy (`col AM`)** and **Player GPA (`Start Here!G11` vs. school Avg GPA `col G`)**: **Test-Blind** schools now completely ignore SAT (scored on GPA & acceptance rate only); **Test-Optional** schools waive a low SAT when the player's GPA meets the school's average GPA (within `0.15`, or `≥ 3.20` where CDS GPA isn't published), displaying **`Safety (Test-Opt)`** or **`Fit (Test-Opt)`** while still letting a strong SAT boost to `Safety`; **Required**-test schools continue penalizing SATs > 40 pts below average. Also fixed `Overall Fit Verdict` (`col T`) so GPA-only profiles trigger scoring, and synced `#fit-verdict`, `Start Here` §7, and `sw.js` in **The Playbook (`v1.9.3`)**.
