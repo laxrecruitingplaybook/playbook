@@ -822,7 +822,7 @@
 
   /* Print */
   @media print {
-    nav, .header-actions, .copy-btn, .pill-group, .flow-hint, #copyViewLinkBtn, .lookup-controls, .lookup-more-wrap, .shortlist-bar, .ics-row, .star-btn { display: none !important; }
+    nav, .header-actions, .copy-btn, .pill-group, .flow-hint, #copyViewLinkBtn, .lookup-controls, .lookup-more-wrap, .shortlist-bar, .ics-row, .star-btn, #upgrade-workbench { display: none !important; }
     body { background: #FFFFFF; font-size: 12px; }
     header { padding: 16px 0; }
     main { padding: 12px 0; }
@@ -831,6 +831,16 @@
     .flow-row { min-width: auto; }
     .eyebrow, .section-tag, .here-badge, .yah-phase { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   }
+  .upgrade-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 12px; }
+  @media (max-width: 720px) { .upgrade-grid { grid-template-columns: 1fr; } }
+  .upgrade-box { border: 1.5px dashed var(--border); border-radius: 10px; padding: 14px 16px; background: var(--bg); }
+  .upgrade-box label { display: block; font-size: 12.5px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+  .upgrade-box input[type="file"] { width: 100%; font-size: 13px; }
+  .upgrade-note { font-size: 12px; color: var(--muted); margin-top: 6px; line-height: 1.45; }
+  .upgrade-status { margin-top: 14px; padding: 12px 14px; border-radius: 8px; font-size: 13px; display: none; }
+  .upgrade-status.ok { display: block; background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; }
+  .upgrade-status.err { display: block; background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
+  .upgrade-status.info { display: block; background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; }
 </style>
 </head>
 <body>
@@ -1289,8 +1299,43 @@
       <div class="lookup-more-wrap">
         <button type="button" class="btn" id="lookupMoreBtn" style="display:none;">Show All Matches</button>
         <div style="font-size:12.5px; color:var(--muted);">
-          Want budget, distance, academic tier, Commit RAG &amp; outreach tracking? <a href="02_Lax_Recruiting_Tracker.xlsx" download><strong>Open The Workbench (.xlsx)</strong></a> (works in Excel or <a href="https://sheets.new" target="_blank" rel="noopener">Google Sheets</a> via File → Import)
+          Want budget, distance, academic tier, Commit RAG &amp; outreach tracking? <a href="02_Lax_Recruiting_Tracker.xlsx" download><strong>Open The Workbench (.xlsx)</strong></a> (works in Excel or <a href="https://sheets.new" target="_blank" rel="noopener">Google Sheets</a> via File → Import · <a href="#upgrade-workbench"><strong>Upgrading an older copy? ↓</strong></a>)
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3C: OFFLINE WORKBENCH UPGRADER -->
+  <section id="upgrade-workbench">
+    <div class="section-head">
+      <span class="section-tag">Keep Your Family Data</span>
+      <h2>Upgrade Your Workbench (.xlsx) — 100% Offline</h2>
+      <p>Already started tracking schools in an older version of <strong><code>02_Lax_Recruiting_Tracker.xlsx</code></strong>? Carry over your profile, checklist progress, outreach log, camp/event log, manual commit counts, and target-school notes into the latest Workbench in one click—<strong>runs 100% locally in your browser (zero data ever uploaded)</strong>.</p>
+    </div>
+    <div class="card">
+      <div class="upgrade-grid">
+        <div class="upgrade-box">
+          <label for="oldWbFile">1. Your Current Filled-Out Workbench (.xlsx)</label>
+          <input type="file" id="oldWbFile" accept=".xlsx">
+          <div class="upgrade-note">Pick your existing family copy from any prior version (v1.0–v1.7+). If you use Google Sheets, first click <strong>File → Download → Microsoft Excel (.xlsx)</strong>.</div>
+        </div>
+        <div class="upgrade-box">
+          <label for="newWbFile">2. New Blank Workbench (.xlsx) <span id="newWbOptTag" style="font-weight:400; color:var(--muted);">(auto-loaded online; required offline)</span></label>
+          <input type="file" id="newWbFile" accept=".xlsx">
+          <div class="upgrade-note">On the live website, we auto-load the latest blank <code>02_Lax_Recruiting_Tracker.xlsx</code> for you. If running from a local folder (<code>file://</code>), select your newly downloaded blank copy here.</div>
+        </div>
+      </div>
+      <div style="margin-top:14px; display:flex; flex-wrap:wrap; align-items:center; gap:12px;">
+        <button type="button" class="btn" id="runUpgradeBtn" style="background:var(--navy); color:#fff; border-color:var(--navy);">Upgrade &amp; Download Updated Workbench (.xlsx)</button>
+        <span style="font-size:12px; color:var(--muted);">Preserves 100% of Excel formulas, dropdowns, formatting &amp; hyperlinks. Your original file is never modified.</span>
+      </div>
+      <div id="upgradeStatus" class="upgrade-status" role="status"></div>
+      <div id="upgradeNotesWrap" style="display:none; margin-top:12px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+          <strong style="font-size:13px;">Target Schools Notes Backup (verify row alignment after Excel recalculates)</strong>
+          <button type="button" class="copy-btn" id="copyMigratedNotesBtn">Copy Notes</button>
+        </div>
+        <pre id="upgradeNotesPre" style="background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:10px 12px; font-size:12px; max-height:180px; overflow:auto; white-space:pre-wrap; margin:0;"></pre>
       </div>
     </div>
   </section>
@@ -2882,6 +2927,497 @@ Best,
       });
     }
     renderLookup();
+  })();
+
+  // =========================================================================
+  // 100% OFFLINE IN-BROWSER WORKBENCH (.XLSX) UPGRADER (ZERO DEPENDENCIES)
+  // Pure-JS ZIP (Web CompressionStream/DecompressionStream) + XML Cell Patcher
+  // Preserves 100% of styles, formulas, validations, CF, comments & hyperlinks.
+  // =========================================================================
+  (function initWorkbenchUpgrader() {
+    const btn = document.getElementById('runUpgradeBtn');
+    const oldInp = document.getElementById('oldWbFile');
+    const newInp = document.getElementById('newWbFile');
+    const statusEl = document.getElementById('upgradeStatus');
+    const notesWrap = document.getElementById('upgradeNotesWrap');
+    const notesPre = document.getElementById('upgradeNotesPre');
+    const copyNotesBtn = document.getElementById('copyMigratedNotesBtn');
+    if (!btn || !oldInp || !statusEl) return;
+
+    const td = new TextDecoder('utf-8');
+    const te = new TextEncoder();
+
+    // Standard IEEE CRC-32 table
+    const CRC_TABLE = new Uint32Array(256);
+    for (let i = 0; i < 256; i++) {
+      let c = i;
+      for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+      CRC_TABLE[i] = c >>> 0;
+    }
+    function crc32(bytes) {
+      let c = 0xFFFFFFFF;
+      for (let i = 0; i < bytes.length; i++) c = CRC_TABLE[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+      return (c ^ 0xFFFFFFFF) >>> 0;
+    }
+
+    async function inflateRaw(u8) {
+      const ds = new DecompressionStream('deflate-raw');
+      const w = ds.writable.getWriter();
+      w.write(u8);
+      w.close();
+      return new Uint8Array(await new Response(ds.readable).arrayBuffer());
+    }
+    async function deflateRaw(u8) {
+      const cs = new CompressionStream('deflate-raw');
+      const w = cs.writable.getWriter();
+      w.write(u8);
+      w.close();
+      return new Uint8Array(await new Response(cs.readable).arrayBuffer());
+    }
+
+    async function unzipXlsx(buf) {
+      const u8 = new Uint8Array(buf);
+      const dv = new DataView(buf);
+      let eocd = -1;
+      for (let i = u8.length - 22; i >= Math.max(0, u8.length - 65557); i--) {
+        if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+      }
+      if (eocd < 0) throw new Error('Not a valid .xlsx (ZIP) archive.');
+      const cdSize = dv.getUint32(eocd + 12, true);
+      const cdOff = dv.getUint32(eocd + 16, true);
+      const files = new Map();
+      let p = cdOff;
+      while (p < cdOff + cdSize) {
+        if (dv.getUint32(p, true) !== 0x02014b50) break;
+        const method = dv.getUint16(p + 10, true);
+        const compSize = dv.getUint32(p + 20, true);
+        const nameLen = dv.getUint16(p + 28, true);
+        const extraLen = dv.getUint16(p + 30, true);
+        const commentLen = dv.getUint16(p + 32, true);
+        const locOff = dv.getUint32(p + 42, true);
+        const name = td.decode(u8.subarray(p + 46, p + 46 + nameLen));
+        p += 46 + nameLen + extraLen + commentLen;
+        if (name.endsWith('/')) continue;
+        const lNameLen = dv.getUint16(locOff + 26, true);
+        const lExtraLen = dv.getUint16(locOff + 28, true);
+        const dataStart = locOff + 30 + lNameLen + lExtraLen;
+        const compData = u8.subarray(dataStart, dataStart + compSize);
+        if (method === 0) files.set(name, new Uint8Array(compData));
+        else if (method === 8) files.set(name, await inflateRaw(compData));
+        else throw new Error('Unsupported ZIP compression method: ' + method);
+      }
+      return files;
+    }
+
+    async function zipXlsx(filesMap) {
+      const localParts = [];
+      const cdParts = [];
+      let offset = 0;
+      for (const [name, raw] of filesMap.entries()) {
+        const nameBytes = te.encode(name);
+        const comp = await deflateRaw(raw);
+        const useDeflate = comp.length < raw.length;
+        const payload = useDeflate ? comp : raw;
+        const method = useDeflate ? 8 : 0;
+        const crc = crc32(raw);
+
+        const lh = new Uint8Array(30 + nameBytes.length);
+        const ldv = new DataView(lh.buffer);
+        ldv.setUint32(0, 0x04034b50, true);
+        ldv.setUint16(4, 20, true);
+        ldv.setUint16(8, method, true);
+        ldv.setUint32(14, crc, true);
+        ldv.setUint32(18, payload.length, true);
+        ldv.setUint32(22, raw.length, true);
+        ldv.setUint16(26, nameBytes.length, true);
+        lh.set(nameBytes, 30);
+        localParts.push(lh, payload);
+
+        const ch = new Uint8Array(46 + nameBytes.length);
+        const cdv = new DataView(ch.buffer);
+        cdv.setUint32(0, 0x02014b50, true);
+        cdv.setUint16(4, 20, true);
+        cdv.setUint16(6, 20, true);
+        cdv.setUint16(10, method, true);
+        cdv.setUint32(16, crc, true);
+        cdv.setUint32(20, payload.length, true);
+        cdv.setUint32(24, raw.length, true);
+        cdv.setUint16(28, nameBytes.length, true);
+        cdv.setUint32(42, offset, true);
+        ch.set(nameBytes, 46);
+        cdParts.push(ch);
+
+        offset += lh.length + payload.length;
+      }
+      const cdSize = cdParts.reduce((s, a) => s + a.length, 0);
+      const eocd = new Uint8Array(22);
+      const edv = new DataView(eocd.buffer);
+      edv.setUint32(0, 0x06054b50, true);
+      edv.setUint16(8, filesMap.size, true);
+      edv.setUint16(10, filesMap.size, true);
+      edv.setUint32(12, cdSize, true);
+      edv.setUint32(16, offset, true);
+      return new Blob([...localParts, ...cdParts, eocd], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+    }
+
+    function parseXml(u8) {
+      return new DOMParser().parseFromString(td.decode(u8), 'application/xml');
+    }
+    function serXml(doc) {
+      let s = new XMLSerializer().serializeToString(doc);
+      if (!s.startsWith('<?xml')) s = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' + s;
+      return te.encode(s);
+    }
+
+    function getSheetPaths(files) {
+      const wbDoc = parseXml(files.get('xl/workbook.xml'));
+      const relDoc = parseXml(files.get('xl/_rels/workbook.xml.rels'));
+      const relMap = {};
+      relDoc.querySelectorAll('Relationship').forEach(r => {
+        relMap[r.getAttribute('Id')] = r.getAttribute('Target');
+      });
+      const map = {};
+      wbDoc.querySelectorAll('sheet').forEach(sh => {
+        const name = sh.getAttribute('name');
+        const rid = sh.getAttribute('r:id') || sh.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships', 'id');
+        let tgt = relMap[rid] || '';
+        if (tgt.startsWith('/')) tgt = tgt.slice(1);
+        if (!tgt.startsWith('xl/')) tgt = 'xl/' + tgt;
+        map[name] = tgt;
+      });
+      return map;
+    }
+
+    function getSharedStrings(files) {
+      if (!files.has('xl/sharedStrings.xml')) return [];
+      const doc = parseXml(files.get('xl/sharedStrings.xml'));
+      const arr = [];
+      doc.querySelectorAll('si').forEach(si => {
+        let txt = '';
+        si.querySelectorAll('t').forEach(t => { txt += t.textContent || ''; });
+        arr.push(txt);
+      });
+      return arr;
+    }
+
+    function readCellValue(cEl, sharedStrings) {
+      if (!cEl) return null;
+      const t = cEl.getAttribute('t') || '';
+      if (t === 'inlineStr') {
+        let txt = '';
+        cEl.querySelectorAll('is t').forEach(n => { txt += n.textContent || ''; });
+        return txt === '' ? null : { type: 'str', value: txt };
+      }
+      const vEl = cEl.querySelector('v');
+      if (!vEl || vEl.textContent === '') return null;
+      const raw = vEl.textContent;
+      if (t === 's') {
+        const s = sharedStrings[parseInt(raw, 10)];
+        return (s == null || s === '') ? null : { type: 'str', value: s };
+      }
+      if (t === 'str') return { type: 'str', value: raw };
+      if (t === 'b') return { type: 'bool', value: raw === '1' };
+      if (t === 'e') return null;
+      const num = Number(raw);
+      return Number.isFinite(num) ? { type: 'num', value: num } : { type: 'str', value: raw };
+    }
+
+    function readSheetCells(files, sheetPath, sharedStrings) {
+      const map = new Map();
+      if (!sheetPath || !files.has(sheetPath)) return map;
+      const doc = parseXml(files.get(sheetPath));
+      doc.querySelectorAll('sheetData > row > c').forEach(c => {
+        const ref = c.getAttribute('r');
+        const hasF = !!c.querySelector('f');
+        const val = readCellValue(c, sharedStrings);
+        if (ref && val !== null) map.set(ref, { ...val, isFormula: hasF });
+      });
+      return map;
+    }
+
+    function colToNum(col) {
+      let n = 0;
+      for (let i = 0; i < col.length; i++) n = n * 26 + (col.charCodeAt(i) - 64);
+      return n;
+    }
+    function splitRef(ref) {
+      const m = /^([A-Z]+)(\d+)$/.exec(ref);
+      return m ? { col: m[1], colNum: colToNum(m[1]), row: parseInt(m[2], 10) } : null;
+    }
+
+    function patchSheetXml(files, sheetPath, updates) {
+      if (!sheetPath || !files.has(sheetPath) || !updates.size) return 0;
+      const doc = parseXml(files.get(sheetPath));
+      const ns = doc.documentElement.namespaceURI || 'http://schemas.openxmlformats.org/spreadsheetml/2006/main';
+      const sheetData = doc.querySelector('sheetData');
+      if (!sheetData) return 0;
+
+      const rowMap = new Map();
+      sheetData.querySelectorAll(':scope > row').forEach(r => {
+        rowMap.set(parseInt(r.getAttribute('r'), 10), r);
+      });
+
+      let written = 0;
+      for (const [ref, entry] of updates.entries()) {
+        const parsed = splitRef(ref);
+        if (!parsed) continue;
+        let rowEl = rowMap.get(parsed.row);
+        if (!rowEl) {
+          rowEl = doc.createElementNS(ns, 'row');
+          rowEl.setAttribute('r', String(parsed.row));
+          let inserted = false;
+          for (const existing of sheetData.querySelectorAll(':scope > row')) {
+            if (parseInt(existing.getAttribute('r'), 10) > parsed.row) {
+              sheetData.insertBefore(rowEl, existing);
+              inserted = true;
+              break;
+            }
+          }
+          if (!inserted) sheetData.appendChild(rowEl);
+          rowMap.set(parsed.row, rowEl);
+        }
+
+        let cEl = null;
+        const cells = Array.from(rowEl.querySelectorAll(':scope > c'));
+        for (const c of cells) {
+          if (c.getAttribute('r') === ref) { cEl = c; break; }
+        }
+        if (cEl && cEl.querySelector('f')) continue;
+
+        if (!cEl) {
+          cEl = doc.createElementNS(ns, 'c');
+          cEl.setAttribute('r', ref);
+          let inserted = false;
+          for (const c of cells) {
+            const cp = splitRef(c.getAttribute('r') || '');
+            if (cp && cp.colNum > parsed.colNum) {
+              rowEl.insertBefore(cEl, c);
+              inserted = true;
+              break;
+            }
+          }
+          if (!inserted) rowEl.appendChild(cEl);
+        }
+
+        while (cEl.firstChild) cEl.removeChild(cEl.firstChild);
+        if (entry.type === 'num') {
+          cEl.removeAttribute('t');
+          const v = doc.createElementNS(ns, 'v');
+          v.textContent = String(entry.value);
+          cEl.appendChild(v);
+        } else if (entry.type === 'bool') {
+          cEl.setAttribute('t', 'b');
+          const v = doc.createElementNS(ns, 'v');
+          v.textContent = entry.value ? '1' : '0';
+          cEl.appendChild(v);
+        } else {
+          cEl.setAttribute('t', 'inlineStr');
+          const isEl = doc.createElementNS(ns, 'is');
+          const tEl = doc.createElementNS(ns, 't');
+          tEl.setAttributeNS('http://www.w3.org/XML/1998/namespace', 'xml:space', 'preserve');
+          tEl.textContent = String(entry.value);
+          isEl.appendChild(tEl);
+          cEl.appendChild(isEl);
+        }
+        written++;
+      }
+      files.set(sheetPath, serXml(doc));
+      return written;
+    }
+
+    function setFullCalcOnLoad(files) {
+      if (!files.has('xl/workbook.xml')) return;
+      const doc = parseXml(files.get('xl/workbook.xml'));
+      const ns = doc.documentElement.namespaceURI || 'http://schemas.openxmlformats.org/spreadsheetml/2006/main';
+      let calcPr = doc.querySelector('calcPr');
+      if (!calcPr) {
+        calcPr = doc.createElementNS(ns, 'calcPr');
+        doc.documentElement.appendChild(calcPr);
+      }
+      calcPr.setAttribute('fullCalcOnLoad', '1');
+      files.set('xl/workbook.xml', serXml(doc));
+    }
+
+    function setStatus(cls, html) {
+      statusEl.className = 'upgrade-status ' + cls;
+      statusEl.innerHTML = html;
+    }
+
+    if (copyNotesBtn) {
+      copyNotesBtn.addEventListener('click', () => {
+        navigator.clipboard.writeText(notesPre.textContent || '').then(() => {
+          const orig = copyNotesBtn.textContent;
+          copyNotesBtn.textContent = 'Copied!';
+          setTimeout(() => { copyNotesBtn.textContent = orig; }, 1600);
+        });
+      });
+    }
+
+    btn.addEventListener('click', async () => {
+      try {
+        if (typeof DecompressionStream === 'undefined' || typeof CompressionStream === 'undefined') {
+          setStatus('err', 'Your browser does not support built-in ZIP streams. Please use a current Chrome, Safari, Edge, or Firefox.');
+          return;
+        }
+        if (!oldInp.files || !oldInp.files[0]) {
+          setStatus('err', 'Please select <strong>Step 1: Your Current Filled-Out Workbench (.xlsx)</strong> first.');
+          return;
+        }
+        setStatus('info', 'Reading workbooks locally in your browser...');
+        if (notesWrap) notesWrap.style.display = 'none';
+
+        const oldBuf = await oldInp.files[0].arrayBuffer();
+        let newBuf = null;
+        if (newInp && newInp.files && newInp.files[0]) {
+          newBuf = await newInp.files[0].arrayBuffer();
+        } else {
+          try {
+            const resp = await fetch('02_Lax_Recruiting_Tracker.xlsx');
+            if (!resp.ok) throw new Error('HTTP ' + resp.status);
+            newBuf = await resp.arrayBuffer();
+          } catch (e) {
+            setStatus('err', 'Running offline: please also select <strong>Step 2: New Blank Workbench (.xlsx)</strong> so we can merge locally.');
+            return;
+          }
+        }
+
+        const oldFiles = await unzipXlsx(oldBuf);
+        const newFiles = await unzipXlsx(newBuf);
+        const oldSheets = getSheetPaths(oldFiles);
+        const newSheets = getSheetPaths(newFiles);
+        const oldSS = getSharedStrings(oldFiles);
+        const newSS = getSharedStrings(newFiles);
+
+        if (!oldSheets['Start Here'] || !newSheets['Start Here']) {
+          setStatus('err', 'One of the selected files does not appear to be a Lax Recruiting Workbench (missing Start Here tab).');
+          return;
+        }
+
+        const startCells = ['B6','C6','D6','B11','C11','D11','E11','F11','G11','B16','B37','C37','D37','B39','B41','C41','D41'];
+        const oldStart = readSheetCells(oldFiles, oldSheets['Start Here'], oldSS);
+        const startUpdates = new Map();
+        startCells.forEach(ref => {
+          const v = oldStart.get(ref);
+          if (v && !v.isFormula) startUpdates.set(ref, v);
+        });
+        const cStart = patchSheetXml(newFiles, newSheets['Start Here'], startUpdates);
+
+        const oldChk = readSheetCells(oldFiles, oldSheets['Checklist & Flow'], oldSS);
+        const chkUpdates = new Map();
+        for (let r = 7; r <= 12; r++) {
+          const v = oldChk.get('G' + r);
+          if (v && !v.isFormula) chkUpdates.set('G' + r, v);
+        }
+        for (let r = 16; r <= 30; r++) {
+          for (const col of ['F', 'G']) {
+            const v = oldChk.get(col + r);
+            if (v && !v.isFormula) chkUpdates.set(col + r, v);
+          }
+        }
+        const cChk = patchSheetXml(newFiles, newSheets['Checklist & Flow'], chkUpdates);
+
+        const oldOut = readSheetCells(oldFiles, oldSheets['Outreach Log'], oldSS);
+        const outUpdates = new Map();
+        const outRows = new Set();
+        for (let r = 5; r <= 104; r++) {
+          for (const col of ['A','B','C','D','E','F','G','H']) {
+            const v = oldOut.get(col + r);
+            if (v && !v.isFormula) { outUpdates.set(col + r, v); outRows.add(r); }
+          }
+        }
+        patchSheetXml(newFiles, newSheets['Outreach Log'], outUpdates);
+
+        const oldEvt = readSheetCells(oldFiles, oldSheets['Events & Invites'], oldSS);
+        const evtUpdates = new Map();
+        const evtRows = new Set();
+        for (let r = 5; r <= 54; r++) {
+          for (const col of ['A','B','C','D','E','F','G','H','I','J']) {
+            const v = oldEvt.get(col + r);
+            if (v && !v.isFormula) { evtUpdates.set(col + r, v); evtRows.add(r); }
+          }
+        }
+        patchSheetXml(newFiles, newSheets['Events & Invites'], evtUpdates);
+
+        const oldAll = readSheetCells(oldFiles, oldSheets['All Lax Schools'], oldSS);
+        const newAll = readSheetCells(newFiles, newSheets['All Lax Schools'], newSS);
+        const newRowByKey = new Map();
+        for (let r = 5; r <= 700; r++) {
+          const nm = newAll.get('A' + r);
+          const dv = newAll.get('B' + r);
+          if (nm && dv) newRowByKey.set(String(nm.value).trim().toLowerCase() + '|' + String(dv.value).trim().toLowerCase(), r);
+        }
+        const allUpdates = new Map();
+        let cManualAll = 0;
+        for (let r = 5; r <= 700; r++) {
+          const nm = oldAll.get('A' + r);
+          const dv = oldAll.get('B' + r);
+          if (!nm || !dv) continue;
+          const nr = newRowByKey.get(String(nm.value).trim().toLowerCase() + '|' + String(dv.value).trim().toLowerCase());
+          if (!nr) continue;
+          const zVal = oldAll.get('Z' + r);
+          if (zVal && !zVal.isFormula) { allUpdates.set('Z' + nr, zVal); cManualAll++; }
+          for (const col of ['AB', 'AC']) {
+            const ov = oldAll.get(col + r);
+            const nv = newAll.get(col + nr);
+            if (ov && ov.type === 'num' && (!nv || (nv.type === 'num' && ov.value > nv.value))) {
+              allUpdates.set(col + nr, ov);
+              cManualAll++;
+            }
+          }
+        }
+        patchSheetXml(newFiles, newSheets['All Lax Schools'], allUpdates);
+
+        const oldTgt = readSheetCells(oldFiles, oldSheets['Target Schools'], oldSS);
+        const tgtUpdates = new Map();
+        const c3 = oldTgt.get('C3');
+        if (c3 && !c3.isFormula) tgtUpdates.set('C3', c3);
+        const tgtBackupLines = [];
+        let cTgtRows = 0;
+        for (let r = 5; r <= 254; r++) {
+          const rowParts = [];
+          let hasUser = false;
+          for (const col of ['I','J','K','L','M']) {
+            const v = oldTgt.get(col + r);
+            if (v && !v.isFormula) {
+              tgtUpdates.set(col + r, v);
+              rowParts.push(col + ': ' + v.value);
+              hasUser = true;
+            }
+          }
+          if (hasUser) {
+            cTgtRows++;
+            const cachedSchool = oldTgt.get('A' + r);
+            const label = cachedSchool ? String(cachedSchool.value) : ('Row ' + r);
+            tgtBackupLines.push('• ' + label + ' — ' + rowParts.join(' | '));
+          }
+        }
+        patchSheetXml(newFiles, newSheets['Target Schools'], tgtUpdates);
+
+        setFullCalcOnLoad(newFiles);
+        const outBlob = await zipXlsx(newFiles);
+        const dlUrl = URL.createObjectURL(outBlob);
+        const a = document.createElement('a');
+        a.href = dlUrl;
+        a.download = '02_Lax_Recruiting_Tracker_Upgraded.xlsx';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(dlUrl), 1500);
+
+        setStatus('ok',
+          '<strong>Upgrade complete!</strong> Downloaded <code>02_Lax_Recruiting_Tracker_Upgraded.xlsx</code>.<br>' +
+          'Migrated: <strong>' + cStart + '</strong> profile fields · <strong>' + cChk + '</strong> checklist cells · ' +
+          '<strong>' + outRows.size + '</strong> outreach rows · <strong>' + evtRows.size + '</strong> event rows · ' +
+          '<strong>' + cTgtRows + '</strong> target-school note rows · <strong>' + cManualAll + '</strong> manual ratings/commit counts.'
+        );
+        if (tgtBackupLines.length && notesWrap && notesPre) {
+          notesPre.textContent = tgtBackupLines.join('\n');
+          notesWrap.style.display = 'block';
+        }
+      } catch (err) {
+        setStatus('err', 'Upgrade failed: ' + escHtml(err && err.message ? err.message : String(err)));
+      }
+    });
   })();
 
   // Initial render
