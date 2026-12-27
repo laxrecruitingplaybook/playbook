@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lax-playbook-v1.9.6';
+const CACHE_NAME = 'lax-playbook-v1.9.7';
 const CORE_ASSETS = [
   './',
   './index.html',
