@@ -23,7 +23,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://laxrecruitingplaybook.github.io/playbook/">
 <meta property="og:title" content="College Lacrosse Recruiting Guide — Family Playbook">
-<meta property="og:description" content="Free, School-First men's college lacrosse recruiting roadmap covering NCAA D1/D2/D3, NAIA & MCLA timelines, rules, an offline 601-school Pocket Screener, film checklist, and own-voice templates. Paired with a 601-school Excel / Google Sheets Workbench.">
+<meta property="og:description" content="Free, School-First men's college lacrosse recruiting guide covering NCAA D1/D2/D3, NAIA & MCLA timelines, rules, an offline 601-school Pocket Screener, film checklist, and own-voice templates. Paired with a 601-school Excel / Google Sheets Workbench.">
 <meta property="og:image" content="https://laxrecruitingplaybook.github.io/playbook/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -873,6 +873,160 @@
   .upgrade-status.ok { display: block; background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; }
   .upgrade-status.err { display: block; background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
   .upgrade-status.info { display: block; background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; }
+
+  /* v2.1.0 Header Toggles (Edition + Quick-Start / Full Mode) */
+  .header-toggles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .header-toggles .edition-toggle {
+    margin-bottom: 0;
+  }
+  .mode-toggle {
+    display: inline-flex;
+    border: 2px solid var(--accent);
+    background: #FFFFFF;
+  }
+  .mode-toggle button {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border: none;
+    color: var(--accent);
+    background: #FFFFFF;
+    cursor: pointer;
+    transition: background 0.1s ease, color 0.1s ease;
+  }
+  .mode-toggle button + button {
+    border-left: 2px solid var(--accent);
+  }
+  .mode-toggle button:hover:not(.active) {
+    background: var(--accent-tint-strong);
+  }
+  .mode-toggle button.active {
+    background: var(--accent);
+    color: var(--accent-hl);
+  }
+
+  /* Quick-Start Mode Banner & Visibility Rules */
+  #quickstartBanner {
+    display: none;
+    background: var(--hl-soft);
+    border: 2px solid var(--accent);
+    border-left: 6px solid var(--accent);
+    padding: 12px 16px;
+    margin-bottom: 18px;
+    font-size: 13.5px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  body.mode-quickstart #quickstartBanner {
+    display: flex;
+  }
+  body.mode-quickstart .advanced-section,
+  body.mode-quickstart nav a.advanced-nav {
+    display: none !important;
+  }
+
+  /* v2.1.0 FAQ Accordion (Sharp Binder Aesthetic) */
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  details.faq-item {
+    border: 2px solid var(--ink);
+    background: #FFFFFF;
+  }
+  details.faq-item summary {
+    cursor: pointer;
+    padding: 12px 16px;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--accent);
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: var(--surface-alt);
+  }
+  details.faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+  details.faq-item summary::after {
+    content: "+";
+    font-family: var(--mono);
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+  details.faq-item[open] summary {
+    border-bottom: 2px solid var(--border);
+    background: var(--accent-tint);
+  }
+  details.faq-item[open] summary::after {
+    content: "−";
+  }
+  .faq-body {
+    padding: 14px 16px;
+    font-size: 14px;
+    color: var(--slate);
+  }
+  .faq-body p {
+    margin: 0 0 8px 0;
+  }
+  .faq-body p:last-child,
+  .faq-body ul:last-child,
+  .faq-body ol:last-child {
+    margin-bottom: 0;
+  }
+  .faq-body ul,
+  .faq-body ol {
+    margin: 6px 0 8px 0;
+    padding-left: 20px;
+  }
+  .faq-body li {
+    margin-bottom: 4px;
+  }
+  .events-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 14px;
+    margin-top: 14px;
+  }
+  .events-card {
+    border: 2px solid var(--ink);
+    background: #FFFFFF;
+    padding: 14px 16px;
+  }
+  .events-card h3 {
+    margin: 0 0 8px 0;
+    font-size: 15px;
+    color: var(--accent);
+  }
+  .events-card p,
+  .events-card li {
+    font-size: 13.5px;
+    color: var(--slate);
+  }
+  .events-card ul {
+    margin: 6px 0 0 0;
+    padding-left: 18px;
+  }
+  .events-card li {
+    margin-bottom: 5px;
+  }
+
   /* __EDITION_THEME_START__ */
   :root {
     --accent: #0F2747;
@@ -966,18 +1120,24 @@
 <header>
   <div class="header-inner">
     <div>
-      <div class="edition-toggle" role="navigation" aria-label="Select Edition">
-        <a href="index.html" class="active" aria-current="page">Men's Edition</a>
-        <a href="womens.html" onclick="if(location.protocol==='file:'&&location.pathname.endsWith('01_Lax_Recruiting_Guide.html')){location.href='01_Womens_Lax_Recruiting_Guide.html';return false;}">Women's Edition</a>
+      <div class="header-toggles">
+        <div class="edition-toggle" role="navigation" aria-label="Select Edition">
+          <a href="index.html" class="active" aria-current="page">Men's Edition</a>
+          <a href="womens.html" onclick="if(location.protocol==='file:'&&location.pathname.endsWith('01_Lax_Recruiting_Guide.html')){location.href='01_Womens_Lax_Recruiting_Guide.html';return false;}">Women's Edition</a>
+        </div>
+        <div class="mode-toggle" role="group" aria-label="Playbook View Mode">
+          <button type="button" data-mode="full" class="active" aria-pressed="true">Full Playbook</button>
+          <button type="button" data-mode="quickstart" aria-pressed="false">Quick-Start Mode</button>
+        </div>
       </div>
-      <br>
-      <div class="eyebrow">Family Recruiting Playbook · Men's Lacrosse · Free for Families · Not for Resale · v2.0.0</div>
+      <div class="eyebrow">Family Recruiting Playbook · Men's Lacrosse · Free for Families · Not for Resale · v2.1.0</div>
       <h1>College Lacrosse Recruiting Guide</h1>
-      <p>School-first, step-by-step roadmap for players and parents. Covers NCAA D1, D2, D3, NAIA, and MCLA timelines, exact contact rules, an offline 601-school Pocket Screener, film standards, and own-voice outreach templates.</p>
-      <p style="font-family:var(--mono); font-size:12px; color:var(--muted); margin-top:8px;"><strong>v2.0.0</strong> (Playbook <strong>v2.0.0</strong> · Workbench <strong>v2.0.0</strong>) &nbsp;·&nbsp; Last refreshed: <strong>Dec 27, 2026</strong> &nbsp;·&nbsp; Next refresh: <strong>Jan 1, 2027</strong></p>
+      <p>School-first, step-by-step guide for players and parents. Covers NCAA D1, D2, D3, NAIA, and MCLA timelines, exact contact rules, an offline 601-school Pocket Screener, film standards, and own-voice outreach templates.</p>
+      <p style="font-family:var(--mono); font-size:12px; color:var(--muted); margin-top:8px;"><strong>v2.1.0</strong> (Playbook <strong>v2.1.0</strong> · Full &amp; Lite Workbooks <strong>v2.1.0</strong>) &nbsp;·&nbsp; Last refreshed: <strong>Dec 31, 2026</strong> &nbsp;·&nbsp; Next refresh: <strong>Feb 1, 2027</strong></p>
     </div>
     <div class="header-actions">
-      <a class="btn" href="02_Lax_Recruiting_Tracker.xlsx" download>Open The Workbench (.xlsx)</a>
+      <a class="btn" href="02_Lax_Recruiting_Tracker_Lite.xlsx" download>Lite Tracker (.xlsx)</a>
+      <a class="btn" href="02_Lax_Recruiting_Tracker.xlsx" download>Full Workbench (.xlsx)</a>
       <button class="btn" onclick="window.print()">Print / Save PDF</button>
       <a class="btn" href="#templates">Jump to Templates</a>
     </div>
@@ -991,16 +1151,24 @@
     <a href="#flow">6-Step Flow</a>
     <a href="#divisions">5 Pathways</a>
     <a href="#school-lookup">School Lookup</a>
-    <a href="#upgrade-workbench">Upgrader</a>
-    <a href="#edge">Your Edge</a>
-    <a href="#roles">Roles</a>
+    <a href="#roles" class="advanced-nav">Roles</a>
+    <a href="#edge" class="advanced-nav">Your Edge</a>
     <a href="#film">Film</a>
     <a href="#templates">Templates</a>
+    <a href="#events" class="advanced-nav">Events</a>
     <a href="#questions">Questions</a>
+    <a href="#ai-guide" class="advanced-nav">AI Guide</a>
+    <a href="#faq">FAQ</a>
+    <a href="#upgrade-workbench" class="advanced-nav">Upgrader</a>
   </div>
 </nav>
 
 <main>
+
+  <div id="quickstartBanner" role="status" aria-live="polite">
+    <div><strong>Quick-Start Mode is ON:</strong> showing the core sections (Action Finder, 6-Step Flow, 5 Pathways, School Lookup, Film, Templates, Questions, and FAQ). Advanced sections (Roles, Your Edge, Events, AI Guide, and Upgrader) are hidden to keep things simple.</div>
+    <button type="button" class="copy-btn" data-set-mode="full">Switch to Full Playbook</button>
+  </div>
 
   <div class="callout info" style="margin-bottom:24px; display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px;">
     <div>
@@ -1009,11 +1177,11 @@
     </div>
     <div>
       <h4>2. Do the work in The Workbench (Excel or Google Sheets)</h4>
-      <p>Open <a href="02_Lax_Recruiting_Tracker.xlsx" download><strong><code>02_Lax_Recruiting_Tracker.xlsx</code></strong></a> (keep both files in the same folder) and enter your Home State, Budget, Distance, SAT/GPA, <strong>Player Position</strong>, <strong>Intended Major</strong>, Grad Year, and Club Tier on <code>Start Here</code>. All 601 active programs auto-score on Fit, Academics, <strong>Major Fit</strong>, <strong>Your Position Depth</strong>, 2026 rankings, <strong>Commit RAG status</strong>, and <strong>Roster Geography</strong>—and populate your <code>Target Schools</code> tab automatically.</p>
-      <p style="font-size:12.5px; color:var(--muted); margin-top:6px;"><strong>No Excel?</strong> Download the <code>.xlsx</code> file, open <a href="https://sheets.new" target="_blank" rel="noopener"><strong>sheets.new</strong></a>, and click <strong>File → Import → Upload</strong>—all formulas, dropdowns, and links convert automatically. <strong>Upgrading an older copy?</strong> Use the 100% offline <a href="#upgrade-workbench"><strong>Workbench Upgrader</strong></a> below.</p>
+      <p>New to recruiting? Start with the simpler <a href="02_Lax_Recruiting_Tracker_Lite.xlsx" download><strong>Lite Tracker (<code>02_Lax_Recruiting_Tracker_Lite.xlsx</code>)</strong></a> (3 tabs, 15 columns). Ready for deeper data? Open the <a href="02_Lax_Recruiting_Tracker.xlsx" download><strong>Full Workbench (<code>02_Lax_Recruiting_Tracker.xlsx</code>)</strong></a> (keep files in the same folder) and enter your Home State, Budget, Distance, SAT/GPA, <strong>Player Position</strong>, <strong>Intended Major</strong>, Grad Year, and Club Tier on <code>Start Here</code>. All 601 active programs auto-score on Fit, Academics, <strong>Major Fit</strong>, <strong>Your Position Depth</strong>, 2026 rankings, <strong>Commit RAG status</strong>, and <strong>Roster Geography</strong>, and populate your <code>Target Schools</code> tab automatically.</p>
+      <p style="font-size:12.5px; color:var(--muted); margin-top:6px;"><strong>No Excel?</strong> Download the <code>.xlsx</code> file, open <a href="https://sheets.new" target="_blank" rel="noopener"><strong>sheets.new</strong></a>, and click <strong>File → Import → Upload</strong>. All formulas, dropdowns, and links convert automatically. <strong>Upgrading an older copy?</strong> Use the 100% offline <a href="#upgrade-workbench"><strong>Workbench Upgrader</strong></a> below.</p>
     </div>
     <div style="grid-column: 1 / -1; border-top: 1px solid var(--border); padding-top: 10px; font-size: 13px;">
-      <strong>No syncing required:</strong> These two files do <strong>not</strong> feed data back and forth. <strong>The Playbook</strong> is stateless reference (checkboxes below save only in this browser). <strong>The Workbench</strong> is your single permanent family record—log schools, outreach, visits, camp invites, and commit counts there.
+      <strong>No syncing required:</strong> These two files do <strong>not</strong> feed data back and forth. <strong>The Playbook</strong> is stateless reference (checkboxes below save only in this browser). <strong>The Workbench</strong> is your single permanent family record. Log schools, outreach, visits, camp invites, and commit counts there.
     </div>
   </div>
 
@@ -1022,7 +1190,7 @@
     <div class="section-head">
       <span class="section-tag">Start Here</span>
       <h2>“You Are Here” Action Finder</h2>
-      <p>Select your player’s graduation year and the current season to see exactly what to focus on right now—and who coaches are allowed to talk to.</p>
+      <p>Select your player’s graduation year and the current season to see what to focus on right now and who coaches are allowed to talk to.</p>
     </div>
 
     <div class="card">
@@ -1055,7 +1223,7 @@
         *Calculated automatically for the current school year (<span id="schoolYearNote">2026–2027</span>). Pairs directly with <strong>02_Lax_Recruiting_Tracker.xlsx</strong> to screen school fit, score academics, and log outreach.
       </p>
       <div class="fit-strip">
-        <strong>Do this in The Workbench (<a href="02_Lax_Recruiting_Tracker.xlsx" download><code>02_Lax_Recruiting_Tracker.xlsx</code></a>):</strong> On the <code>Start Here</code> tab, enter your <strong>Grad Year</strong>, <strong>Home State</strong>, <strong>Max Annual Budget</strong>, <strong>Max Distance (mi)</strong>, <strong>Min Acceptance Rate</strong>, <strong>Player SAT / GPA</strong>, <strong>Player Position</strong>, <strong>Intended Major</strong>, and <strong>Club Tier</strong>. On <code>All Lax Schools</code>, all <strong>601 active men’s programs</strong> auto-score on Cost, Distance, Academic Tier (<strong>Safety / Fit / Stretch</strong>), <strong>Major Fit</strong> (<code>BG</code>), <strong>Your Position Depth</strong> (<code>BH</code>), Overall Fit (<strong>★ Great Fit</strong> / <strong>~ Check / Stretch</strong> / <strong>✗ Not a Fit</strong>), <strong>Commit Status (RAG)</strong>, and <strong>Roster Geography</strong> (<code>AF–AH</code>)—and your <code>Target Schools</code> tab auto-populates with zero copy-pasting. <a href="#fit-verdict" style="color:var(--ink); font-weight:700; white-space:nowrap;">See scoring rubric ↓</a>
+        <strong>Do this in The Workbench (<a href="02_Lax_Recruiting_Tracker.xlsx" download><code>02_Lax_Recruiting_Tracker.xlsx</code></a>):</strong> On the <code>Start Here</code> tab, enter your <strong>Grad Year</strong>, <strong>Home State</strong>, <strong>Max Annual Budget</strong>, <strong>Max Distance (mi)</strong>, <strong>Min Acceptance Rate</strong>, <strong>Player SAT / GPA</strong>, <strong>Player Position</strong>, <strong>Intended Major</strong>, and <strong>Club Tier</strong>. On <code>All Lax Schools</code>, all <strong>601 active men’s programs</strong> auto-score on Cost, Distance, Academic Tier (<strong>Safety / Fit / Stretch</strong>), <strong>Major Fit</strong> (<code>BG</code>), <strong>Your Position Depth</strong> (<code>BH</code>), Overall Fit (<strong>★ Great Fit</strong> / <strong>~ Check / Stretch</strong> / <strong>✗ Not a Fit</strong>), <strong>Commit Status (RAG)</strong>, and <strong>Roster Geography</strong> (<code>AF–AH</code>), and your <code>Target Schools</code> tab auto-populates with zero copy-pasting. <a href="#fit-verdict" style="color:var(--ink); font-weight:700; white-space:nowrap;">See scoring rubric ↓</a>
       </div>
     </div>
   </section>
@@ -1065,7 +1233,7 @@
     <div class="section-head">
       <span class="section-tag">Big Picture</span>
       <h2>The Recruiting Process in 6 Steps</h2>
-      <p>Think of recruiting like a funnel—not a lottery. Most families get stuck jumping straight to showcase spending before steps 1–3 are solid.</p>
+      <p>Think of recruiting like a funnel, not a lottery. Most families get stuck jumping straight to showcase spending before steps 1–3 are solid.</p>
     </div>
 
     <div class="card">
@@ -1128,7 +1296,7 @@
             <span class="here-badge">You should be here</span>
             <div class="step-num">Step 6</div>
             <h4>Offer & Commit</h4>
-            <p>Compare full cost of attendance, roster fit, and major options—not just the jersey logo. Sign or apply ED/EA.</p>
+            <p>Compare full cost of attendance, roster fit, and major options, not only the jersey logo. Sign or apply ED/EA.</p>
           </div>
         </div>
       </div>
@@ -1152,22 +1320,22 @@
       <div class="triage-detail">
         <div class="triage-card">
           <strong>Check 1: Marketing blast or real interest?</strong><br>
-          Very few showcases truly <em>invite</em> players—most send marketing emails to fill spots. A real invite references your play, film, or club, or ties directly to a school on your narrowed list.
+          Very few showcases truly <em>invite</em> players; most send marketing emails to fill spots. A real invite references your play, film, or club, or ties directly to a school on your narrowed list.
         </div>
         <div class="triage-card">
           <strong>Check 2: Will <em>your</em> target coaches be there?</strong><br>
-          Work backward from your narrowed list and check with your club coach before paying—confirm which tournaments, prospect days, and showcases those coaches actually attend to evaluate.
+          Work backward from your narrowed list and check with your club coach before paying to confirm which tournaments, prospect days, and showcases those coaches actually attend to evaluate.
         </div>
         <div class="triage-card">
           <strong>Check 3: Worth the time &amp; money for the exposure?</strong><br>
-          Only spend travel/camp dollars where grades, play level, budget, and Commit RAG align—skip generic pay-to-play events that don’t move your top list forward.
+          Only spend travel/camp dollars where grades, play level, budget, and Commit RAG align. Skip generic pay-to-play events that don’t move your top list forward.
         </div>
       </div>
 
       <div class="callout info" style="margin-top:16px;">
         <h4>How Coach Contact Usually Flows (Once Rules Open)</h4>
         <p style="margin-bottom:8px; font-size:13px;"><strong>1. Direct Message (Email / Text / DM)</strong> &nbsp;→&nbsp; <strong>2. Calls (Usually 1–3+)</strong> &nbsp;→&nbsp; <strong>3. Campus Visit (Unofficial / Official)</strong> &nbsp;→&nbsp; <strong>4. Verbal Offer → Written Aid / Signing</strong></p>
-        <p style="font-size:12.5px; color:var(--slate); margin:0;">Typically a coach texts or emails the athlete first to set up a call (often assistant/recruiting coordinator first, then head coach, while checking in with your club coach). Next comes a campus visit: <strong>unofficial</strong> visits are family-paid and unlimited; <strong>official</strong> visits (school-paid up to 48 hrs, 1 per school) require NCAA Eligibility Center registration, transcripts, and being placed on the school’s Institutional Request List (IRL). <strong>Verbal offers</strong> are non-binding and often happen during or right after a visit—formal written aid offers wait until senior year (early signing window: <strong>Nov 11–18, 2026</strong>). <em>Calendar catch:</em> D1 dead periods block in-person visits/contacts, though phone/text/email stay open. D3 typically adds an <strong>academic pre-read</strong> before a formal offer.</p>
+        <p style="font-size:12.5px; color:var(--slate); margin:0;">Typically a coach texts or emails the athlete first to set up a call (often assistant/recruiting coordinator first, then head coach, while checking in with your club coach). Next comes a campus visit: <strong>unofficial</strong> visits are family-paid and unlimited; <strong>official</strong> visits (school-paid up to 48 hrs, 1 per school) require NCAA Eligibility Center registration, transcripts, and being placed on the school’s Institutional Request List (IRL). <strong>Verbal offers</strong> are non-binding and often happen during or right after a visit; formal written aid offers wait until senior year (early signing window: <strong>Nov 11–18, 2026</strong>). <em>Calendar catch:</em> D1 dead periods block in-person visits/contacts, though phone/text/email stay open. D3 typically adds an <strong>academic pre-read</strong> before a formal offer.</p>
       </div>
     </div>
   </section>
@@ -1177,7 +1345,7 @@
     <div class="section-head">
       <span class="section-tag">Timelines & Rules</span>
       <h2>D1 vs. D2 vs. D3 vs. NAIA vs. MCLA</h2>
-      <p>Each pathway runs on its own calendar, scholarship model, and admissions process. Do not apply D1 rules—or panic—across every school on your list.</p>
+      <p>Each pathway runs on its own calendar, scholarship model, and admissions process. Do not apply D1 rules (or panic) across every school on your list.</p>
     </div>
 
     <div class="card">
@@ -1230,7 +1398,7 @@
               <td class="div-name">MCLA (Club)</td>
               <td>173 teams<br><span style="color:var(--muted); font-size:12px;">69 D1 · 83 D2 · 21 D3</span></td>
               <td><strong>No athletic scholarships.</strong> Player-funded club program, often at big universities without NCAA lax.</td>
-              <td><strong>No contact calendar.</strong> Email the club coach any time—before or after applying.</td>
+              <td><strong>No contact calendar.</strong> Email the club coach any time, before or after applying.</td>
               <td>Junior/senior year through admitted-student spring.</td>
               <td>Apply to the university through normal admissions. High-level, competitive lacrosse with a traditional college experience.</td>
             </tr>
@@ -1245,7 +1413,7 @@
         </div>
         <div class="callout info">
           <h4>Aug 2026 NCAA D1 Rule Change (Men’s Lacrosse)</h4>
-          <p>Effective <strong>August 1, 2026</strong>, initial direct D1 men’s contact moved from Sept 1 to the <strong>Wednesday after Labor Day of junior year at 7 a.m. ET</strong>. Before that morning, <strong>phone calls are barred in both directions</strong> (you can send emails, IMLCA notes, and questionnaires—just don’t expect a reply or call). <em>Women’s D1 note: still Sept 1 of junior year at 12 p.m. ET.</em></p>
+          <p>Effective <strong>August 1, 2026</strong>, initial direct D1 men’s contact moved from Sept 1 to the <strong>Wednesday after Labor Day of junior year at 7 a.m. ET</strong>. Before that morning, <strong>phone calls are barred in both directions</strong> (you can send emails, IMLCA notes, and questionnaires, just don’t expect a reply or call). <em>Women’s D1 note: still Sept 1 of junior year at 12 p.m. ET.</em></p>
         </div>
         <div class="callout warn">
           <h4>House Settlement & 2026–27 D1 Dead Periods</h4>
@@ -1254,7 +1422,7 @@
         </div>
         <div class="callout info">
           <h4>Club Pipeline &amp; Class Commit RAG (Workbench Cols AB–AE)</h4>
-          <p>D1 programs recruit heavily from top national clubs—check your club’s historical placement mix on <a href="https://www.recruitplan.com/ranking/clubs/men" target="_blank" rel="noopener">RecruitPlan’s Boys’ Club Rankings</a> (25,826 tracked 2020–2028 commits) and set your <strong>Club Tier</strong> on The Workbench’s <code>Start Here</code> tab. Why D1 fills so early: RecruitPlan’s tracked commits show <strong>92% D1</strong> in the <a href="https://www.recruitplan.com/commits/2028/men" target="_blank" rel="noopener">2028 class</a> (655 commits) vs. <strong>31% D1 / 22% D2 / 46% D3</strong> in the <a href="https://www.recruitplan.com/commits/2027/men" target="_blank" rel="noopener">2027 class</a> (3,221 commits). Pair that with live counts on Inside Lacrosse (<a href="https://www.insidelacrosse.com/recruiting/m/2027/commitments" target="_blank" rel="noopener">2027</a> · <a href="https://www.insidelacrosse.com/recruiting/m/2028/commitments" target="_blank" rel="noopener">2028</a>):</p>
+          <p>D1 programs recruit heavily from top national clubs. Check your club’s historical placement mix on <a href="https://www.recruitplan.com/ranking/clubs/men" target="_blank" rel="noopener">RecruitPlan’s Boys’ Club Rankings</a> (25,826 tracked 2020–2028 commits) and set your <strong>Club Tier</strong> on The Workbench’s <code>Start Here</code> tab. Why D1 fills so early: RecruitPlan’s tracked commits show <strong>92% D1</strong> in the <a href="https://www.recruitplan.com/commits/2028/men" target="_blank" rel="noopener">2028 class</a> (655 commits) vs. <strong>31% D1 / 22% D2 / 46% D3</strong> in the <a href="https://www.recruitplan.com/commits/2027/men" target="_blank" rel="noopener">2027 class</a> (3,221 commits). Pair that with live counts on Inside Lacrosse (<a href="https://www.insidelacrosse.com/recruiting/m/2027/commitments" target="_blank" rel="noopener">2027</a> · <a href="https://www.insidelacrosse.com/recruiting/m/2028/commitments" target="_blank" rel="noopener">2028</a>):</p>
           <p style="margin-top:6px; font-size:12.5px;"><strong>Soft / Informational Flag (never blocks Fit Verdict or outreach):</strong> <strong>● RED</strong> — Heavy Commits (verify position need) &nbsp;·&nbsp; <strong>▲ AMBER</strong> — Filling / Active (D1 Jr/Sr, Ranked D2/D3/NAIA Jr, all Varsity Sr) &nbsp;·&nbsp; <strong>✓ GREEN</strong> — Open / Early (or Club)</p>
         </div>
       </div>
@@ -1264,7 +1432,7 @@
           How The Workbench Scores “Overall Fit Verdict” <span style="font-family:var(--mono); font-size:11.5px; font-weight:400; color:#D4D4D4;">(All Lax Schools col T · mirrors Start Here §7)</span>
         </div>
         <div style="padding:9px 14px; background:var(--surface-alt); border-bottom:1px solid var(--ink); font-size:12.5px; color:var(--ink);">
-          <strong>Philosophy — School First, Lacrosse Second:</strong> This scoring model is built to find colleges where your player can afford to attend, thrive academically, and earn the degree they want—<em>and</em> play lacrosse. Chasing a roster spot first and hoping the school fits later is backwards—and coaches don’t want to burn a roster spot on a player who can’t get in, can’t afford it, or transfers out because the school didn’t fit. Get every deal-breaker on the table up front so you either move on early or walk into the coach conversation eyes wide open.
+          <strong>Philosophy: School First, Lacrosse Second.</strong> This scoring model is built to find colleges where your player can afford to attend, thrive academically, and earn the degree they want, <em>and</em> play lacrosse. Chasing a roster spot first and hoping the school fits later is backwards, and coaches don’t want to burn a roster spot on a player who can’t get in, can’t afford it, or transfers out because the school didn’t fit. Get every deal-breaker on the table up front so you either move on early or walk into the coach conversation eyes wide open.
         </div>
         <div class="table-wrap">
           <table style="font-size:12.8px; border:none;">
@@ -1320,17 +1488,17 @@
           <strong>Verdict rule:</strong> Any <strong>✗</strong> = <strong>✗ Not a Fit</strong> (skipped) &nbsp;·&nbsp; Else any <strong>~</strong> = <strong>~ Check / Stretch</strong> (optional toggle in <code>Target Schools!C3</code>) &nbsp;·&nbsp; Else = <strong>★ Great Fit</strong> (auto-fills <code>Target Schools</code>). All 6 profile inputs blank = <code>Set Profile</code>.
         </div>
         <div style="padding:9px 14px; font-size:12.2px; color:var(--ink); background:var(--hl-soft); border-top:1px solid var(--border);">
-          <strong>Broad Field ≠ Exact Major:</strong> Treat <code>Major Fit</code> as a first-pass filter only. College Scorecard groups degrees into 23 broad fields—so <em>Business</em> does <strong>not</strong> guarantee a dedicated <strong>Finance</strong>, <strong>Accounting</strong>, or <strong>Marketing</strong> major (common at smaller liberal-arts schools that offer only general Business or Economics), and <em>Engineering</em> doesn’t distinguish <strong>Mechanical</strong> vs. <strong>Aerospace</strong> or a <strong>3-2 dual-degree</strong> path where students transfer after Year 3. Always check the school’s undergraduate catalog for your exact track—and whether it requires direct admission or conflicts with spring lacrosse—before paying for visits or prospect days.
+          <strong>Broad Field ≠ Exact Major:</strong> Treat <code>Major Fit</code> as a first-pass filter only. College Scorecard groups degrees into 23 broad fields, so <em>Business</em> does <strong>not</strong> guarantee a dedicated <strong>Finance</strong>, <strong>Accounting</strong>, or <strong>Marketing</strong> major (common at smaller liberal-arts schools that offer only general Business or Economics), and <em>Engineering</em> doesn’t distinguish <strong>Mechanical</strong> vs. <strong>Aerospace</strong> or a <strong>3-2 dual-degree</strong> path where students transfer after Year 3. Always check the school’s undergraduate catalog for your exact track (and whether it requires direct admission or conflicts with spring lacrosse) before paying for visits or prospect days.
         </div>
         <div style="padding:8px 14px; font-size:12px; color:var(--muted); background:#fff; border-top:1px solid var(--border);">
-          <em>Not scored automatically (your judgment call):</em> playing-level fit (2026 Poll/Record in cols X:Y, LaxNumbers in col Z), Club Tier, roster geography (<code>All Lax Schools</code> cols AF–AH, informational only), <strong>Your Position Depth</strong> (col BH, informational only — previews your position count &amp; graduating % without disqualifying), actual net aid/scholarships after FAFSA, coach interest &amp; campus vibe.
+          <em>Not scored automatically (your judgment call):</em> playing-level fit (2026 Poll/Record in cols X:Y, LaxNumbers in col Z), Club Tier, roster geography (<code>All Lax Schools</code> cols AF–AH, informational only), <strong>Your Position Depth</strong> (col BH, informational only; previews your position count &amp; graduating % without disqualifying), actual net aid/scholarships after FAFSA, coach interest &amp; campus vibe.
         </div>
       </div>
 
       <div class="callout info" style="margin-top:14px;">
         <h4>Does That School Recruit Out of State? (Workbench Cols AF–AH)</h4>
-        <p style="margin-bottom:6px;">The Workbench maps roster hometowns for <strong>594 of 601 active programs (98.8%)</strong> on <code>All Lax Schools</code> cols <strong>AF–AH</strong> (flowing automatically into <code>Target Schools</code> cols <strong>N–O</strong>): <strong>National</strong> (12+ states &amp; top 2 &lt;50%), <strong>Regional</strong>, <strong>Local</strong> (≤5 states or top 2 ≥80%), or <strong>Local (Public OOS)</strong> (public schools with a ≥$10k/yr out-of-state tuition surcharge where in-state self-selection—not closed recruiting—often drives the local look). Column <code>AG</code> lists top roster states (splitting Canadian players by province—<code>ON</code>, <code>BC</code>, <code>AB</code>, etc.—across 139 programs), shows wider 3-year reach across 338 schools (<code>· M in '24–'26</code>), flags <strong>45 <code>↗ Broadening</code> programs</strong> whose Fr/So classes are measurably wider geographically than Jr/Sr, and tags <strong>116 verified 2024–2026 head coaching changes</strong> (<code>· New HC '24/'25/'26</code>—also carried onto <code>Target Schools</code> col <code>N</code>).</p>
-        <p style="margin:0; font-size:12.5px; color:var(--slate);"><strong>How to use it (realistic, not discouraging):</strong> Column <code>AH</code> checks your Home State against both the current roster (<strong><code>Yes ('26)</code></strong>) and pooled <strong>2024–2025 historical rosters</strong> across 375 varsity programs (<strong><code>Recent ('24–'25)</code></strong>), vs. <code>Not on '26</code> / <code>None ('24–'26)</code>. Roster geography is <em>informational only</em> and never triggers <code>✗ Not a Fit</code>—hometowns reflect SID-listed cities (boarding/prep players vary). Seeing <code>Local</code> or <code>None ('24–'26)</code> does <strong>not</strong> mean you shouldn’t pursue a school you genuinely like; it simply sets realistic expectations that the staff may not actively scout your state on their own, so cold emails alone may get less attention. Treat a <strong><code>New HC '24/'25/'26</code></strong> tag as an <strong>opening</strong>: 50–75% of that roster was recruited by the previous staff, so a new coach may be actively expanding beyond their traditional states. For any out-of-footprint target, lean on a <strong>warm intro from your club or HS coach</strong>, attend their <strong>on-campus prospect day</strong>, and put strong film and grades in front of them early.</p>
+        <p style="margin-bottom:6px;">The Workbench maps roster hometowns for <strong>594 of 601 active programs (98.8%)</strong> on <code>All Lax Schools</code> cols <strong>AF–AH</strong> (flowing automatically into <code>Target Schools</code> cols <strong>N–O</strong>): <strong>National</strong> (12+ states &amp; top 2 &lt;50%), <strong>Regional</strong>, <strong>Local</strong> (≤5 states or top 2 ≥80%), or <strong>Local (Public OOS)</strong> (public schools with a ≥$10k/yr out-of-state tuition surcharge where in-state self-selection, not closed recruiting, often drives the local look). Column <code>AG</code> lists top roster states (splitting Canadian players by province, such as <code>ON</code>, <code>BC</code>, <code>AB</code>, across 139 programs), shows wider 3-year reach across 338 schools (<code>· M in '24–'26</code>), flags <strong>45 <code>↗ Broadening</code> programs</strong> whose Fr/So classes are measurably wider geographically than Jr/Sr, and tags <strong>116 verified 2024–2026 head coaching changes</strong> (<code>· New HC '24/'25/'26</code>, also carried onto <code>Target Schools</code> col <code>N</code>).</p>
+        <p style="margin:0; font-size:12.5px; color:var(--slate);"><strong>How to use it (realistic, not discouraging):</strong> Column <code>AH</code> checks your Home State against both the current roster (<strong><code>Yes ('26)</code></strong>) and pooled <strong>2024–2025 historical rosters</strong> across 375 varsity programs (<strong><code>Recent ('24–'25)</code></strong>), vs. <code>Not on '26</code> / <code>None ('24–'26)</code>. Roster geography is <em>informational only</em> and never triggers <code>✗ Not a Fit</code>; hometowns reflect SID-listed cities (boarding/prep players vary). Seeing <code>Local</code> or <code>None ('24–'26)</code> does <strong>not</strong> mean you shouldn’t pursue a school you genuinely like; it simply sets realistic expectations that the staff may not actively scout your state on their own, so cold emails alone may get less attention. Treat a <strong><code>New HC '24/'25/'26</code></strong> tag as an <strong>opening</strong>: 50–75% of that roster was recruited by the previous staff, so a new coach may be actively expanding beyond their traditional states. For any out-of-footprint target, lean on a <strong>warm intro from your club or HS coach</strong>, attend their <strong>on-campus prospect day</strong>, and put strong film and grades in front of them early.</p>
       </div>
     </div>
   </section>
@@ -1340,7 +1508,7 @@
     <div class="section-head">
       <span class="section-tag">601-School Directory</span>
       <h2>In-Browser School &amp; Home State Lookup</h2>
-      <p>Search all <strong>601 active men’s programs</strong> right on your phone—works 100% offline. Tap any school to expand <strong>COA &amp; Avg Net Price, test policy, top majors, federal EADA resources, ’26 roster depth &amp; positions, plus Team Roster, Recruiting Questionnaire &amp; Net Price Calculator links</strong>, or hit <strong>☆</strong> to build a personal shortlist.</p>
+      <p>Search all <strong>601 active men’s programs</strong> right on your phone. Works 100% offline. Tap any school to expand <strong>COA &amp; Avg Net Price, test policy, top majors, federal EADA resources, ’26 roster depth &amp; positions, plus Team Roster, Recruiting Questionnaire &amp; Net Price Calculator links</strong>, or hit <strong>☆</strong> to build a personal shortlist.</p>
     </div>
 
     <div class="card">
@@ -1476,49 +1644,69 @@
       <div class="lookup-more-wrap">
         <button type="button" class="btn" id="lookupMoreBtn" style="display:none;">Show All Matches</button>
         <div style="font-size:12.5px; color:var(--muted);">
-          Want budget, distance, academic tier, Commit RAG &amp; outreach tracking? <a href="02_Lax_Recruiting_Tracker.xlsx" download><strong>Open The Workbench (.xlsx)</strong></a> (works in Excel or <a href="https://sheets.new" target="_blank" rel="noopener">Google Sheets</a> via File → Import · <a href="#upgrade-workbench"><strong>Upgrading an older copy? ↓</strong></a>)
+          Want budget, distance, academic tier, Commit RAG &amp; outreach tracking? <a href="02_Lax_Recruiting_Tracker_Lite.xlsx" download><strong>Lite Tracker (.xlsx)</strong></a> &nbsp;·&nbsp; <a href="02_Lax_Recruiting_Tracker.xlsx" download><strong>Full Workbench (.xlsx)</strong></a> (works in Excel or <a href="https://sheets.new" target="_blank" rel="noopener">Google Sheets</a> via File → Import · <a href="#upgrade-workbench"><strong>Upgrading an older copy? ↓</strong></a>)
         </div>
       </div>
     </div>
   </section>
 
-  <!-- SECTION 3C: OFFLINE WORKBENCH UPGRADER -->
-  <section id="upgrade-workbench">
+  <!-- SECTION 5: WHO DOES WHAT -->
+  <section id="roles" class="advanced-section">
     <div class="section-head">
-      <span class="section-tag">Keep Your Family Data</span>
-      <h2>Upgrade Your Workbench (.xlsx) — 100% Offline</h2>
-      <p>Already started tracking schools in an older version of <strong><code>02_Lax_Recruiting_Tracker.xlsx</code></strong>? Carry over your profile, checklist progress, outreach log, camp/event log, manual commit counts, and target-school notes into the latest Workbench in one click—<strong>runs 100% locally in your browser (zero data ever uploaded)</strong>.</p>
+      <span class="section-tag">Clear Lanes</span>
+      <h2>Who Does What (Player · Parents · Club &amp; HS Coaches)</h2>
+      <p>Recruiting runs smoother, and looks far better to college coaches, when everyone stays in their lane.</p>
     </div>
-    <div class="card">
-      <div class="upgrade-grid">
-        <div class="upgrade-box">
-          <label for="oldWbFile">1. Your Current Filled-Out Workbench (.xlsx)</label>
-          <input type="file" id="oldWbFile" accept=".xlsx">
-          <div class="upgrade-note">Pick your existing family copy from any prior version (v1.0–v1.8+). If you use Google Sheets, first click <strong>File → Download → Microsoft Excel (.xlsx)</strong>.</div>
-        </div>
-        <div class="upgrade-box">
-          <label for="newWbFile">2. New Blank Workbench (.xlsx) <span id="newWbOptTag" style="font-weight:400; color:var(--muted);">(auto-loaded online; required offline)</span></label>
-          <input type="file" id="newWbFile" accept=".xlsx">
-          <div class="upgrade-note">On the live website, we auto-load the latest blank <code>02_Lax_Recruiting_Tracker.xlsx</code> for you. If running from a local folder (<code>file://</code>), select your newly downloaded blank copy here.</div>
-        </div>
+
+    <div class="roles-grid">
+      <div class="role-card">
+        <h4>The Player</h4>
+        <ul>
+          <li>Owns the <strong>IMLCA (SportsRecruits)</strong> account and recruiting email.</li>
+          <li>Sends all emails, updates, and thank-you notes.</li>
+          <li>Speaks on phone calls, Zooms, and campus visits.</li>
+          <li>Shares target school list with <strong>both Club &amp; HS coaches</strong> and asks about staff connections.</li>
+          <li>Keeps grades high and brings energy on the field.</li>
+        </ul>
       </div>
-      <div style="margin-top:14px; display:flex; flex-wrap:wrap; align-items:center; gap:12px;">
-        <button type="button" class="btn" id="runUpgradeBtn" style="background:var(--navy); color:#fff; border-color:var(--navy);">Upgrade &amp; Download Updated Workbench (.xlsx)</button>
-        <span style="font-size:12px; color:var(--muted);">Preserves 100% of Excel formulas, dropdowns, formatting &amp; hyperlinks. Your original file is never modified.</span>
+      <div class="role-card">
+        <h4>The Parents</h4>
+        <ul>
+          <li>Handle travel logistics, calendar, and budget guardrails.</li>
+          <li>Help track deadlines and finances in the spreadsheet.</li>
+          <li><strong>Do NOT</strong> favorite schools on the player’s IMLCA.</li>
+          <li><strong>Do NOT</strong> take over coach calls or email coaches directly.</li>
+          <li>Keep car rides positive and protect the kid’s love of the game.</li>
+        </ul>
       </div>
-      <div id="upgradeStatus" class="upgrade-status" role="status"></div>
-      <div id="upgradeNotesWrap" style="display:none; margin-top:12px;">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
-          <strong style="font-size:13px;">Target Schools Notes Backup (verify row alignment after Excel recalculates)</strong>
-          <button type="button" class="copy-btn" id="copyMigratedNotesBtn">Copy Notes</button>
-        </div>
-        <pre id="upgradeNotesPre" style="background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:10px 12px; font-size:12px; max-height:180px; overflow:auto; white-space:pre-wrap; margin:0;"></pre>
+      <div class="role-card">
+        <h4>Club &amp; HS Coaches</h4>
+        <ul>
+          <li>Act as your <strong>advocates, mentors, and reality checks</strong>.</li>
+          <li>Club coach usually leads film review, invite vetting &amp; recruiting outreach.</li>
+          <li>HS coach stays in the loop (college staffs call them on character, grades &amp; daily habits).</li>
+          <li>Review your target school list and flag which staffs they know personally.</li>
+          <li>Vouch for you directly with college coaches who trust their word.</li>
+        </ul>
       </div>
+    </div>
+
+    <div class="callout info" style="margin-top:14px;">
+      <h4>Keep Both Your Club &amp; High School Coaches in the Loop (Relationships Matter)</h4>
+      <p>In men’s lacrosse, most day-to-day recruiting runs through <strong>club coaches</strong> rather than high schools, though your <strong>HS coach</strong> still needs to be aware even if they aren’t actively driving the process. Share your target school list with <strong>both</strong> coaches early and as it narrows. Because so much of lacrosse recruiting depends on coach-to-coach relationships, ask both coaches directly which schools on your list they have real connections with. A warm call from a coach who knows the staff carries far more weight than a cold email.</p>
+    </div>
+
+    <div class="callout warn" style="margin-top:12px;">
+      <h4>Should You Pay for IMLCA (SportsRecruits) Pro?</h4>
+      <p style="margin-bottom:6px;"><strong>Free account ($0) is enough to start:</strong> Every player gets a free IMLCA (SportsRecruits) profile, video library, and highlight playlists, and college coaches use the platform for free. You can email coaches directly from the player’s own email with a link to their free IMLCA profile and YouTube/Hudl film without paying a dime.</p>
+      <p style="margin-bottom:6px;"><strong>What Pro adds (~$399–$499/yr retail, or discounted/included via clubs):</strong> In-platform coach messaging, seeing <em>which</em> specific schools viewed your profile or film in real time, and in-platform access to event film from IMLCA-sanctioned tournaments.</p>
+      <p style="margin:0;"><strong>When to pay (and when to skip):</strong> (1) <strong>Ask your club first:</strong> many travel clubs already include Pro in dues or offer a discounted club rate. (2) <strong>Never pay in middle school or freshman year</strong> (D1 can’t reply until junior year anyway). (3) Paying out of pocket usually only makes sense in <strong>sophomore spring through junior year</strong> if your club doesn’t include it <em>and</em> you want the included tournament film or real-time school-view alerts. Set a calendar reminder to cancel auto-renewal once committed.</p>
+      <p style="margin:6px 0 0;"><strong>Ownership note (May 2025):</strong> IMG Academy acquired SportsRecruits in May 2025, putting it under the same parent company as NCSA. That doesn’t change how the free profile works, though you should expect more cross-selling of paid packages. Always check whether your club dues already include a subscription before paying retail.</p>
     </div>
   </section>
 
   <!-- SECTION 4: COMPETITIVE ADVANTAGE -->
-  <section id="edge">
+  <section id="edge" class="advanced-section">
     <div class="section-head">
       <span class="section-tag">Stand Out</span>
       <h2>What Gives a Player a Competitive Advantage</h2>
@@ -1529,8 +1717,8 @@
       <div class="adv-card">
         <div class="adv-num">1</div>
         <div>
-          <h4>Grades Unlock More Schools (and Money)</h4>
-          <p>Strong GPA and test scores keep you eligible for D3 pre-reads, Ivy/Patriot academic bands, and merit aid—which dramatically lowers the family bill.</p>
+          <h4>Grades Open More Doors (and Merit Aid)</h4>
+          <p>Strong GPA and test scores keep you eligible for D3 pre-reads, Ivy/Patriot academic bands, and merit aid, which can take a big bite out of the family bill.</p>
         </div>
       </div>
       <div class="adv-card">
@@ -1592,60 +1780,6 @@
     </div>
   </section>
 
-  <!-- SECTION 5: WHO DOES WHAT -->
-  <section id="roles">
-    <div class="section-head">
-      <span class="section-tag">Clear Lanes</span>
-      <h2>Who Does What (Player · Parents · Club &amp; HS Coaches)</h2>
-      <p>Recruiting runs smoother—and looks far better to college coaches—when everyone stays in their lane.</p>
-    </div>
-
-    <div class="roles-grid">
-      <div class="role-card">
-        <h4>The Player</h4>
-        <ul>
-          <li>Owns the <strong>IMLCA (SportsRecruits)</strong> account and recruiting email.</li>
-          <li>Sends all emails, updates, and thank-you notes.</li>
-          <li>Speaks on phone calls, Zooms, and campus visits.</li>
-          <li>Shares target school list with <strong>both Club &amp; HS coaches</strong> and asks about staff connections.</li>
-          <li>Keeps grades high and brings energy on the field.</li>
-        </ul>
-      </div>
-      <div class="role-card">
-        <h4>The Parents</h4>
-        <ul>
-          <li>Handle travel logistics, calendar, and budget guardrails.</li>
-          <li>Help track deadlines and finances in the spreadsheet.</li>
-          <li><strong>Do NOT</strong> favorite schools on the player’s IMLCA.</li>
-          <li><strong>Do NOT</strong> take over coach calls or email coaches directly.</li>
-          <li>Keep car rides positive—protect the kid’s love of the game.</li>
-        </ul>
-      </div>
-      <div class="role-card">
-        <h4>Club &amp; HS Coaches</h4>
-        <ul>
-          <li>Act as your <strong>advocates, mentors, and reality checks</strong>.</li>
-          <li>Club coach usually leads film review, invite vetting &amp; recruiting outreach.</li>
-          <li>HS coach stays in the loop (college staffs call them on character, grades &amp; daily habits).</li>
-          <li>Review your target school list and flag which staffs they know personally.</li>
-          <li>Vouch for you directly with college coaches who trust their word.</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="callout info" style="margin-top:14px;">
-      <h4>Keep Both Your Club &amp; High School Coaches in the Loop (Relationships Matter)</h4>
-      <p>In men’s lacrosse, most day-to-day recruiting runs through <strong>club coaches</strong> rather than high schools—but your <strong>HS coach</strong> still needs to be aware even if they aren’t actively driving the process. Share your target school list with <strong>both</strong> coaches early and as it narrows. Because so much of lacrosse recruiting depends on coach-to-coach relationships, ask both coaches directly which schools on your list they have real connections with—a warm call from a coach who knows the staff carries far more weight than a cold email.</p>
-    </div>
-
-    <div class="callout warn" style="margin-top:12px;">
-      <h4>Should You Pay for IMLCA (SportsRecruits) Pro?</h4>
-      <p style="margin-bottom:6px;"><strong>Free account ($0) is enough to start:</strong> Every player gets a free IMLCA (SportsRecruits) profile, video library, and highlight playlists—and college coaches use the platform for free. You can email coaches directly from the player’s own email with a link to their free IMLCA profile and YouTube/Hudl film without paying a dime.</p>
-      <p style="margin-bottom:6px;"><strong>What Pro adds (~$399–$499/yr retail, or discounted/included via clubs):</strong> In-platform coach messaging, seeing <em>which</em> specific schools viewed your profile or film in real time, and in-platform access to event film from IMLCA-sanctioned tournaments.</p>
-      <p style="margin:0;"><strong>When to pay (and when to skip):</strong> (1) <strong>Ask your club first</strong>—many travel clubs already include Pro in dues or offer a discounted club rate. (2) <strong>Never pay in middle school or freshman year</strong> (D1 can’t reply until junior year anyway). (3) Paying out of pocket usually only makes sense in <strong>sophomore spring through junior year</strong> if your club doesn’t include it <em>and</em> you want the included tournament film or real-time school-view alerts. Set a calendar reminder to cancel auto-renewal once committed.</p>
-    </div>
-  </section>
-
   <!-- SECTION 6: HIGHLIGHT REEL -->
   <section id="film">
     <div class="section-head">
@@ -1700,7 +1834,7 @@
             <li>Open with your <strong>3–4 best clips</strong> in the first 30–60 seconds.</li>
             <li>Highlight/circle yourself clearly before each play begins.</li>
             <li>Label strong opponents or events (e.g., “vs. [Top HS/Club] — NLF/NAL”) rather than name-dropping other players’ commits.</li>
-            <li>Keep <strong>1–2 full, unedited games</strong> against strong competition ready to share — most college staffs ask for raw game tape before offering.</li>
+            <li>Keep <strong>1–2 full, unedited games</strong> against strong competition ready to share. Most college staffs ask for raw game tape before offering.</li>
             <li>Use <strong>spring HS stats only</strong> (not club stats). Multi-sport clips OK as quick fillers.</li>
           </ul>
         </div>
@@ -1723,11 +1857,11 @@
     <div class="section-head">
       <span class="section-tag">Copy & Send</span>
       <h2>Message & Conversation Templates</h2>
-      <p>Keep every email short, specific, and proofread twice. Click <strong>Copy</strong> to grab any template—fill in the brackets, send from the <em>player’s</em> account or IMLCA, and <strong>email the Recruiting Coordinator or Assistant Coach</strong> (they run the board and watch film; CC or email the Head Coach separately).</p>
+      <p>Keep every email short, specific, and proofread twice. Click <strong>Copy</strong> to grab any template, fill in the brackets, send from the <em>player’s</em> account or IMLCA, and <strong>email the Recruiting Coordinator or Assistant Coach</strong> (they run the board and watch film; CC or email the Head Coach separately).</p>
     </div>
 
     <div class="watchout" style="margin-top:0; margin-bottom:16px;">
-      <strong>Use your own voice — don’t have AI write and send these:</strong> Treat every template below as a <strong>starting structure only</strong>, then rewrite it in your own words. College coaches read hundreds of notes a week and can spot overly polished AI phrasing instantly—they want to hear the player’s real voice, not a chatbot’s. Keep it simple, natural, and genuinely you (and always proofread coach names, school name, and mascot yourself).
+      <strong>Use your own voice (don’t let AI write and send these):</strong> Treat every template below as a <strong>starting structure only</strong>, then rewrite it in your own words. College coaches read hundreds of notes a week and can spot overly polished AI phrasing right away. They want to hear the player’s real voice, not a chatbot’s. Keep it simple, natural, and genuinely you (and always proofread coach names, school name, and mascot yourself).
     </div>
 
     <div class="template-grid">
@@ -1744,7 +1878,7 @@
 
 Hi Coach [Last Name],
 
-My name is [Full Name], and I am a [Grad Year] [Position] at [High School] in [City, State] playing club lacrosse for [Club Name]. I have been following [School Name]—especially [1 specific detail: style of play, conference run, coaching staff, or specific academic major]—and would love to be on your radar as a potential fit for the [Mascot].
+My name is [Full Name], and I am a [Grad Year] [Position] at [High School] in [City, State] playing club lacrosse for [Club Name]. I have been following [School Name], especially [1 specific detail: style of play, conference run, coaching staff, or specific academic major], and would love to be on your radar as a potential fit for the [Mascot].
 
 I currently hold a [GPA] GPA ([Test Score if applicable]) and attached my latest highlight reel ([Length, e.g., 2:40]) below. You can also see me play next at [Upcoming Event/Game, Date, Field/Schedule Link]. Thank you for your time, and best of luck this season!
 
@@ -1761,7 +1895,7 @@ Best,
         <div class="template-head">
           <div>
             <h4>2. Milestone / Seasonal Update</h4>
-            <div class="template-when">Best when: You have real news — new film, schedule, GPA/test jump, or post-season wrap-up (~3–4×/yr; skip empty monthly check-ins)</div>
+            <div class="template-when">Best when: You have real news (new film, schedule, GPA/test jump, or post-season wrap-up) (~3–4×/yr; skip empty monthly check-ins)</div>
           </div>
           <button class="copy-btn" data-copy="tpl2">Copy</button>
         </div>
@@ -1769,7 +1903,7 @@ Best,
 
 Hi Coach [Last Name],
 
-I hope your [season / off-season / recruiting] is going well! I wanted to share a quick update—since my last note, [1 concrete win: new game clips added, HS spring stat update, GPA/test score milestone, or honor].
+I hope your [season / off-season / recruiting] is going well! I wanted to share a quick update. Since my last note, [1 concrete win: new game clips added, HS spring stat update, GPA/test score milestone, or honor].
 
 Here is my updated highlight link ([Length]): [Link]. I’m scheduled to play next at [Event Name] on [Date(s)], and I’d love to keep building a connection with [School Name] as I narrow my list.
 
@@ -1798,7 +1932,7 @@ Jersey #: [Number] | Position: [Position]
 • [Day, Time] – Field [#] vs. [Opponent]
 • [Day, Time] – Field [#] vs. [Opponent]
 
-I’ve included my latest film here: [Link]. Thank you for your time—hope to see you on the sideline!
+I’ve included my latest film here: [Link]. Thank you for your time, and hope to see you on the sideline!
 
 Best,
 [Full Name]
@@ -1817,7 +1951,7 @@ Best,
 
 Hi Coach [Last Name],
 
-Thank you for taking the time to [speak with me today / host me on campus]. I really enjoyed hearing about [1 specific thing discussed—culture, development plan, position fit, or something personal the coach shared], and it made me even more excited about [School Name].
+Thank you for taking the time to [speak with me today / host me on campus]. I really enjoyed hearing about [1 specific thing discussed: culture, development plan, position fit, or something personal the coach shared], and it made me even more excited about [School Name].
 
 As next steps, I will [state what you promised: send updated transcript, share spring schedule, review film, etc.]. Please let me know if there is anything else you need from me.
 
@@ -1834,7 +1968,7 @@ Best,
           </div>
           <button class="copy-btn" data-copy="tpl5">Copy</button>
         </div>
-        <pre class="template-body" id="tpl5">“Hi Coach [Last Name], do you have a minute? I would like to introduce myself. My name is [Full Name], I am from [City, State], and I play for [Club Name]. We play next at [Time] on Field [Number]—I’d love for you to stop by if you have a chance. Thank you for your time!”</pre>
+        <pre class="template-body" id="tpl5">“Hi Coach [Last Name], do you have a minute? I would like to introduce myself. My name is [Full Name], I am from [City, State], and I play for [Club Name]. We play next at [Time] on Field [Number], and I’d love for you to stop by if you have a chance. Thank you for your time!”</pre>
       </div>
 
       <div class="template-card">
@@ -1850,8 +1984,8 @@ Best,
 Hi Coach [Last Name],
 
 I wanted to keep you updated on my recruiting list and get your honest take before I publish my film / register for [Event or Camp Name]:
-1. Film draft ([Length]): [Link] — any clips I should cut or reorder?
-2. Target list / invite check: Here are my top schools right now ([List 5–10 schools]) — do these look like realistic fits?
+1. Film draft ([Length]): [Link] (any clips I should cut or reorder?)
+2. Target list / invite check: Here are my top schools right now ([List 5–10 schools]). Do these look like realistic fits?
 3. Staff connections: Do you have any relationships with the coaches at these schools I should know about?
 
 Appreciate your honesty and help!
@@ -1874,7 +2008,7 @@ Hi Coach [Last Name],
 
 My family and I will be near [City] on [Date(s)] and are planning an admissions tour at [School Name]. If your schedule allows (and division rules permit), I’d love to stop by to say hello or see the athletic facilities.
 
-No worries at all if your staff is tied up—just wanted to ask ahead of time! Here is my latest highlight reel ([Length]): [Link].
+No worries at all if your staff is tied up, just wanted to ask ahead of time! Here is my latest highlight reel ([Length]): [Link].
 
 Best,
 [Full Name]
@@ -1885,12 +2019,102 @@ Best,
     </div>
   </section>
 
+  <!-- SECTION 5B: TOURNAMENTS, SHOWCASES & PROSPECT DAYS -->
+  <section id="events" class="advanced-section">
+    <div class="section-head">
+      <span class="section-tag">Event Strategy &amp; ROI</span>
+      <h2>Tournaments, Showcases &amp; Prospect Days: Where Your Money Actually Goes</h2>
+      <p>Most families spend more on summer and fall events than on any other part of recruiting, often $5,000 to $10,000+ over two years. Good events can help you get seen, as long as you pick the right format for where you are in the process.</p>
+    </div>
+
+    <div class="table-wrap" style="margin-bottom:14px;">
+      <table>
+        <thead>
+          <tr>
+            <th>Format</th>
+            <th>Typical All-In Cost</th>
+            <th>What You Actually Get</th>
+            <th>Best Used When</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="div-name">Club Team Tournaments</td>
+            <td>$1,200–$2,500 / weekend (dues, travel, stay-to-play hotel)</td>
+            <td>Full-field game reps, game film, and sideline looks if your team is in a recruited bracket</td>
+            <td>Building game film and getting seen by several target staffs at once (rising Jr. summer / fall)</td>
+          </tr>
+          <tr>
+            <td class="div-name">Individual Showcases</td>
+            <td>$400–$1,200+ / event (plus travel)</td>
+            <td>Thrown-together teams, fast scrimmages, and a wide mix of college coaches on-site</td>
+            <td>Your club’s schedule misses your target schools, and <strong>at least 4–5 of your realistic targets</strong> are confirmed attending</td>
+          </tr>
+          <tr>
+            <td class="div-name">On-Campus Prospect Days</td>
+            <td>$150–$350 registration (plus drive/hotel)</td>
+            <td>Direct evaluation and coaching from one specific staff, plus a real look at campus and current players</td>
+            <td>You have narrowed your list to realistic academic and budget fits and want an honest read from that exact staff</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="events-grid">
+      <div class="events-card">
+        <h3>1. The Club Schedule Reality (Check Early, Plan Around What’s Fixed)</h3>
+        <p>If you play for a competitive club, you don’t pick team tournaments one by one. Once you take a roster spot, you are signed up for the 3–5 summer and 2–3 fall tournaments on your club’s calendar. In practice, the club you join in 8th or 9th grade is often the one you play with through high school.</p>
+        <ul>
+          <li><strong>Still choosing a HS club (8th/9th grade)?</strong> Ask for the club’s <strong>prior-year HS tournament schedule and bracket placement</strong> before committing. Check whether they go to events recruited by your likely divisions and regions, and whether their teams make recruited brackets instead of outer-field pools.</li>
+          <li><strong>Already locked into your club?</strong> Compare the club calendar against your Tracker shortlist. If your club already hits 3–4 well-recruited tournaments covering your targets, <strong>skip extra paid showcases</strong> and put your extra travel budget into <strong>2–4 targeted on-campus Prospect Days</strong>. If your club misses your target region or division, add 1–2 showcases or Prospect Days to fill the gaps.</li>
+        </ul>
+      </div>
+
+      <div class="events-card">
+        <h3>2. Big Operators Own Both Clubs and Events</h3>
+        <p>Club lacrosse is heavily owned by a handful of large companies (like <strong>3Step Sports</strong> and regional peers) that run clubs, tournaments, showcases, and film packages under one roof, alongside independent operators, IMLCA/IWLCA events, and college-run clinics.</p>
+        <p style="margin-top:6px;">That isn’t automatically a bad thing. Playing in a larger network can get your team into competitive, well-attended recruiting tournaments and better brackets than a small local club might reach on its own. Just keep the business model in mind: <strong>an event operator’s job is to fill brackets and stay-to-play hotel blocks, not to manage your shortlist.</strong> Treat every “exclusive invite” email as marketing first, and check fit before paying extra.</p>
+      </div>
+
+      <div class="events-card">
+        <h3>3. Read the College Coach List Like a Skeptic</h3>
+        <p>Event websites love big numbers (“100+ college coaches!”). Three quick checks tell you whether an event is actually worth the trip:</p>
+        <ul>
+          <li><strong>“Committed / Registered” vs. “Invited” vs. “Past Attendees”:</strong> Only count schools confirmed for <strong>your graduation year and exact date</strong>. “Invited” just means someone sent an email; “Past Attendees” can be three years old.</li>
+          <li><strong>The Target-Coach Overlap Test:</strong> Open your Tracker shortlist and count how many of <em>your</em> 20–30 realistic targets are confirmed. An event with 120 coaches is a bad spend if only two fit your grades and budget.</li>
+          <li><strong>Who is actually coming?</strong> A head coach or recruiting coordinator staying all weekend is very different from a volunteer assistant stopping by for two hours on Saturday morning.</li>
+        </ul>
+      </div>
+
+      <div class="events-card">
+        <h3>4. Brackets, Field Location &amp; Prospect Day Math</h3>
+        <ul>
+          <li><strong>Central fields get the traffic:</strong> College coaches run on tight schedules and spend most of their time around the <strong>top 1–2 brackets and main fields</strong>. Outer-field games are still good for clean film, but coaches rarely wander over on their own. <strong>Email target coaches 5–7 days before</strong> with your schedule, field number, jersey number, and a 3-minute film link so they have a reason to come watch.</li>
+          <li><strong>Prospect Day math:</strong> Compare one travel showcase weekend ($1,500–$2,500 all-in) against three on-campus Prospect Days ($150–$350 each, often within driving distance). At a Prospect Day, <strong>the exact staff you want to play for coaches you directly</strong> and sees how you take feedback.</li>
+          <li><strong>Simple rule of thumb:</strong> Let your club’s best 2–3 tournaments supply game reps and film, then put extra travel money into <strong>targeted Prospect Days</strong> at schools where you already fit on academics and price.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout warn" style="margin-top:14px;">
+      <h4>Five-Question Pre-Registration Check</h4>
+      <p style="margin-bottom:6px;">Before you click “Register” on any optional showcase or Prospect Day (or renew with a club for your recruiting years), ask five quick questions:</p>
+      <ol style="margin:0; padding-left:20px; font-size:13.5px; color:var(--slate);">
+        <li>Are <strong>at least 3–5 schools from my realistic Tracker shortlist</strong> confirmed (not merely “invited”) for my grad year?</li>
+        <li>Does this event include <strong>game film</strong>, or can a parent film cleanly from the sideline?</li>
+        <li>What is the <strong>true all-in cost</strong>, including stay-to-play hotels, flights, and meals?</li>
+        <li>If it’s a Prospect Day, have I already <strong>checked the school’s academics, Net Price, Roster Geography, and Positional Depth</strong> in the Tracker?</li>
+        <li>Am I going because it helps my shortlist, or out of <strong>FOMO</strong> because an email said “spots are filling fast”?</li>
+      </ol>
+    </div>
+  </section>
+
   <!-- SECTION 8: QUESTIONS -->
   <section id="questions">
     <div class="section-head">
       <span class="section-tag">Be Ready</span>
       <h2>Interview & Campus Visit Question Bank</h2>
-      <p>Calls and visits go both ways. Coaches want confident, self-aware players who actually did their homework—not robotic scripts.</p>
+      <p>Calls and visits go both ways. Coaches want confident, self-aware players who actually did their homework, not robotic scripts.</p>
     </div>
 
     <div class="q-grid">
@@ -1899,7 +2123,7 @@ Best,
         <ul>
           <li><strong>Background & fit:</strong> Tell me about your family, school, and why [School Name]?</li>
           <li><strong>Love of sport & competitiveness:</strong> What keeps you motivated outside practice? What’s the hardest game you lost?</li>
-          <li><strong>Self-awareness:</strong> What are your biggest strengths—and the #1 skill you need to improve for college?</li>
+          <li><strong>Self-awareness:</strong> What are your biggest strengths, and what is the #1 skill you need to improve for college?</li>
           <li><strong>Adversity & mental game:</strong> How do you bounce back from a mistake or getting benched?</li>
           <li><strong>Locker room & leadership:</strong> How would teammates describe you? What role do you play when things get tense?</li>
           <li><strong>Academics & goals:</strong> Favorite subject, intended major, GPA/transcript outlook?</li>
@@ -1909,10 +2133,10 @@ Best,
         <h4>Smart Questions You Should Ask Coaches</h4>
         <ul>
           <li>What is your current <strong>roster size</strong> and target <strong>recruiting class size</strong> for my year?</li>
-          <li>Where do you see my <strong>position depth and fit</strong>—and what could a freshman role look like?</li>
+          <li>Where do you see my <strong>position depth and fit</strong>, and what could a freshman role look like?</li>
           <li>How do you handle <strong>player development</strong> and film breakdown?</li>
           <li>How would you describe the <strong>team culture</strong> and locker room chemistry?</li>
-          <li>Do current players major in my <strong>exact academic track</strong> (e.g., Finance vs. general Business, Nursing, or a specific Engineering branch)—and are there <strong>restricted majors, direct-admit gates, 3-2 transfer requirements, or afternoon labs/clinicals</strong> that conflict with spring lacrosse?</li>
+          <li>Do current players major in my <strong>exact academic track</strong> (e.g., Finance vs. general Business, Nursing, or a specific Engineering branch), and are there <strong>restricted majors, direct-admit gates, 3-2 transfer requirements, or afternoon labs/clinicals</strong> that conflict with spring lacrosse?</li>
           <li>How does <strong>academic support</strong> and on-/off-campus housing work?</li>
           <li>What does true <strong>cost of attendance</strong> / scholarship (or Alston) look like?</li>
           <li><em>(Out-of-footprint or new staff)</em> Are you looking to expand your <strong>recruiting footprint</strong> beyond the states currently on your roster?</li>
@@ -1920,17 +2144,276 @@ Best,
         </ul>
       </div>
     </div>
+    <div class="callout info" style="margin-top:16px;">
+      <h4>Before You Commit: A 5-Minute School Stability Check</h4>
+      <p style="margin-bottom:8px;">Before committing four years to a college (especially a smaller, tuition-dependent private school), do a quick check on the school’s financial health alongside the lacrosse program. You don’t need to be a financial analyst. Just check three public U.S. Department of Education sources on your <strong>final 3–5 schools</strong> (not as an initial filter):</p>
+      <ol style="margin:0 0 8px 0; padding-left:20px; font-size:13.5px; color:var(--slate);">
+        <li style="margin-bottom:5px;"><strong>Check 5-year enrollment &amp; program trends:</strong> Look up the school on <a href="https://nces.ed.gov/collegenavigator/" target="_blank" rel="noopener"><strong>NCES College Navigator</strong></a> to verify undergrad enrollment size, retention, and graduation rates.</li>
+        <li style="margin-bottom:5px;"><strong>Check public federal filings (optional, private colleges):</strong> The U.S. Department of Education publishes annual <a href="https://studentaid.gov/data-center/school/composite-scores" target="_blank" rel="noopener"><strong>FSA Financial Responsibility Composite Scores</strong></a> (private institutions only, scale <code>-1.0</code> to <code>3.0</code>; <code>1.5+</code> meets federal standards; public schools are exempt) and quarterly <a href="https://studentaid.gov/data-center/school/hcm" target="_blank" rel="noopener"><strong>Heightened Cash Monitoring (HCM)</strong></a> lists.<br><span style="font-size:12.5px; color:var(--muted);"><em>Keep in mind:</em> Composite scores lag by about 2 years, and schools can show up on <code>HCM1</code> for routine paperwork reasons (like a late audit or payment-method change) rather than money trouble. Treat any federal note as a reason to check recent local news, never as an automatic red flag.</span></li>
+        <li><strong>Ask practical questions on your visit:</strong>
+          <ul style="margin:4px 0 0 0; padding-left:18px;">
+            <li><em>“How has the team’s travel, gear, and assistant coaching support changed over the last few years?”</em></li>
+            <li><em>“What is your target roster size, and has it changed recently?”</em></li>
+            <li><em>“How do players balance majors, internships, and graduation timelines here?”</em></li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- SECTION 9: USING AI SMARTLY IN RECRUITING -->
+  <section id="ai-guide" class="advanced-section">
+    <div class="section-head">
+      <span class="section-tag">Next-Level Workflow</span>
+      <h2>Here’s What Else You Can Do With This Data: Using AI Smartly</h2>
+      <p>Most families who try AI for recruiting ask something vague like <em>“What are good D3 lacrosse schools for business?”</em> and get a generic list mixed with old coach names, guessed tuition numbers, and dead links. Here, <strong>you already have clean spreadsheet data</strong>. Feed <em>your</em> filtered Tracker shortlist into an AI tool and tell it to stick to your file.</p>
+    </div>
+
+    <div class="table-wrap" style="margin-bottom:10px;">
+      <table>
+        <thead>
+          <tr>
+            <th>Tool</th>
+            <th>Best Recruiting Use Case</th>
+            <th>Free Tier</th>
+            <th>Paid Tier (~$20/mo)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="div-name">Gemini</td>
+            <td>Analyzing your Tracker spreadsheet, cross-checking tournament coach lists, and summarizing school notes</td>
+            <td>Good for shortlist Q&amp;A, prompt-based checks, and small file uploads</td>
+            <td>Larger spreadsheet uploads, deeper live web research, and higher usage limits</td>
+          </tr>
+          <tr>
+            <td class="div-name">NotebookLM <span style="font-weight:400; color:var(--muted);">(Google)</span></td>
+            <td>Your private <strong>Recruiting Binder</strong>: upload this Playbook, your school notes, and visit takeaways to search <em>only</em> your own files</td>
+            <td><strong>Free</strong> (generous limits; sticks strictly to the files you upload, so it rarely makes things up)</td>
+            <td>Higher notebook and source limits via Google AI plans (rarely needed for one family)</td>
+          </tr>
+          <tr>
+            <td class="div-name">Claude</td>
+            <td>Tightening player-written outreach drafts without making them sound robotic; side-by-side comparisons of 10–25 schools</td>
+            <td>Good for light editing, visit-question prep, and small CSV/Excel uploads</td>
+            <td>Larger context windows for full-workbook analysis and longer research sessions</td>
+          </tr>
+          <tr>
+            <td class="div-name">ChatGPT</td>
+            <td>Quick spreadsheet filtering or charting, comparing Net Price scenarios, and roughing out travel plans</td>
+            <td>Solid for basic file uploads, tables, and quick comparisons</td>
+            <td>Stronger Python spreadsheet analysis, higher file limits, and deeper web research</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:12.5px; color:var(--muted); margin:0 0 16px 0;"><em>Tip: You do <strong>not</strong> need a paid subscription for any of this. Export just your filtered 20–40 school shortlist as a CSV (or copy-paste those rows) when using free tiers. It keeps answers faster, sharper, and well within free file limits.</em></p>
+
+    <div class="template-grid">
+      <div class="template-card">
+        <div class="template-head">
+          <div>
+            <h4>1. Audit &amp; Tier Your Shortlist</h4>
+            <div class="template-when">Attach your filtered Top 25–40 rows from the Tracker</div>
+          </div>
+          <button class="copy-btn" data-copy="aiPrompt1">Copy</button>
+        </div>
+        <pre class="template-body" id="aiPrompt1">Here is my filtered college lacrosse shortlist from our recruiting tracker. My player is a [Grad Year] [Position] from [State] with a [GPA] GPA, [SAT/ACT or Test-Optional], and a target Net Price under [$XX,000]. Group these schools into Reach, Target, and Likely tiers for both academics and budget. Flag any blind spots, like schools where our state rarely appears on the roster or where our position is already crowded with sophomores and juniors.</pre>
+      </div>
+
+      <div class="template-card">
+        <div class="template-head">
+          <div>
+            <h4>2. Cross-Check a Tournament or Showcase Coach List</h4>
+            <div class="template-when">Attach your Tracker shortlist and paste the event’s confirmed coach list</div>
+          </div>
+          <button class="copy-btn" data-copy="aiPrompt2">Copy</button>
+        </div>
+        <pre class="template-body" id="aiPrompt2">Compare this event's confirmed college coach list against my Tracker shortlist. Return a compact table showing ONLY the overlapping schools, along with each school's Division, Net Price, Roster Geography, and Positional Depth from my file. Ignore any school that isn't on my shortlist.</pre>
+      </div>
+
+      <div class="template-card">
+        <div class="template-head">
+          <div>
+            <h4>3. Prep 5 Sharp Questions Before a Coach Call or Campus Visit</h4>
+            <div class="template-when">Paste one school’s row from the Tracker</div>
+          </div>
+          <button class="copy-btn" data-copy="aiPrompt3">Copy</button>
+        </div>
+        <pre class="template-body" id="aiPrompt3">I have a campus visit / phone call with [School Name] ([Division]). Based on these facts from our Tracker ([paste Net Price, Roster Geo, Positional Depth, New HC flag, and EADA spend]), give me 5 specific questions a recruit can ask the coaching staff that show real research without sounding scripted.</pre>
+      </div>
+
+      <div class="template-card">
+        <div class="template-head">
+          <div>
+            <h4>4. Polish Your Own Email (Without Sounding Like AI)</h4>
+            <div class="template-when">Paste the player’s own 4–6 sentence rough draft</div>
+          </div>
+          <button class="copy-btn" data-copy="aiPrompt4">Copy</button>
+        </div>
+        <pre class="template-body" id="aiPrompt4">Lightly tighten this recruiting email written by a high school [junior/sophomore] lacrosse player for clarity and grammar only. Do NOT rewrite it in formal corporate language, add cliches, or make it longer. Keep it sounding like a real 16-year-old athlete.</pre>
+      </div>
+    </div>
+
+    <div class="watchout" style="margin-top:14px;">
+      <strong>4 Guardrails (What NOT to Do With AI):</strong>
+      <ol style="margin:6px 0 0 0; padding-left:20px; font-size:13.5px;">
+        <li style="margin-bottom:4px;"><strong>Never let AI write your coach emails from scratch.</strong> College coaches read hundreds of emails a week and spot AI-written notes (<em>“I am writing to express my profound interest in your esteemed program...”</em>) in two seconds. A short, genuine, slightly imperfect email written by the player beats a polished AI essay every time.</li>
+        <li style="margin-bottom:4px;"><strong>Skip $200–$600/year “AI Recruiting Email-Blaster” apps.</strong> Paid tools that auto-email hundreds of college coaches using AI templates are one of the fastest ways to get ignored or spam-filtered. Personal emails to 25–40 realistic fits beat 300 automated blasts.</li>
+        <li style="margin-bottom:4px;"><strong>Always double-check live facts on official school links.</strong> AI can still pull from an old web page. Before emailing a coach or booking a flight, verify current staff names, rosters, and Net Price Calculators using the official links built into your Tracker (<code>Col BD</code>, <code>Col BE</code>, and <code>Col AR</code>).</li>
+        <li><strong>Keep personal info out of uploads.</strong> Never upload tax returns, SSNs, full home addresses, or personal phone numbers into any AI tool. Stick to grad year, position, state, GPA/test range, and target budget.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- SECTION 10: FREQUENTLY ASKED QUESTIONS -->
+  <section id="faq">
+    <div class="section-head">
+      <span class="section-tag">Plain-English Answers</span>
+      <h2>Frequently Asked Questions</h2>
+      <p>Starting from scratch, or deciding between the Lite Tracker and the Full Workbench? Start here.</p>
+    </div>
+
+    <div class="faq-list">
+      <details class="faq-item" open>
+        <summary>1. What actually is college lacrosse recruiting, and where do we even start?</summary>
+        <div class="faq-body">
+          <p>College lacrosse recruiting is really just <strong>college admissions paired with a conversation with a lacrosse coach</strong>. Very few players are “discovered” out of nowhere. Most families start by finding schools that fit academically and financially, emailing coaches a short intro with a 2–3 minute highlight clip, and visiting campuses to see if there is mutual interest.</p>
+          <p>If a coach wants your player and admissions agrees they are a good academic fit, the coach can support their application (and at D1, D2, or NAIA, potentially offer partial athletic aid; D3 offers academic and need-based aid only). If you are brand new and don’t know where to begin, do three simple things in 15 minutes:</p>
+          <ol>
+            <li>Stay in <strong>Quick-Start Mode</strong> here (or open the <a href="02_Lax_Recruiting_Tracker_Lite.xlsx" download><strong>Lite Tracker</strong></a>).</li>
+            <li>Enter your player’s grad year, GPA, realistic budget, and distance preference to build a starter list of 20–30 schools.</li>
+            <li>Hold off on buying any paid recruiting platform or showcase until you have that list in hand.</li>
+          </ol>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>2. Do we need a paid recruiting platform, or a paid recruiting advisor?</summary>
+        <div class="faq-body">
+          <ul>
+            <li><strong>Paid platforms (SportsRecruits Pro, NCSA, FieldLevel, etc.):</strong> For most families, free tools are plenty. Coaches evaluate <strong>highlight film, grades, character, and genuine interest in their school</strong>, not whether a player has a paid badge on a profile. Before paying for any subscription, check whether your club dues already include a SportsRecruits account so you don’t pay twice.</li>
+            <li><strong>Paid recruiting advisors:</strong> Some families hire an advisor for <strong>convenience and keeping the process on schedule</strong>, which can make sense for a busy household. Beyond convenience, the real value a well-connected advisor can bring is <strong>relationships</strong>: getting a college coach to open an email or look at film sooner. Even then, a connection only opens the door. No college coach is going to take a player who doesn’t fit their academic profile, budget, roster need, and level of play just as a favor. An advisor can help you get a look, not create a fit that isn’t there.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>3. When should we actually start the recruiting process?</summary>
+        <div class="faq-body">
+          <ul>
+            <li><strong>9th Grade:</strong> Focus on grades, athleticism, and enjoying lacrosse. No need to email coaches yet.</li>
+            <li><strong>10th Grade (Spring/Summer):</strong> Build your first realistic 25–30 school list using academics, budget, and distance; cut your first clean 2–3 minute highlight reel; fill out official recruiting questionnaires for schools you genuinely like.</li>
+            <li><strong>11th Grade (Fall–Summer):</strong> This is the core evaluation window across D1 (starting Wed after Labor Day of junior year for Men’s; Sept 1 for Women’s), D2, D3, and NAIA. Focus on targeted emails, campus visits, and 2–4 well-chosen Prospect Days.</li>
+            <li><strong>12th Grade:</strong> Many D2, D3, NAIA, and MCLA/WCLA programs are still filling spots well into senior year. Confirm open roster spots directly with the staff.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>4. What’s the difference between varsity (NCAA/NAIA) and club (MCLA/WCLA)?</summary>
+        <div class="faq-body">
+          <p>Varsity programs are run through the university’s athletic department with school budgets, NCAA/NAIA eligibility rules, and structured schedules. <strong>MCLA (Men’s)</strong> and <strong>WCLA / WCLO (Women’s)</strong> are competitive, student-run collegiate club leagues at major universities (often big state schools and strong academic universities without varsity lacrosse). Many good high school players pick collegiate club so they can attend their first-choice academic school and still play competitive lacrosse on a more balanced schedule.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>5. What if my player is from a non-hotbed state?</summary>
+        <div class="faq-body">
+          <p>Don’t let geography discourage you. Use <strong>Roster Geography</strong> in the Full Tracker to see which staffs already recruit your state or region, and look for programs tagged <code>↗ Broadening</code> (expanding into new states over the last three seasons). When reaching out to a program with few players from your area, lead with strong film, strong grades, and a clear reason you like their specific school.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>6. How should we handle Test-Optional schools?</summary>
+        <div class="faq-body">
+          <p>If a school is Test-Optional and your player’s SAT/ACT is <strong>at or above the school’s published midpoint</strong>, submitting it usually helps both admissions and academic merit aid. If your score is well below the midpoint (or you haven’t tested yet), leave the test score blank on <code>Start Here</code> and let GPA and course rigor carry your academic fit. Always confirm each school’s current test policy on its admissions page, since policies change.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>7. Why do you link to official school pages and questionnaires instead of listing coach emails?</summary>
+        <div class="faq-body">
+          <p>College coaching staffs turn over every year, and scraped email lists go stale fast (and encourage spam blasts that coaches ignore). Linking straight to each school’s <strong>official roster/staff page</strong> and <strong>official Recruiting Questionnaire</strong> makes sure you reach the current staff and land in their actual recruiting database.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>8. Should I use the Lite Tracker or the Full Workbench?</summary>
+        <div class="faq-body">
+          <p>Start with the <a href="02_Lax_Recruiting_Tracker_Lite.xlsx" download><strong>Lite Tracker</strong></a> (or <strong>Quick-Start Mode</strong> in this Playbook) if you want a simple shortlist filtered by Division, Location, Net Price, Academics, and Official Links, without 60 columns of extra data. Switch to the <a href="02_Lax_Recruiting_Tracker.xlsx" download><strong>Full Workbench</strong></a> whenever you want Roster Geography, Positional Depth, New Head Coach flags, and EADA program spending. Both use the exact same underlying school data.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>9. Does the Tracker work in Google Sheets as well as Excel?</summary>
+        <div class="faq-body">
+          <p>Yes. Every formula in both the Lite and Full Workbooks uses classic Excel functions that work the same in <strong>Microsoft Excel</strong> and <strong>Google Sheets</strong> (just upload the <code>.xlsx</code> to Google Drive or open <a href="https://sheets.new" target="_blank" rel="noopener"><strong>sheets.new</strong></a> → <em>File → Import</em>).</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>10. How do I update my Tracker each month without losing my notes?</summary>
+        <div class="faq-body">
+          <p>Monthly data refreshes drop on the 1st of every month. Use the <strong>100% Offline Workbench Upgrader</strong> inside this Playbook (in Full Playbook mode): drop your old workbook and the new monthly download into the browser tool (nothing leaves your computer), and it copies your <code>Start Here</code> inputs, target list, and personal notes into the new file.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>11. Who built this, and why is it free?</summary>
+        <div class="faq-body">
+          <p>This guide and tracker were built by <strong>volunteer lacrosse parents</strong> and vetted by <strong>current and former NCAA players and coaches</strong>. Club lacrosse and recruiting are already expensive enough, and families who play are too often taken advantage of by people selling hope and paid shortcuts when it doesn’t have to be that way.</p>
+          <p>Everything here is independent and licensed <strong>CC BY-NC-SA 4.0</strong>, with no ads, no logins, no email capture, and no paid upsells. Use it, copy it, and share it freely with your high school team, club, or any family trying to make sense of recruiting.</p>
+          <p><strong>Pay it forward:</strong> This project will always be 100% free. If it helps your player get recruited (or simply saves your family money, time, and stress), please consider donating in any amount to the <a href="https://www.haudenosauneenationals.com/donate" target="_blank" rel="noopener"><strong>Haudenosaunee Nationals</strong></a> or the Thompson Brothers’ <a href="https://www.4thefuturefoundation.org/" target="_blank" rel="noopener"><strong>4 The Future Foundation</strong></a> to support the roots and future of the game.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- SECTION 3C: OFFLINE WORKBENCH UPGRADER -->
+  <section id="upgrade-workbench" class="advanced-section">
+    <div class="section-head">
+      <span class="section-tag">Keep Your Family Data</span>
+      <h2>Upgrade Your Workbench (.xlsx) (100% Offline)</h2>
+      <p>Already started tracking schools in an older version of <strong><code>02_Lax_Recruiting_Tracker.xlsx</code></strong>? Carry over your profile, checklist progress, outreach log, camp/event log, manual commit counts, and target-school notes into the latest Workbench in one click. <strong>Runs 100% locally in your browser (zero data ever uploaded).</strong></p>
+    </div>
+    <div class="card">
+      <div class="upgrade-grid">
+        <div class="upgrade-box">
+          <label for="oldWbFile">1. Your Current Filled-Out Workbench (.xlsx)</label>
+          <input type="file" id="oldWbFile" accept=".xlsx">
+          <div class="upgrade-note">Pick your existing family copy from any prior version (v1.0–v1.8+). If you use Google Sheets, first click <strong>File → Download → Microsoft Excel (.xlsx)</strong>.</div>
+        </div>
+        <div class="upgrade-box">
+          <label for="newWbFile">2. New Blank Workbench (.xlsx) <span id="newWbOptTag" style="font-weight:400; color:var(--muted);">(auto-loaded online; required offline)</span></label>
+          <input type="file" id="newWbFile" accept=".xlsx">
+          <div class="upgrade-note">On the live website, we auto-load the latest blank <code>02_Lax_Recruiting_Tracker.xlsx</code> for you. If running from a local folder (<code>file://</code>), select your newly downloaded blank copy here.</div>
+        </div>
+      </div>
+      <div style="margin-top:14px; display:flex; flex-wrap:wrap; align-items:center; gap:12px;">
+        <button type="button" class="btn" id="runUpgradeBtn" style="background:var(--navy); color:#fff; border-color:var(--navy);">Upgrade &amp; Download Updated Workbench (.xlsx)</button>
+        <span style="font-size:12px; color:var(--muted);">Preserves 100% of Excel formulas, dropdowns, formatting &amp; hyperlinks. Your original file is never modified.</span>
+      </div>
+      <div id="upgradeStatus" class="upgrade-status" role="status"></div>
+      <div id="upgradeNotesWrap" style="display:none; margin-top:12px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+          <strong style="font-size:13px;">Target Schools Notes Backup (verify row alignment after Excel recalculates)</strong>
+          <button type="button" class="copy-btn" id="copyMigratedNotesBtn">Copy Notes</button>
+        </div>
+        <pre id="upgradeNotesPre" style="background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:10px 12px; font-size:12px; max-height:180px; overflow:auto; white-space:pre-wrap; margin:0;"></pre>
+      </div>
+    </div>
   </section>
 
 </main>
 
 <footer>
-  <strong>Version &amp; Refresh:</strong> <strong>v2.0.0</strong> (Playbook <strong>v2.0.0</strong> · Workbench <strong>v2.0.0</strong>) · Last refreshed: <strong>Dec 27, 2026</strong> &nbsp;·&nbsp; Next scheduled refresh: <strong>Jan 1, 2027</strong> (monthly on the 1st).
-  <br><strong>Recruiting Packet Companion:</strong> Use The Playbook alongside The Workbench (<a href="02_Lax_Recruiting_Tracker.xlsx" download><strong>02_Lax_Recruiting_Tracker.xlsx</strong></a>) to screen school fit, score academics, and track outreach and camp/showcase invites.
-  <br><strong>Sources &amp; Independence:</strong> Built as an independent, free community resource using public primary sources—<strong>NCAA.org</strong> / NCAA Eligibility Center (D1/D2/D3 rules &amp; calendars), <strong>PlayNAIA.org</strong>, <strong>MCLA.us</strong> (directory &amp; 2026 standings), <strong>USILA.org</strong> (2026 final coaches’ polls), <strong>NAIA.org</strong> (2026 final poll), <strong>2026 team W–L standings</strong> (595/601 active programs), <strong>2024–2026 official team rosters &amp; coaching announcements</strong> (594/601 current rosters, 375 varsity 2024–25 historical pools, 116 verified 2024–26 head coaching changes), the <strong>U.S. Dept. of Education College Scorecard</strong> (public domain), and <strong>Common Data Set (C12) average HS GPAs</strong> compiled via <a href="https://gpacalculator.net/college-gpa-report/" target="_blank" rel="noopener">College GPA Report 2026</a> and institutional CDS filings (236 schools). External live trackers linked for reference only (not republished): <a href="https://www.laxnumbers.com/current-rankings/college" target="_blank" rel="noopener">LaxNumbers.com</a> (computer ratings), <a href="https://www.recruitplan.com/ranking/clubs/men" target="_blank" rel="noopener">RecruitPlan</a> (club placement rankings), and <a href="https://www.insidelacrosse.com/recruiting/m/2028/commitments" target="_blank" rel="noopener">Inside Lacrosse</a> (D1 commitment counts). Not affiliated with or endorsed by any club, recruiting service, LaxNumbers, RecruitPlan, Inside Lacrosse, NCAA, NAIA, USILA, or MCLA. Always verify school-specific dates, dead periods, and net-price calculators directly before finalizing plans.
+  <strong>Version &amp; Refresh:</strong> <strong>v2.1.0</strong> (Playbook <strong>v2.1.0</strong> · Full &amp; Lite Workbooks <strong>v2.1.0</strong>) · Last refreshed: <strong>Dec 31, 2026</strong> &nbsp;·&nbsp; Next scheduled refresh: <strong>Feb 1, 2027</strong> (monthly on the 1st).
+  <br><strong>Recruiting Packet Companion:</strong> Use The Playbook alongside the <a href="02_Lax_Recruiting_Tracker_Lite.xlsx" download><strong>Lite Tracker (02_Lax_Recruiting_Tracker_Lite.xlsx)</strong></a> or the <a href="02_Lax_Recruiting_Tracker.xlsx" download><strong>Full Workbench (02_Lax_Recruiting_Tracker.xlsx)</strong></a> to screen school fit, score academics, and track outreach and camp/showcase invites.
+  <br><strong>Sources &amp; Independence:</strong> Built as an independent, free community resource using public primary sources: <strong>NCAA.org</strong> / NCAA Eligibility Center (D1/D2/D3 rules &amp; calendars), <strong>PlayNAIA.org</strong>, <strong>MCLA.us</strong> (directory &amp; 2026 standings), <strong>USILA.org</strong> (2026 final coaches’ polls), <strong>NAIA.org</strong> (2026 final poll), <strong>2026 team W–L standings</strong> (595/601 active programs), <strong>2024–2026 official team rosters &amp; coaching announcements</strong> (594/601 current rosters, 375 varsity 2024–25 historical pools, 116 verified 2024–26 head coaching changes), the <strong>U.S. Dept. of Education College Scorecard</strong> (public domain), and <strong>Common Data Set (C12) average HS GPAs</strong> compiled via <a href="https://gpacalculator.net/college-gpa-report/" target="_blank" rel="noopener">College GPA Report 2026</a> and institutional CDS filings (236 schools). External live trackers linked for reference only (not republished): <a href="https://www.laxnumbers.com/current-rankings/college" target="_blank" rel="noopener">LaxNumbers.com</a> (computer ratings), <a href="https://www.recruitplan.com/ranking/clubs/men" target="_blank" rel="noopener">RecruitPlan</a> (club placement rankings), and <a href="https://www.insidelacrosse.com/recruiting/m/2028/commitments" target="_blank" rel="noopener">Inside Lacrosse</a> (D1 commitment counts). Not affiliated with or endorsed by any club, recruiting service, LaxNumbers, RecruitPlan, Inside Lacrosse, NCAA, NAIA, USILA, or MCLA. Always verify school-specific dates, dead periods, and net-price calculators directly before finalizing plans.
   <br><strong>License:</strong> Original text, layout, and templates in this guide are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> (free to share and adapt for non-commercial use with attribution; share-alike). Public factual data and government datasets remain unencumbered. Spot outdated data or a broken link? Report it on this project’s GitHub Issues page (reviewed during monthly refreshes; individual replies not guaranteed).
-  <br><strong>Pay It Forward:</strong> This guide and tracker will always be 100% free. If they help your player get recruited—or simply save your family time and stress—please consider making a donation in any amount to the <a href="https://www.haudenosauneenationals.com/donate" target="_blank" rel="noopener"><strong>Haudenosaunee Nationals</strong></a> or the Thompson Brothers’ <a href="https://www.4thefuturefoundation.org/" target="_blank" rel="noopener"><strong>4 The Future Foundation</strong></a> to support the roots and future of the game.
-  <br><strong>As-Is Free Resource:</strong> This guide and tracker are shared free of charge as a general starting point—take them with a grain of salt and verify rules, dates, costs, and fit directly with each school and your coach. Some data—especially commitment counts—changes rapidly, so always check the refresh date above/below for currency. Hopefully this helps; if it doesn’t fit your situation, adapt your own copy (it is not tailored or supported individually).
+  <br><strong>Pay It Forward:</strong> This guide and tracker will always be 100% free. If they help your player get recruited (or simply save your family time and stress), please consider making a donation in any amount to the <a href="https://www.haudenosauneenationals.com/donate" target="_blank" rel="noopener"><strong>Haudenosaunee Nationals</strong></a> or the Thompson Brothers’ <a href="https://www.4thefuturefoundation.org/" target="_blank" rel="noopener"><strong>4 The Future Foundation</strong></a> to support the roots and future of the game.
+  <br><strong>As-Is Free Resource:</strong> This guide and tracker are shared free of charge as a general starting point. Take them with a grain of salt and verify rules, dates, costs, and fit directly with each school and your coach. Some data (especially commitment counts) changes rapidly, so always check the refresh date above/below for currency. Hopefully this helps; if it doesn’t fit your situation, adapt your own copy (it is not customized or supported individually).
 </footer>
 
 <script>
@@ -2640,7 +3123,7 @@ Best,
     const lines = [
       'BEGIN:VCALENDAR',
       'VERSION:2.0',
-      'PRODID:-//College Lacrosse Recruiting Playbook//v2.0.0//EN',
+      'PRODID:-//College Lacrosse Recruiting Playbook//v2.1.0//EN',
       'CALSCALE:GREGORIAN',
       'METHOD:PUBLISH',
       `X-WR-CALNAME:Men's Lax Recruiting (Class of ${g})`
@@ -3647,6 +4130,48 @@ Best,
       } catch (err) {
         setStatus('err', 'Upgrade failed: ' + escHtml(err && err.message ? err.message : String(err)));
       }
+    });
+  })();
+
+
+  // v2.1.0 Quick-Start / Full Playbook Mode Toggle
+  (function initViewMode() {
+    const MODE_STORAGE_KEY = 'lax_playbook_mode_v21';
+    const modeBtns = document.querySelectorAll('.mode-toggle button[data-mode]');
+    const setModeTriggers = document.querySelectorAll('[data-set-mode]');
+
+    function applyMode(mode, persist) {
+      const clean = mode === 'quickstart' ? 'quickstart' : 'full';
+      document.body.classList.toggle('mode-quickstart', clean === 'quickstart');
+      modeBtns.forEach(btn => {
+        const active = btn.getAttribute('data-mode') === clean;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      if (persist) {
+        try { localStorage.setItem(MODE_STORAGE_KEY, clean); } catch (e) {}
+      }
+    }
+
+    let initial = 'full';
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const qMode = params.get('mode');
+      if (qMode === 'quickstart' || qMode === 'full') {
+        initial = qMode;
+      } else {
+        const saved = localStorage.getItem(MODE_STORAGE_KEY);
+        if (saved === 'quickstart' || saved === 'full') initial = saved;
+      }
+    } catch (e) {}
+
+    applyMode(initial, false);
+
+    modeBtns.forEach(btn => {
+      btn.addEventListener('click', () => applyMode(btn.getAttribute('data-mode'), true));
+    });
+    setModeTriggers.forEach(el => {
+      el.addEventListener('click', () => applyMode(el.getAttribute('data-set-mode'), true));
     });
   })();
 
