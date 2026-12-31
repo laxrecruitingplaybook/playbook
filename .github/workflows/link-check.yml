@@ -1,0 +1,101 @@
+name: Monthly Link Check
+
+on:
+  schedule:
+    - cron: '0 14 28 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check-links:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check external links in index.html and README.md
+        id: linkcheck
+        shell: python3 {0}
+        run: |
+          import pathlib, re, urllib.request, urllib.error, ssl
+
+          files = ['index.html', 'README.md']
+          url_re = re.compile(r'https://[^\s"\'<>)\]]+')
+          skip_hosts = ('laxrecruitingplaybook.github.io', 'gc.zgo.at', 'goatcounter.com')
+          urls = set()
+          for fname in files:
+              p = pathlib.Path(fname)
+              if not p.exists():
+                  continue
+              text = p.read_text(encoding='utf-8', errors='ignore')
+              for u in url_re.findall(text):
+                  u = u.rstrip('.,;:')
+                  if any(h in u for h in skip_hosts):
+                      continue
+                  urls.add(u)
+
+          ctx = ssl.create_default_context()
+          headers = {'User-Agent': 'Mozilla/5.0 (compatible; PlaybookLinkCheck/1.0)'}
+          broken = []
+          warnings = []
+
+          for u in sorted(urls):
+              status = None
+              err = None
+              for method in ('HEAD', 'GET'):
+                  req = urllib.request.Request(u, headers=headers, method=method)
+                  try:
+                      with urllib.request.urlopen(req, timeout=15, context=ctx) as resp:
+                          status = resp.status
+                          break
+                  except urllib.error.HTTPError as e:
+                      status = e.code
+                      if method == 'HEAD' and e.code in (400, 403, 405, 501):
+                          continue
+                      break
+                  except Exception as e:
+                      err = str(e)
+                      if method == 'HEAD':
+                          continue
+                      break
+
+              if err:
+                  broken.append(f'- {u} — `{err}`')
+              elif status in (404, 410) or (status and status >= 500):
+                  broken.append(f'- {u} — HTTP `{status}`')
+              elif status and status >= 400:
+                  warnings.append(f'- {u} — HTTP `{status}` (may be bot-blocked; verify manually)')
+
+          print(f'Checked {len(urls)} URLs. Broken: {len(broken)}, Warnings: {len(warnings)}')
+          for line in warnings:
+              print('WARN:', line)
+          for line in broken:
+              print('BROKEN:', line)
+
+          if broken:
+              body = 'Automated monthly link check found hard failures:\n\n' + '\n'.join(broken)
+              if warnings:
+                  body += '\n\nNon-fatal warnings (likely bot protection):\n\n' + '\n'.join(warnings)
+              pathlib.Path('/tmp/broken_links.md').write_text(body, encoding='utf-8')
+              with open(pathlib.Path(os.environ['GITHUB_OUTPUT']) if 'os' in globals() else __import__('os').environ['GITHUB_OUTPUT'], 'a') as out:
+                  out.write('has_broken=true\n')
+          else:
+              with open(__import__('os').environ['GITHUB_OUTPUT'], 'a') as out:
+                  out.write('has_broken=false\n')
+
+      - name: Open GitHub Issue if broken links found
+        if: steps.linkcheck.outputs.has_broken == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          EXISTING=$(gh issue list --state open --search "[Link Check]" --json number --jq 'length')
+          if [ "$EXISTING" -eq 0 ]; then
+            gh issue create \
+              --title "[Link Check] Broken external links detected" \
+              --body-file /tmp/broken_links.md
+          else
+            echo "An open [Link Check] issue already exists; skipping duplicate."
+          fi

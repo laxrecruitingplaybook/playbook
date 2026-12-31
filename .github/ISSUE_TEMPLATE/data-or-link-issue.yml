@@ -1,0 +1,29 @@
+name: Report Broken Link or Outdated Data
+description: Flag a broken external URL, changed NCAA rule, or outdated school/conference/GPA entry.
+title: "[Data/Link] "
+labels: ["data-update"]
+body:
+  - type: dropdown
+    id: component
+    attributes:
+      label: Which file is affected?
+      options:
+        - The Playbook (index.html)
+        - The Workbench (02_Lax_Recruiting_Tracker.xlsx)
+        - Both
+    validations:
+      required: true
+  - type: input
+    id: target
+    attributes:
+      label: School, section, or URL
+      placeholder: "e.g., Target Schools row / RecruitPlan link / NCAA D2 calendar"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What needs to be updated?
+      description: Share what is outdated or broken and include an official source link if you have one.
+    validations:
+      required: true
